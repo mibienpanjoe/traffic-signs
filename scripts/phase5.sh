@@ -44,3 +44,9 @@ uv run signs robustness \
     --out "$R/held_out"
 
 uv run signs degrade --restore
+
+# Does a higher PSNR after restoration mean a better answer?
+uv run signs restoration-gain \
+    --quality "$R/restoration_quality.csv" \
+    --strategies "$R/strategies/robustness.csv" \
+    --out "$R/restoration_gain"
