@@ -298,3 +298,32 @@ def plot_restoration_examples(image, path: Path, severities=(2, 4), seed: int = 
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     figure.savefig(path, dpi=140)
     plt.close(figure)
+
+
+def plot_restoration_gain(gains: list[dict], path: Path) -> None:
+    """Accuracy gain against PSNR gain, one point per degradation × severity."""
+    from signs.data.degradations import DEGRADATIONS
+
+    figure, axis = plt.subplots(figsize=(6.4, 4.6))
+    for name in dict.fromkeys(row["degradation"] for row in gains):
+        rows = [row for row in gains if row["degradation"] == name]
+        axis.scatter(
+            [row["psnr_gain"] for row in rows],
+            [100 * row["accuracy_gain"] for row in rows],
+            s=[14 + 8 * row["severity"] for row in rows],
+            label=DEGRADATIONS[name].title,
+            alpha=0.85,
+        )
+    axis.axhline(0, color="gray", linewidth=1)
+    axis.axvline(0, color="gray", linewidth=1)
+    axis.set_xlabel("PSNR gain from restoration (dB)")
+    axis.set_ylabel("accuracy gain from restoration (points)")
+    axis.set_title(
+        "Does a cleaner image mean a better answer? (larger dot = more severe)", fontsize=9
+    )
+    axis.grid(alpha=0.3)
+    axis.legend(fontsize=7, loc="best")
+    figure.tight_layout()
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    figure.savefig(path, dpi=140)
+    plt.close(figure)
