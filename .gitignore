@@ -16,3 +16,6 @@ venv/
 .ruff_cache/
 *.egg-info/
 dist/
+
+# Web demo bundle: copies of run weights and example images. Build with `signs demo-bundle`.
+/demo_bundle/

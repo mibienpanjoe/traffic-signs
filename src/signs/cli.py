@@ -197,6 +197,14 @@ def cmd_detect_degraded(args) -> None:
     print(f"saved {args.out / 'detection_degraded.md'} and the figure next to it")
 
 
+def cmd_demo_bundle(args) -> None:
+    from signs import demo
+
+    folder = demo.bundle(args.out)
+    written = demo.export_examples(folder)
+    print(f"saved the demo bundle to {folder} ({len(written)} examples)")
+
+
 def cmd_explore(args) -> None:
     from signs.explore import explore
 
@@ -656,6 +664,12 @@ def build_parser() -> argparse.ArgumentParser:
         "--proposal-config", type=Path, default=Path("results/phase7/proposals/config.json")
     )
     degraded.set_defaults(func=cmd_detect_degraded)
+
+    demo_bundle = commands.add_parser(
+        "demo-bundle", help="copy the weights, thresholds and examples the web demo loads"
+    )
+    demo_bundle.add_argument("--out", type=Path, default=Path("demo_bundle"))
+    demo_bundle.set_defaults(func=cmd_demo_bundle)
 
     explore = commands.add_parser("explore", help="class counts and one photo per class")
     _add_config_args(explore)
