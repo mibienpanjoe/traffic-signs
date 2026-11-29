@@ -453,3 +453,129 @@ def plot_gradcam_degraded(grid: list[list[dict]], path: Path, title: str = "") -
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     figure.savefig(path, dpi=140)
     plt.close(figure)
+
+
+def plot_reliability(rows: list[dict], path: Path) -> None:
+    """Reliability diagrams: accuracy against confidence, per model × group.
+
+    Grey: before temperature scaling; colour: after. On the diagonal the
+    model is right as often as it says. Below it, it is overconfident.
+    """
+    models = list(dict.fromkeys(r["model"] for r in rows))
+    groups = list(dict.fromkeys(r["group"] for r in rows))
+    figure, axes = plt.subplots(
+        len(models),
+        len(groups),
+        figsize=(2.4 * len(groups), 2.4 * len(models) + 0.4),
+        squeeze=False,
+        sharex=True,
+        sharey=True,
+    )
+    for i, model in enumerate(models):
+        for j, group in enumerate(groups):
+            axis = axes[i, j]
+            axis.plot([0, 1], [0, 1], color="black", linewidth=0.8, linestyle=":")
+            for scaling, color in (("before", "0.6"), ("after", f"C{i}")):
+                bins = [
+                    r
+                    for r in rows
+                    if r["model"] == model
+                    and r["group"] == group
+                    and r["scaling"] == scaling
+                    and r["count"]
+                ]
+                axis.plot(
+                    [b["confidence"] for b in bins],
+                    [b["accuracy"] for b in bins],
+                    marker="o",
+                    markersize=2.5,
+                    color=color,
+                    linewidth=1.2,
+                    label=f"{scaling} scaling",
+                )
+            axis.set_xlim(0, 1)
+            axis.set_ylim(0, 1)
+            axis.grid(alpha=0.3)
+            if i == 0:
+                axis.set_title(group, fontsize=9)
+            if j == 0:
+                axis.set_ylabel(f"{model}\naccuracy", fontsize=8)
+            if i == len(models) - 1:
+                axis.set_xlabel("confidence", fontsize=8)
+            if i == 0 and j == 0:
+                axis.legend(fontsize=6, loc="upper left")
+    figure.suptitle(
+        "Reliability: degraded columns pool all degradations at that severity", fontsize=9
+    )
+    figure.tight_layout()
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    figure.savefig(path, dpi=140)
+    plt.close(figure)
+
+
+def plot_risk_coverage(rows: list[dict], path: Path, target_risk: float | None = None) -> None:
+    """Error among the answered images against the share answered, one panel per model."""
+    models = list(dict.fromkeys(r["model"] for r in rows))
+    groups = list(dict.fromkeys(r["group"] for r in rows))
+    figure, axes = plt.subplots(
+        1, len(models), figsize=(3.2 * len(models), 3.4), squeeze=False, sharey=True
+    )
+    colors = plt.get_cmap("viridis")
+    for i, model in enumerate(models):
+        axis = axes[0, i]
+        for j, group in enumerate(groups):
+            points = [r for r in rows if r["model"] == model and r["group"] == group]
+            color = "black" if group == "clean" else colors(0.15 + 0.7 * j / max(1, len(groups)))
+            axis.plot(
+                [p["coverage"] for p in points],
+                [p["risk"] for p in points],
+                color=color,
+                linewidth=1.3,
+                label=group,
+            )
+        if target_risk is not None:
+            axis.axhline(target_risk, color="firebrick", linestyle=":", linewidth=1)
+        axis.set_title(model, fontsize=9)
+        axis.set_xlabel("coverage (share of images answered)", fontsize=8)
+        axis.set_xlim(0, 1)
+        axis.set_ylim(0, None)
+        axis.grid(alpha=0.3)
+    axes[0, 0].set_ylabel("risk (error among answered)", fontsize=8)
+    axes[0, 0].legend(fontsize=7, loc="upper left")
+    figure.tight_layout()
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    figure.savefig(path, dpi=140)
+    plt.close(figure)
+
+
+def plot_ece_by_severity(conditions: list[dict], path: Path) -> None:
+    """ECE before (dashed) and after (solid) temperature scaling, mean over degradations."""
+    models = list(dict.fromkeys(r["model"] for r in conditions))
+    figure, axis = plt.subplots(figsize=(5.6, 3.8))
+    for i, model in enumerate(models):
+        rows = [r for r in conditions if r["model"] == model]
+        severities = sorted({r["severity"] for r in rows})
+        for metric, style in (("ece_before", "--"), ("ece_after", "-")):
+            means = [
+                sum(r[metric] for r in rows if r["severity"] == s)
+                / sum(1 for r in rows if r["severity"] == s)
+                for s in severities
+            ]
+            axis.plot(
+                severities,
+                means,
+                linestyle=style,
+                marker="o",
+                markersize=3,
+                color=f"C{i}",
+                label=f"{model}, {'before' if metric == 'ece_before' else 'after'}",
+            )
+    axis.set_xlabel("severity (0 = clean; mean over degradations)")
+    axis.set_ylabel("expected calibration error")
+    axis.set_ylim(0, None)
+    axis.grid(alpha=0.3)
+    axis.legend(fontsize=7)
+    figure.tight_layout()
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    figure.savefig(path, dpi=140)
+    plt.close(figure)

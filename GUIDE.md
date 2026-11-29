@@ -26,6 +26,7 @@ Finding the sign inside a full street photo is a different problem (object detec
 | `src/signs/data/restoration.py` | The classical restoration for each degradation |
 | `src/signs/analysis/frequency.py` | Which spatial frequencies a model relies on (`signs frequency`) |
 | `src/signs/analysis/gradcam.py` | Where in the image a network's answer comes from (`signs gradcam`) |
+| `src/signs/analysis/calibration.py` | Whether a confidence can be trusted, and when to abstain (`signs calibrate`) |
 | `src/signs/models/` | The neural network |
 | `src/signs/explore.py` | Look at the data before training |
 | `src/signs/training/trainer.py` | Fit the network and save the best weights |
@@ -286,6 +287,16 @@ Late in a network, each channel of a feature map lights up where it found some p
 - `attention.csv`: on 500 test images, the heatmap of the true class clean and degraded. `similarity_to_clean` is the cosine between the two heatmaps (1 = same place). `centre_share` is the share of the heatmap inside the central disc of radius 0.3 × side, the sign's interior; a heatmap spread evenly would put 28% there.
 
 A heatmap shows where the evidence is, not why. It is coarse, and it is one explanation method among several, which do not always agree.
+
+### When to trust an answer: calibration and abstaining
+
+A model that says 90% should be right 9 times in 10. The expected calibration error (ECE, section 9) measures how far it is from that. A reliability diagram shows it directly: accuracy against confidence, bin by bin, with the diagonal as the ideal. Below the diagonal the model is overconfident, above it underconfident.
+
+Temperature scaling is the simplest repair. The logits are divided by one number T before the softmax: T > 1 softens every confidence, T < 1 sharpens it. The largest logit stays the largest, so no prediction changes and accuracy is untouched. T is fitted on the clean validation images by minimizing the negative log likelihood (NLL), the loss the network was trained with.
+
+A model can also be allowed to abstain: it answers only when its confidence reaches a threshold. Sort the test images from most to least confident. For each share of images answered (the coverage), the error rate among them is the risk. That curve is the risk–coverage curve, and its area (AURC) is small when the mistakes are the least confident answers. `signs calibrate` picks the lowest threshold that keeps the risk on clean validation images at 1% (`--target-risk`), then applies it unchanged to the test images.
+
+`signs calibrate RUN...` scores the clean test set and every degradation at severities 1, 3 and 5 (`--severities`). The temperature and threshold come from clean images only, as they would in a deployed model. The question is whether they still hold under damage. `signs calibration-summary [LABEL=]RUN[,RUN...]` averages seeds into `calibration.md`, reliability diagrams, risk–coverage curves, and ECE against severity.
 
 ## Commands
 
