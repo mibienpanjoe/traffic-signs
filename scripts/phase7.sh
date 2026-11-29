@@ -10,3 +10,8 @@ uv run signs gtsdb-explore --out "$R/gtsdb"
 
 # Colour-and-shape proposals: tune on training photos, then recall on train and val.
 uv run signs proposals --tune --splits train val --out "$R/proposals"
+
+# Verify proposals with HOG + linear SVM (fit on training photos, C chosen on
+# validation), name them with the small CNN, score AP per category.
+uv run signs verify --out "$R/detection"
+uv run signs detect --classifier runs/cnn_scratch-seed0 --out "$R/detection"

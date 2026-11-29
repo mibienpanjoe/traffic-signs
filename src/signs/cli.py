@@ -117,6 +117,66 @@ def cmd_proposals(args) -> None:
     print(f"saved {args.out / 'example.png'}")
 
 
+def cmd_verify(args) -> None:
+    from signs.detection import pipeline
+
+    proposal_config = Path("results/phase7/proposals/config.json")
+    pipeline.fit(
+        args.data_dir,
+        proposal_config,
+        args.out,
+        pipeline.CACHE_DIR / "verifier.pkl",
+        jitters=args.jitters,
+        workers=args.workers,
+    )
+
+
+def cmd_detect(args) -> None:
+    from signs.detection import gtsdb, pipeline, report, verify
+    from signs.detection import proposal_eval as pe
+
+    proposal_config = Path("results/phase7/proposals/config.json")
+    boxes = gtsdb.parse_ground_truth(args.data_dir / "gt.txt")
+    split = gtsdb.official_split(boxes)
+    config = pe.load_config(proposal_config)
+    cut = None
+    for side in args.splits:
+        csv_path = pipeline.CACHE_DIR / f"detections_{args.tag}_{side}.csv"
+        detections = pipeline.detect_split(
+            args.data_dir,
+            side,
+            proposal_config,
+            pipeline.CACHE_DIR / "verifier.pkl",
+            args.classifier,
+            csv_path,
+            args.workers,
+        )
+        if cut is None:
+            if side != "val":
+                raise ValueError("list val first: the verifier cut is chosen on it")
+            from signs.detection import metrics
+
+            cut = metrics.category_scores(detections, boxes, split["val"])["any sign"][
+                "best_f1_score_cut"
+            ]
+        proposals = verify.proposals_for(
+            args.data_dir, split[side], config, pipeline.CACHE_DIR / f"proposals_{side}.json"
+        )
+        scores = report.write(args.out, side, detections, proposals, boxes, split[side], cut)
+        print(
+            f"{side}: "
+            + ", ".join(f"{k} AP {v['average_precision']:.3f}" for k, v in scores.items())
+        )
+        print(f"saved {args.out / f'detection_{side}.md'}")
+        if side == "test":
+            busy = sorted(split[side], key=lambda n: -len(boxes[n]))
+            shown = [busy[0], busy[len(busy) // 4], busy[len(busy) // 2], busy[-1]]
+            report.scenes_figure(
+                args.data_dir, detections, boxes, shown, cut, args.out / "scenes_test.png"
+            )
+            print(f"saved {args.out / 'scenes_test.png'}")
+
+
 def cmd_explore(args) -> None:
     from signs.explore import explore
 
@@ -521,6 +581,28 @@ def build_parser() -> argparse.ArgumentParser:
     )
     proposals.add_argument("--workers", type=int, default=6)
     proposals.set_defaults(func=cmd_proposals)
+
+    verifier = commands.add_parser(
+        "verify", help="fit the HOG + SVM sign/background verifier on GTSDB training photos"
+    )
+    verifier.add_argument("--data-dir", type=Path, default=Path("data/gtsdb"))
+    verifier.add_argument("--out", type=Path, default=Path("results/phase7/detection"))
+    verifier.add_argument(
+        "--jitters", type=int, default=2, help="shifted copies of each true sign added as positives"
+    )
+    verifier.add_argument("--workers", type=int, default=6)
+    verifier.set_defaults(func=cmd_verify)
+
+    detect = commands.add_parser(
+        "detect", help="detect and name signs on GTSDB photos, score AP per category"
+    )
+    detect.add_argument("--data-dir", type=Path, default=Path("data/gtsdb"))
+    detect.add_argument("--out", type=Path, default=Path("results/phase7/detection"))
+    detect.add_argument("--classifier", type=Path, default=Path("runs/cnn_scratch-seed0"))
+    detect.add_argument("--tag", default="cnn_scratch", help="name of the detections file")
+    detect.add_argument("--splits", nargs="+", default=["val", "test"], choices=["val", "test"])
+    detect.add_argument("--workers", type=int, default=6)
+    detect.set_defaults(func=cmd_detect)
 
     explore = commands.add_parser("explore", help="class counts and one photo per class")
     _add_config_args(explore)

@@ -1,0 +1,68 @@
+{
+  "split": "test",
+  "score_cut": 0.8514,
+  "categories": {
+    "any sign": {
+      "signs": 361,
+      "detections": 23782,
+      "average_precision": 0.6142,
+      "max_recall": 0.6814,
+      "best_f1": 0.6914,
+      "best_f1_score_cut": 1.652
+    },
+    "prohibitory": {
+      "signs": 161,
+      "detections": 3237,
+      "average_precision": 0.746,
+      "max_recall": 0.764,
+      "best_f1": 0.8156,
+      "best_f1_score_cut": 1.6637
+    },
+    "danger": {
+      "signs": 63,
+      "detections": 6247,
+      "average_precision": 0.6999,
+      "max_recall": 0.8095,
+      "best_f1": 0.735,
+      "best_f1_score_cut": 1.0607
+    },
+    "mandatory": {
+      "signs": 49,
+      "detections": 3293,
+      "average_precision": 0.5791,
+      "max_recall": 0.7551,
+      "best_f1": 0.6265,
+      "best_f1_score_cut": 0.9805
+    },
+    "other": {
+      "signs": 88,
+      "detections": 11005,
+      "average_precision": 0.3153,
+      "max_recall": 0.3864,
+      "best_f1": 0.437,
+      "best_f1_score_cut": 2.0088
+    }
+  },
+  "stages": [
+    {
+      "stage": "true signs",
+      "signs": 361,
+      "share": 1.0
+    },
+    {
+      "stage": "proposed",
+      "signs": 248,
+      "share": 0.687
+    },
+    {
+      "stage": "kept by the verifier",
+      "signs": 218,
+      "share": 0.6039
+    },
+    {
+      "stage": "named right",
+      "signs": 214,
+      "share": 0.5928
+    }
+  ]
+}

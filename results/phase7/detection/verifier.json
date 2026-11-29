@@ -1,0 +1,25 @@
+{
+  "train_signs": 2495,
+  "train_background": 34025,
+  "val_signs": 124,
+  "val_background": 8555,
+  "svm_c": [
+    {
+      "C": 0.01,
+      "val_average_precision": 0.8201
+    },
+    {
+      "C": 0.1,
+      "val_average_precision": 0.8642
+    },
+    {
+      "C": 1.0,
+      "val_average_precision": 0.8788
+    },
+    {
+      "C": 10.0,
+      "val_average_precision": 0.8602
+    }
+  ],
+  "chosen_c": 1.0
+}
