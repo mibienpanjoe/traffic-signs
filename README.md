@@ -9,7 +9,7 @@ Two benchmarks, two halves of the problem:
 - **Naming a sign** (GTSRB, 43 classes, signs already cropped): MobileNetV2 pretrained on ImageNet, frozen or fine-tuned; a small network trained from scratch; and HOG features with a linear SVM. Then their accuracy and calibration under eight kinds of damage, whether classical restoration or training on damage helps more, what the networks look at, and when to trust them.
 - **Finding signs in a street photo** (GTSDB, 900 photos of 1360 × 800 px): a classical detector (colour and shape proposals, a HOG + SVM verifier) feeding the best classifier, scored by average precision per sign category, clean and damaged, stage by stage.
 
-A web demo puts both together: damage a sign or a street photo and watch each model answer.
+A local web demo puts both together: damage a sign or a street photo and watch each model answer. Its weights are on Hugging Face, so it runs without training (see [Web demo](#web-demo)).
 
 The study notes, with the libraries and the training concepts, are in [GUIDE.md](GUIDE.md).
 
@@ -311,6 +311,19 @@ uv run --extra demo python app.py   # http://127.0.0.1:7860
 ```
 
 Two tabs. **Sign crop**: damage a sign, optionally restore it with the classical method, and see what the clean-trained and the damage-trained small CNN answer, with calibrated probabilities and Grad-CAM. **Street photo**: damage a whole photo and run the Phase 7 detector on it. `signs demo-bundle` needs the runs of `scripts/phase3.sh`, `phase5.sh`, `phase6.sh` and `phase7.sh`.
+
+![Sign crop tab: a stop sign under motion blur at severity 3, restored, then named by both small CNNs with Grad-CAM](docs/screenshots/demo_sign_crop.png)
+
+![Street photo tab: the detector finds and names two 50 km/h signs in a GTSDB test photo](docs/screenshots/demo_street_photo.png)
+
+Without training anything, take the weights from the Hugging Face model repo [`mjoez26/traffic-signs-under-damage`](https://huggingface.co/mjoez26/traffic-signs-under-damage):
+
+```bash
+uv sync --extra demo
+SIGNS_MODEL_REPO=mjoez26/traffic-signs-under-damage uv run --extra demo python app.py
+```
+
+The example lists stay empty that way; upload your own crop or street photo. There is no hosted copy; the demo runs on your machine.
 
 ### Several seeds
 
