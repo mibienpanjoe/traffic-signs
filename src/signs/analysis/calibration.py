@@ -230,6 +230,8 @@ def _fit(logits, labels, target_risk) -> dict:
     correct = probabilities.argmax(1) == labels
     threshold = threshold_for_risk(probabilities.max(1), correct, target_risk)
     return {
+        # Exact values score the test images; the rounded ones are written out.
+        "exact": (temperature, threshold),
         "temperature": round(temperature, 6),
         "target_risk": target_risk,
         "threshold": round(threshold, 6),
@@ -333,7 +335,7 @@ def calibrate_run(
         rows, pooled = [], {}
         for name, severity, logits, labels in tests:
             chosen = parameters[fit][name]
-            temperature, threshold = chosen["temperature"], chosen["threshold"]
+            temperature, threshold = chosen["exact"]
             before = softmax(logits)
             after = softmax(logits, temperature)
             correct = after.argmax(1) == labels
@@ -345,8 +347,8 @@ def calibrate_run(
                     "degradation": name,
                     "severity": severity,
                     "images": len(labels),
-                    "temperature": temperature,
-                    "threshold": threshold,
+                    "temperature": chosen["temperature"],
+                    "threshold": chosen["threshold"],
                     "accuracy": round(float(correct.mean()), 6),
                     "nll_before": round(nll(logits, labels), 6),
                     "nll_after": round(nll(logits, labels, temperature), 6),
@@ -388,6 +390,7 @@ def calibrate_run(
 
         files = fit_files(fit)
         scores = {"fit": fit, **parameters[fit][CLEAN]}
+        del scores["exact"]
         if fit == "held_out":
             scores["held_out"] = {
                 name: {k: parameters[fit][name][k] for k in ("temperature", "threshold")}
@@ -411,6 +414,7 @@ def _read_csv(path: Path, command: str) -> list[dict]:
 
 
 METRICS = (
+    "temperature",
     "accuracy",
     "nll_before",
     "nll_after",
@@ -448,7 +452,8 @@ def summarize(models: dict[str, list[Path]], fit: str = CLEAN) -> dict:
         for position, (name, severity) in enumerate(keys[0]):
             rows = [t[position] for t in tables]
             row = {"model": label, "degradation": name, "severity": int(severity)}
-            row.update({m: _mean(r[m] for r in rows) for m in METRICS})
+            # Files written before the temperature column was added lack it.
+            row.update({m: _mean(r.get(m, "") for r in rows) for m in METRICS})
             row["seeds"] = len(rows)
             out["conditions"].append(row)
 
@@ -551,12 +556,13 @@ def fit_comparison(summaries: dict[str, dict]) -> list[dict]:
             damaged = [r for r in conditions if r["degradation"] != CLEAN]
             worst = max(r["severity"] for r in damaged)
             hardest = [r for r in damaged if r["severity"] == worst]
-            temperatures = [r["temperature"] for r in summary["runs"] if r["model"] == model]
+            # The T the degraded rows were scored with (one per family for held_out).
             rows.append(
                 {
                     "model": model,
                     "fit": fit,
-                    "temperature": round(float(np.mean(temperatures)), 6),
+                    "temperature": _mean(r["temperature"] for r in damaged)
+                    or _mean(r["temperature"] for r in summary["runs"] if r["model"] == model),
                     "ece_clean": clean["ece_after"],
                     "ece_degraded": _mean(r["ece_after"] for r in damaged),
                     "coverage_clean": clean["coverage_at_threshold"],

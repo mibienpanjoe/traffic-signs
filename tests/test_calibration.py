@@ -181,6 +181,7 @@ def test_every_fit_scores_the_same_test_images(tiny_config, tmp_path):
         # T rescales the logits and never changes the answers.
         assert [r["accuracy"] for r in rows] == [r["accuracy"] for r in results["clean"]]
     held_out = json.loads((run_dir / fit_files("held_out")["temperature"]).read_text())
+    assert "exact" not in held_out
     assert set(held_out["held_out"]) == {"jpeg", "haze"}
     by_name = {r["degradation"]: r["temperature"] for r in results["held_out"]}
     assert by_name["haze"] == held_out["held_out"]["haze"]["temperature"]
@@ -192,6 +193,18 @@ def test_every_fit_scores_the_same_test_images(tiny_config, tmp_path):
     summaries = {fit: summarize({"tiny": [run_dir]}, fit) for fit in FITS}
     rows = fit_comparison(summaries)
     assert [r["fit"] for r in rows] == list(FITS)
+    # held_out reports the T its degraded rows used, one per family.
+    families = [r["temperature"] for r in results["held_out"] if r["degradation"] != "clean"]
+    assert rows[-1]["temperature"] == pytest.approx(np.mean(families), abs=1e-6)
+
+    # A clean file from before the temperature column still summarizes.
+    path = run_dir / CALIBRATION_FILE
+    lines = [line.split(",") for line in path.read_text().splitlines()]
+    column = lines[0].index("temperature")
+    kept = [",".join(c for i, c in enumerate(line) if i != column) for line in lines]
+    path.write_text("\n".join(kept) + "\n")
+    assert summarize({"tiny": [run_dir]})["conditions"][0]["temperature"] == ""
+    assert fit_comparison({"clean": summarize({"tiny": [run_dir]})})[0]["temperature"] > 0
     assert rows[0]["worst_severity"] == 3
     assert "clean + damaged validation" in fit_table(rows)
 
