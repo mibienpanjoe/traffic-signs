@@ -8,6 +8,7 @@
 \usepackage{booktabs}
 \usepackage{amsmath}
 \usepackage{caption}
+\usepackage[section]{placeins}
 \usepackage[hidelinks]{hyperref}
 
 \graphicspath{{../results/}}
@@ -37,7 +38,7 @@ Every number below is on the official test sets, reproducible from one command p
 
 \paragraph{GTSRB} \cite{stallkamp2012} has 43 classes; the copy we use has 26{,}640 training and 12{,}630 test crops, 26 to 266 px across. Training images come in \emph{tracks}: 888 runs of 30 consecutive video frames of the same physical sign. A random frame-level validation split puts frames of the same sign on both sides. With frozen MobileNetV2 it reports validation accuracy 17.9 points above test accuracy, while validation that holds out whole tracks is within 2 points of test (Table~\ref{tab:split}). All later model selection uses the track split. We report accuracy and macro-F1, since some classes have ten times more images than others.
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering\small
 \caption{Validation split, frozen MobileNetV2, 64 px, 3 seeds. Test accuracy barely moves; only the estimate does.}
 \label{tab:split}
@@ -55,9 +56,9 @@ Random frames & $64.3 \pm 0.6$ & $46.3 \pm 0.7$ & $36.5 \pm 0.8$ & $17.9 \pm 0.3
 
 \paragraph{Degradations.} Each degradation follows image formation (Figure~\ref{fig:degradations}): blur, haze and exposure act on linear light (gamma 2.2), sensor noise on photon counts (Poisson shot noise plus 1\% read noise), and resolution and JPEG on the final pixels. Blur sizes are a fraction of the crop's shorter side, so a severity means the same visible damage on a 26 px sign and a 266 px one. Severities 1 to 5 are: motion blur of 5--25\% of the side; defocus radius 2--10\%; 400 to 10 photons at full white; exposure $\times 0.4$ to $\times 0.025$ (low light) and $\times 1.5$ to $\times 7$ (overexposure); downscaling by 1.5 to 6; JPEG quality 40 to 5; and dust haze with transmission 0.9 to 0.3 towards a yellow-brown airlight \cite{hendrycks2019}.
 
-\begin{figure}[h]
+\begin{figure}[tbp]
 \centering
-\includegraphics[width=\linewidth]{figures/degradations.png}
+\includegraphics[height=0.42\textheight,keepaspectratio]{figures/degradations.png}
 \caption{One GTSRB sign under the eight degradations, severities 1 to 5.}
 \label{fig:degradations}
 \end{figure}
@@ -66,7 +67,7 @@ Random frames & $64.3 \pm 0.6$ & $46.3 \pm 0.7$ & $36.5 \pm 0.8$ & $17.9 \pm 0.3
 
 We compare MobileNetV2 \cite{sandler2018} pretrained on ImageNet with only the last layer trained (frozen) or with all layers trained at a tenth of the head's learning rate (fine-tuned); a small CNN from scratch (three blocks of two $3 \times 3$ convolutions with batch normalisation, global average pooling, 75k parameters); and HOG \cite{dalal2005} with a linear SVM. Networks train with Adam, a cosine learning-rate schedule, early stopping on the track-split validation, and augmentation by rotation ($\pm 15^\circ$) and colour jitter ($\pm 30\%$ brightness and contrast).
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering\small
 \caption{Classifiers at 64 px on the GTSRB test set (3 seeds; HOG one run). Latency: median end-to-end time per image, one CPU thread.}
 \label{tab:models}
@@ -87,7 +88,7 @@ At 64 px the small CNN wins (Table~\ref{tab:models}): 30 times smaller than Mobi
 
 \section{Robustness to degradation}
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering\small
 \caption{Test accuracy (\%) under damage, averaged over severities 1--5. 64 px networks: mean of 3 seeds.}
 \label{tab:robust}
@@ -114,7 +115,7 @@ Low light is the hardest condition for every model (31--38\% for the trained one
 
 Two remedies, on the small CNN: repair each image before classifying it, or train on images half of which are randomly damaged. Restoration is given the exact degradation, severity and blur kernel, so it is the best case for restoring: Wiener deconvolution for blur, non-local means \cite{buades2005} for noise, non-local means and CLAHE for low light, inverse exposure, unsharp masking for low resolution, a bilateral filter for JPEG, and dark-channel dehazing \cite{he2009}.
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering\small
 \caption{Small CNN, test accuracy (\%) averaged over severities 1--5, mean of 3 seeds.}
 \label{tab:strategies}
@@ -136,7 +137,7 @@ Adapt + restore & 94.5 & 84.4 & 84.0 & 76.0 & 44.9 & 90.3 & 75.6 & 71.2 & 55.7 &
 
 Leaving one family out of damage training shows how far the invariance carries: defocus keeps 80\% of its gain without defocus in training (low resolution teaches part of it), motion blur 40\%, the noise family about 30\%, and haze none, since nothing else lowers contrast and lifts the black level the way haze does.
 
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=0.48\linewidth]{phase5/restoration_gain.png}\hfill
 \includegraphics[width=0.48\linewidth]{phase6/frequency/frequency.png}
@@ -152,16 +153,16 @@ Leaving one family out of damage training shows how far the invariance carries: 
 
 \section{When to trust the answer}
 
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
-\includegraphics[width=0.62\linewidth]{phase6/calibration/risk_coverage.png}
+\includegraphics[width=\linewidth]{phase6/calibration/risk_coverage.png}
 \caption{Risk (error among answered images) against coverage, clean and damaged test images, temperature fitted on clean validation.}
 \label{fig:risk}
 \end{figure}
 
 We fit one temperature per network \cite{guo2017} on validation images, then a confidence threshold so that at most 1\% of the answers given are wrong; the model abstains below it \cite{geifman2017}. Fitted on clean images, the small CNN gets $T = 0.54$: it is underconfident clean, and sharpening it doubles its calibration error under damage (ECE 0.11 $\to$ 0.22). Its 1\% threshold still answers two thirds of damaged images and is wrong on a quarter of those (Figure~\ref{fig:risk}).
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering\small
 \caption{Temperature and 1\% threshold fitted on different validation sets; \emph{held out} is mixed without the tested family. Test, mean of 3 seeds. Answered / error among answered.}
 \label{tab:fits}
@@ -185,7 +186,7 @@ Small CNN, damage-trained & clean & 0.49 & 86.5 / 1.0 & 63.0 / 4.2 & 43.2 / 8.1 
 
 The detector is classical up to the last step. (1) \emph{Proposals}: HSV masks for sign red, blue and yellow, morphological closing at two radii and hole filling, then each blob's convex hull compared by IoU with a disc, up and down triangles, an octagon and a diamond, followed by non-maximum suppression. Thresholds were grid-searched on training photos under a budget of 80 boxes per photo: 72 per photo, overlapping 66\% of training signs at IoU $\ge 0.5$. (2) \emph{Verifier}: HOG on 32 px crops with a class-balanced linear SVM, sign against background, $C$ chosen by validation AP. (3) \emph{Name}: the kept box, cut with the GTSRB border, goes to the small CNN with its fitted temperature.
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering\small
 \caption{GTSDB test, 300 photos. Stage shares at the verifier cut chosen on validation (best F1).}
 \label{tab:detect}
@@ -202,11 +203,18 @@ Other & 88 & 0.315 & 0.437 & & & \\
 \end{tabular}
 \end{table}
 
-\textbf{The proposer is the bottleneck} (Table~\ref{tab:detect}). The classifier loses 4 of the 218 boxes it is given; the proposer misses 31\% of signs. ``Other'' scores lowest because white end-of signs have no colour for the masks to find.
+\textbf{The proposer is the bottleneck} (Table~\ref{tab:detect}). The classifier loses 4 of the 218 boxes it is given; the proposer misses 31\% of signs. ``Other'' scores lowest because white end-of signs have no colour for the masks to find. Figure~\ref{fig:scenes} shows both outcomes: speed limits found and named, and four small signs in a dim photo never proposed.
 
-\begin{figure}[t]
+\begin{figure}[tbp]
 \centering
-\includegraphics[width=\linewidth]{phase7/robustness/detection_degraded.png}
+\includegraphics[width=\linewidth]{phase7/detection/scenes_test.png}
+\caption{Detections kept on GTSDB test photos (red, with the CNN's class and probability); true boxes in white.}
+\label{fig:scenes}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.85\linewidth]{phase7/robustness/detection_degraded.png}
 \caption{Share of GTSDB test signs proposed, kept and named right under each degradation of the whole photo.}
 \label{fig:detdeg}
 \end{figure}
