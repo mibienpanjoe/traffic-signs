@@ -167,7 +167,7 @@ def explain(models: Models, image: Image.Image, top_k: int = 3) -> dict:
         tensor = transform(image.convert("RGB")).unsqueeze(0).to(device)
         maps, _ = cam(tensor)
         with torch.no_grad():
-            logits = classifier.network(tensor) / classifier.temperature
+            logits = classifier.network(tensor.to(classifier.device)) / classifier.temperature
             probabilities = torch.softmax(logits, dim=1)[0].numpy()
         order = np.argsort(probabilities)[::-1][:top_k]
         out[key] = {

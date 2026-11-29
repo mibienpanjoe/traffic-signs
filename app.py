@@ -4,8 +4,8 @@ Run locally after `signs demo-bundle`:
 
     uv run --extra demo python app.py
 
-On a Hugging Face Space the bundle is fetched from the model repo named in
-SIGNS_MODEL_REPO (see `scripts/publish_hf.py`).
+On a Hugging Face Space the weights come from the model repo named in
+SIGNS_MODEL_REPO.
 """
 
 from __future__ import annotations
