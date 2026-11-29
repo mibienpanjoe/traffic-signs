@@ -1,19 +1,45 @@
-# Traffic signs under damage
+<h1 align="center">Traffic signs under damage</h1>
 
-[![CI](https://github.com/mibienpanjoe/traffic-signs/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mibienpanjoe/traffic-signs/actions/workflows/ci.yml)
+<p align="center"><strong>Find and name traffic signs in street photos, then measure what blur, noise, low light, JPEG and haze break.</strong></p>
+
+<p align="center">Classical detection and small CNNs on GTSDB and GTSRB, with restoration, damage training, calibration and Grad-CAM. CPU only.</p>
+
+<p align="center">
+  <a href="report/report.pdf">Report (PDF)</a> · <a href="#web-demo">Demo</a> · <a href="#setup">Setup</a> · <a href="MODEL_CARD.md">Model card</a> · <a href="GUIDE.md">Study notes</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/mibienpanjoe/traffic-signs/actions/workflows/ci.yml"><img alt="CI status on main" src="https://img.shields.io/github/actions/workflow/status/mibienpanjoe/traffic-signs/ci.yml?branch=main&style=flat-square&label=CI"></a>
+</p>
+
+<p align="center">
+  <img alt="The local web demo finds and names two 50 km/h signs in a GTSDB street photo" src="docs/screenshots/demo_street_photo.png" width="820">
+</p>
 
 A camera on a car or a small robot sees a street. This project finds the traffic signs in the photo, names each one, and says how sure it is: the label a driver-assist demo turns into an action (stop, yield, a speed limit). Then it asks what happens when the picture is bad: blurred, noisy, dark, overexposed, low-resolution, JPEG-compressed or hazy.
 
-Two benchmarks, two halves of the problem:
+## Key findings
+
+All on the official test sets; three seeds where a ± or a mean is given. Each links to its section below.
+
+- **A 75k-parameter CNN beats MobileNetV2 at 64 px**: 95.3% against 86.6% fine-tuned, 30 times smaller and twice as fast on a CPU ([comparing models](#comparing-models)).
+- **Clean accuracy does not rank robustness.** Two networks tied at 95% clean differ by 32 points under dust haze; HOG + linear SVM, weaker clean (91.2%), has the best mean under damage (65.6%) ([under degradation](#under-degradation)).
+- **Training on damage beats restoring the image**: 76.7% under damage against 60.6% (63.8% with classical restoration given the exact damage), for 0.8 points clean. Restoration only pays where it inverts the physics, and PSNR gain barely predicts accuracy gain (Spearman ρ = 0.16) ([restore or adapt](#restore-or-adapt)).
+- **Confidence fitted on clean images is unsafe under damage**: at a 1% risk target the small CNN is wrong on 25.9% of the damaged images it answers. Fitting on mixed clean and damaged images cuts that to 7.5%, even for damage left out of the fit ([when to trust them](#what-the-models-see-and-when-to-trust-them)).
+- **In street photos, finding the sign fails first.** The classical detector reaches AP 0.614 on GTSDB; the classifier loses 4 of 218 boxes it gets, while at the mildest noise, JPEG or haze the share of signs named right falls from 59% to 25–34%, mostly because the colour proposer no longer finds them ([finding signs](#finding-signs-in-street-photos)).
+- **Random frame splits lie by 18 points**: GTSRB frames come in tracks of 30, so validation must hold out whole tracks ([validation split](#validation-split)).
+
+The full write-up is the 7-page [technical report](report/report.pdf), built from [report/report.tex](report/report.tex); CI compiles the source on every change and keeps the PDF as a run artifact, and the committed copy is refreshed by hand.
+
+## What is in it
 
 - **Naming a sign** (GTSRB, 43 classes, signs already cropped): MobileNetV2 pretrained on ImageNet, frozen or fine-tuned; a small network trained from scratch; and HOG features with a linear SVM. Then their accuracy and calibration under eight kinds of damage, whether classical restoration or training on damage helps more, what the networks look at, and when to trust them.
 - **Finding signs in a street photo** (GTSDB, 900 photos of 1360 × 800 px): a classical detector (colour and shape proposals, a HOG + SVM verifier) feeding the best classifier, scored by average precision per sign category, clean and damaged, stage by stage.
+- **A local web demo** puts both together: damage a sign or a street photo and watch each model answer. Its weights are on Hugging Face, so it runs without training ([web demo](#web-demo)).
 
-A local web demo puts both together: damage a sign or a street photo and watch each model answer. Its weights are on Hugging Face, so it runs without training (see [Web demo](#web-demo)).
+Every result reruns with one script, [`scripts/run_all.sh`](scripts/run_all.sh) (about 30 hours on a laptop CPU). The study notes, with the libraries and the training concepts, are in [GUIDE.md](GUIDE.md).
 
-The technical report (7 pages) is [report/report.pdf](report/report.pdf), built from [report/report.tex](report/report.tex). CI compiles the source on every change and keeps the PDF as a run artifact; the committed copy is refreshed by hand. The study notes, with the libraries and the training concepts, are in [GUIDE.md](GUIDE.md).
-
-## Results so far
+## Results
 
 ### Validation split
 
@@ -205,7 +231,7 @@ The detector is classical up to the last step:
 
 **Under damage, the detector breaks long before the classifier would.** Whole test photos get the Phase 4 degradations, with blur sized to a 49 px reference crop so a median sign gets the same damage as a GTSRB crop at that severity. At severity 1, sensor noise, JPEG and dust haze already cut the signs named right from 59% to 33%, 34% and 25%, keeping 42–57% of the clean count, while the same damage on crops keeps 75–89% of the small CNN's accuracy. Noise and JPEG's colour subsampling scatter the colour masks; haze washes out the saturation the masks rely on. Overexposure is the exception: 48% are still named right at severity 5. The classifier trained on damage, given the same boxes, adds at most 4 points (defocus severity 3, 28.5% → 32.7%), since few of the lost signs ever reach it ([stages under each degradation](results/phase7/robustness/detection_degraded.png); every number: [`results/phase7/robustness/detection_degraded.md`](results/phase7/robustness/detection_degraded.md)).
 
-Reproduce:
+Reproduce (or run everything at once with `bash scripts/run_all.sh`):
 
 ```bash
 bash scripts/phase3.sh   # about 8 hours on a laptop CPU
@@ -241,6 +267,9 @@ uv run signs table results/mobilenet_frozen.json results/mobilenet_frozen_random
 | `src/signs/runs.py` | Where a run writes its files, and how a trained run is loaded back |
 | `src/signs/class_names.py` | The 43 names, in official id order |
 | `configs/` | `base.yaml` defaults and one file per experiment |
+| `scripts/` | `run_all.sh` for every result, one script per phase, and `publish_hf.py` for the demo weights |
+| `report/` | The technical report: LaTeX source and PDF |
+| `MODEL_CARD.md` | What the demo models are, how well they do, and where they fail |
 
 `data/` and `runs/` are created on your machine and are listed in `.gitignore`. The dataset is a few hundred megabytes. Checkpoints, histories and plots are produced by the commands.
 
@@ -353,6 +382,7 @@ CI runs the same lint and tests on pushes to `main` and on every pull request, o
 - Restore without being told the damage: estimate the blur kernel and the noise level from the image, as a camera would have to.
 - Dehaze with an airlight estimated from the scene around the sign, not from the crop.
 - Pick the temperature and threshold per detected condition (estimate the damage first, then calibrate for it), since one temperature cannot keep a 1% risk on clean and damaged images at once.
+- Replace the colour proposer with a small learned detector trained on damaged photos, since proposals, not naming, lose most signs under damage.
 - Read Grad-CAM from an earlier MobileNetV2 layer, or at 128 px and above only, so its heatmaps are fine enough to compare.
 
 ## License
