@@ -97,11 +97,11 @@ Figures: [accuracy against severity](results/phase5/strategies/robustness_accura
 
 **Restoration helps only where it inverts the physics.** With the exact kernel, Wiener deconvolution adds 12 to 14 points under blur, and non-local means 10 under noise. Restore and adapt then add up: under blur, *adapt + restore* is the best of the four (84%).
 
-**Restoration hurts under haze, JPEG and, once combined with training, low light.** Dark channel dehazing raises PSNR by about 2 dB yet costs the plain model 12 points, and makes it more overconfident (ECE 0.22 → 0.45). On a sign crop the brightest pixels belong to the sign, not to the haze, so the airlight estimate is wrong and the dehazed sign turns orange: the red ring, a cue the classifier relies on, is lost. The bilateral filter smooths away detail along with block edges (−4 points), and CLAHE on dark images amplifies the noise left behind.
+**Elsewhere restoration hurts.** For the plain model it costs points under haze and JPEG; for the model trained on damage it costs points under every degradation except blur and low resolution, including 3 points under noise and 14 in low light. Dark channel dehazing raises PSNR by about 2 dB yet costs the plain model 12 points, and makes it more overconfident (ECE 0.22 → 0.45). On a sign crop the brightest pixels belong to the sign, not to the haze, so the airlight estimate is wrong and the dehazed sign turns orange: the red ring, a cue the classifier relies on, is lost. The bilateral filter smooths away detail along with block edges (−4 points), and CLAHE on dark images amplifies the noise left behind.
 
 **A cleaner image is not a better answer.** Over the 40 degradation × severity pairs, PSNR gain and accuracy gain barely rank together (Spearman ρ = 0.16; 0.34 for SSIM). Inverse exposure gains 16 to 19 dB and no accuracy, because overexposure barely hurt the model in the first place.
 
-**Training on damage carries over, partly, to families it never saw.** Each run below left one family out of training (one seed each):
+**Training on damage carries over, partly, to families it never saw.** The last three rows each left one family out of training (one seed each); the first two are the 3-seed results from the table above:
 
 | Trained on | Blur (motion / defocus) | Sensor noise / low light | Dust haze | Mean degraded |
 |---|---|---|---|---|
