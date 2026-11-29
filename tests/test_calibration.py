@@ -5,12 +5,17 @@ import pytest
 
 from signs.analysis.calibration import (
     CALIBRATION_FILE,
+    FITS,
     RELIABILITY_FILE,
     RISK_COVERAGE_FILE,
     TEMPERATURE_FILE,
+    DamagedValidation,
     aurc,
     calibrate_run,
     calibration_table,
+    fit_comparison,
+    fit_files,
+    fit_table,
     fit_temperature,
     nll,
     reliability,
@@ -98,7 +103,7 @@ def test_calibrate_run_summary_and_cli(tiny_config, tmp_path):
         train(tiny_config)
         run_dirs.append(tiny_config.run_dir)
 
-    rows = calibrate_run(run_dirs[0], ["jpeg"], [2, 4])
+    rows = calibrate_run(run_dirs[0], ["jpeg"], [2, 4])["clean"]
     assert [(r["degradation"], r["severity"]) for r in rows] == [
         ("clean", 0),
         ("jpeg", 2),
@@ -146,3 +151,67 @@ def test_hog_runs_are_refused(fake_data_dir, tmp_path):
     train(config)
     with pytest.raises(ValueError, match="HOG"):
         calibrate_run(config.run_dir)
+
+
+def test_damaged_validation_draws_repeat(fake_data_dir):
+    from signs.data.dataset import SignDataset
+
+    base = SignDataset(fake_data_dir, "train", None)
+    names = ["jpeg", "haze", "low_light"]
+    first = DamagedValidation(base, names, transform=lambda image: image, seed=0)
+    again = DamagedValidation(base, names, transform=lambda image: image, seed=0)
+    assert first.draws == again.draws
+    assert set(first.families) <= set(names) and len(set(first.families)) > 1
+    assert all(1 <= severity <= 5 for _, severity in first.draws)
+    assert (first[0][0].tobytes(), first[0][1]) == (again[0][0].tobytes(), again[0][1])
+    with pytest.raises(ValueError):
+        DamagedValidation(SignDataset(fake_data_dir, "train", lambda x: x), names, None)
+
+
+def test_every_fit_scores_the_same_test_images(tiny_config, tmp_path):
+    tiny_config.train.epochs = 1
+    train(tiny_config)
+    run_dir = tiny_config.run_dir
+    results = calibrate_run(run_dir, ["jpeg", "haze"], [3], fits=FITS)
+    assert list(results) == list(FITS)
+    for fit, rows in results.items():
+        files = fit_files(fit)
+        for name in files.values():
+            assert (run_dir / name).is_file()
+        # T rescales the logits and never changes the answers.
+        assert [r["accuracy"] for r in rows] == [r["accuracy"] for r in results["clean"]]
+    held_out = json.loads((run_dir / fit_files("held_out")["temperature"]).read_text())
+    assert "exact" not in held_out
+    assert set(held_out["held_out"]) == {"jpeg", "haze"}
+    by_name = {r["degradation"]: r["temperature"] for r in results["held_out"]}
+    assert by_name["haze"] == held_out["held_out"]["haze"]["temperature"]
+    with pytest.raises(ValueError):
+        calibrate_run(run_dir, ["jpeg"], [3], fits=["held_out"])
+    with pytest.raises(ValueError):
+        fit_files("tuned")
+
+    summaries = {fit: summarize({"tiny": [run_dir]}, fit) for fit in FITS}
+    rows = fit_comparison(summaries)
+    assert [r["fit"] for r in rows] == list(FITS)
+    # held_out reports the T its degraded rows used, one per family.
+    families = [r["temperature"] for r in results["held_out"] if r["degradation"] != "clean"]
+    assert rows[-1]["temperature"] == pytest.approx(np.mean(families), abs=1e-6)
+
+    # A clean file from before the temperature column still summarizes.
+    path = run_dir / CALIBRATION_FILE
+    lines = [line.split(",") for line in path.read_text().splitlines()]
+    column = lines[0].index("temperature")
+    kept = [",".join(c for i, c in enumerate(line) if i != column) for line in lines]
+    path.write_text("\n".join(kept) + "\n")
+    assert summarize({"tiny": [run_dir]})["conditions"][0]["temperature"] == ""
+    assert fit_comparison({"clean": summarize({"tiny": [run_dir]})})[0]["temperature"] > 0
+    assert rows[0]["worst_severity"] == 3
+    assert "clean + damaged validation" in fit_table(rows)
+
+    out = tmp_path / "fits"
+    main(["calibration-summary", f"tiny={run_dir}", "--out", str(out), "--fit-on", *FITS])
+    for name in ("fit_comparison.md", "fit_comparison.csv", "fit_comparison.png"):
+        assert (out / name).is_file()
+    assert (out / "damaged" / "calibration.md").is_file()
+    # Every fit is on disk: the command has nothing left to do.
+    main(["calibrate", str(run_dir), "--degradations", "jpeg", "haze", "--fit-on", *FITS])

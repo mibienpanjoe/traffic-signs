@@ -302,12 +302,15 @@ def cmd_gradcam(args) -> None:
 
 
 def cmd_calibrate(args) -> None:
-    from signs.analysis.calibration import CALIBRATION_FILE, calibrate_run
+    from signs.analysis.calibration import calibrate_run, fit_files
 
     for run in args.runs:
-        if (Path(run) / CALIBRATION_FILE).is_file() and not args.overwrite:
-            print(f"{run}: {CALIBRATION_FILE} exists, skipping (--overwrite to score again)")
-            continue
+        fits = args.fit_on
+        if not args.overwrite:
+            fits = [f for f in fits if not (Path(run) / fit_files(f)["calibration"]).is_file()]
+            if not fits:
+                print(f"{run}: already calibrated for every fit, skipping (--overwrite to redo)")
+                continue
         calibrate_run(
             run,
             args.degradations,
@@ -315,17 +318,16 @@ def cmd_calibrate(args) -> None:
             seed=args.seed,
             workers=args.workers,
             target_risk=args.target_risk,
+            fits=fits,
         )
         print(f"saved calibration files in {run}")
 
 
-def cmd_calibration_summary(args) -> None:
-    from signs.analysis.calibration import calibration_table, summarize
+def _calibration_folder(summary: dict, out: Path) -> None:
+    from signs.analysis.calibration import calibration_table
     from signs.runs import write_csv
     from signs.viz.figures import plot_ece_by_severity, plot_reliability, plot_risk_coverage
 
-    summary = summarize(_labelled(args.models, lambda first: first.name))
-    out = args.out
     out.mkdir(parents=True, exist_ok=True)
     for name in ("conditions", "reliability", "curves", "runs"):
         write_csv(out / f"{name}.csv", summary[name])
@@ -341,6 +343,28 @@ def cmd_calibration_summary(args) -> None:
     plot_ece_by_severity(summary["conditions"], out / "ece_by_severity.png")
     print(table, end="")
     print(f"saved 4 tables, calibration.md and 3 figures in {out}")
+
+
+def cmd_calibration_summary(args) -> None:
+    from signs.analysis.calibration import fit_comparison, fit_table, summarize
+    from signs.runs import write_csv
+    from signs.viz.figures import plot_fit_comparison
+
+    models = _labelled(args.models, lambda first: first.name)
+    fits = list(dict.fromkeys(args.fit_on))
+    if len(fits) == 1:
+        _calibration_folder(summarize(models, fits[0]), args.out)
+        return
+    summaries = {fit: summarize(models, fit) for fit in fits}
+    for fit, summary in summaries.items():
+        _calibration_folder(summary, args.out / fit)
+    rows = fit_comparison(summaries)
+    write_csv(args.out / "fit_comparison.csv", rows)
+    table = fit_table(rows)
+    (args.out / "fit_comparison.md").write_text(table)
+    plot_fit_comparison(rows, args.out / "fit_comparison.png")
+    print(table, end="")
+    print(f"saved fit_comparison.csv, .md and .png in {args.out}")
 
 
 def cmd_restoration_gain(args) -> None:
@@ -598,6 +622,13 @@ def build_parser() -> argparse.ArgumentParser:
         default=0.01,
         help="error rate the threshold allows on validation (default: 0.01)",
     )
+    calibrate.add_argument(
+        "--fit-on",
+        nargs="+",
+        default=["clean"],
+        choices=["clean", "damaged", "mixed", "held_out"],
+        help="validation images T and the threshold are fitted on, one or more (default: clean)",
+    )
     calibrate.add_argument("--overwrite", action="store_true", help="score runs again")
     calibrate.set_defaults(func=cmd_calibrate)
 
@@ -611,6 +642,13 @@ def build_parser() -> argparse.ArgumentParser:
         help="one model per argument; several runs (seeds) separated by commas",
     )
     calibration_summary.add_argument("--out", type=Path, default=Path("results/calibration"))
+    calibration_summary.add_argument(
+        "--fit-on",
+        nargs="+",
+        default=["clean"],
+        choices=["clean", "damaged", "mixed", "held_out"],
+        help="fits to summarize; with several, one folder each and a comparison (default: clean)",
+    )
     calibration_summary.set_defaults(func=cmd_calibration_summary)
 
     gain = commands.add_parser(

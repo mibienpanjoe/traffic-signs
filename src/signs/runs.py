@@ -16,6 +16,7 @@ calibration.csv      temperature scaling and selective prediction, per condition
 reliability.csv      confidence bins, before and after scaling (`signs calibrate`)
 risk_coverage.csv    error among answered images against the share answered
 temperature.json     the fitted temperature and the abstention threshold
+*_damaged, *_mixed, *_held_out   the same four, fitted on other validation images
 """
 
 import csv
@@ -50,6 +51,16 @@ RUN_FILES = (
     "reliability.csv",
     "risk_coverage.csv",
     "temperature.json",
+    *(
+        f"{stem}_{fit}.{ext}"
+        for fit in ("damaged", "mixed", "held_out")
+        for stem, ext in (
+            ("calibration", "csv"),
+            ("reliability", "csv"),
+            ("risk_coverage", "csv"),
+            ("temperature", "json"),
+        )
+    ),
     "confusion_matrix.png",
 )
 
