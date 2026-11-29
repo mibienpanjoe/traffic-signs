@@ -77,6 +77,45 @@ def cmd_gtsdb_explore(args) -> None:
     )
 
 
+def cmd_proposals(args) -> None:
+    import json
+
+    from signs.detection import gtsdb
+    from signs.detection import proposal_eval as pe
+
+    boxes = gtsdb.parse_ground_truth(args.data_dir / "gt.txt")
+    split = gtsdb.official_split(boxes)
+    args.out.mkdir(parents=True, exist_ok=True)
+    config_path = args.out / "config.json"
+    if args.tune:
+        names = split["train"][:: args.tune_step]
+        config, rows = pe.tune(args.data_dir, names, boxes, args.budget, args.workers)
+        config_path.write_text(json.dumps(pe.config_to_dict(config), indent=2) + "\n")
+        from signs.runs import write_csv
+
+        write_csv(args.out / "tuning.csv", rows)
+        print(f"saved {config_path} and {args.out / 'tuning.csv'}")
+    config = pe.load_config(config_path)
+    summaries = []
+    for side in args.splits:
+        result = pe.evaluate(args.data_dir, split[side], boxes, config, args.workers)
+        summary = pe.write_report(args.out, side, result, config)
+        summaries.append(summary)
+        recall = summary["recall"]
+        print(
+            f"{side}: recall {recall['all']['recall']:.3f} of {recall['all']['signs']} signs, "
+            f"{summary['proposals_per_photo']:.1f} proposals/photo, "
+            f"{summary['seconds_per_photo']:.2f} s/photo"
+        )
+        for key, row in recall.items():
+            if key != "all":
+                print(f"  {key:>12}: {row['recall']}  ({row['found']}/{row['signs']})")
+    print(f"saved {pe.write_markdown(args.out, summaries)}")
+    example = split["train"][0] if "00073.png" not in split["train"] else "00073.png"
+    pe.example_figure(args.data_dir, example, boxes[example], config, args.out / "example.png")
+    print(f"saved {args.out / 'example.png'}")
+
+
 def cmd_explore(args) -> None:
     from signs.explore import explore
 
@@ -456,6 +495,31 @@ def build_parser() -> argparse.ArgumentParser:
     )
     gtsdb_explore.add_argument("--split-seed", type=int, default=42)
     gtsdb_explore.set_defaults(func=cmd_gtsdb_explore)
+
+    proposals = commands.add_parser(
+        "proposals", help="colour-and-shape sign proposals on GTSDB: recall and box count"
+    )
+    proposals.add_argument("--data-dir", type=Path, default=Path("data/gtsdb"))
+    proposals.add_argument("--out", type=Path, default=Path("results/phase7/proposals"))
+    proposals.add_argument(
+        "--splits", nargs="+", default=["train", "val"], choices=["train", "val", "test"]
+    )
+    proposals.add_argument(
+        "--tune",
+        action="store_true",
+        help="grid-search thresholds on training photos first, save config.json in --out",
+    )
+    proposals.add_argument(
+        "--tune-step", type=int, default=4, help="tune on every n-th training photo (default 4)"
+    )
+    proposals.add_argument(
+        "--budget",
+        type=float,
+        default=80.0,
+        help="most proposals per photo the tuned config may average",
+    )
+    proposals.add_argument("--workers", type=int, default=6)
+    proposals.set_defaults(func=cmd_proposals)
 
     explore = commands.add_parser("explore", help="class counts and one photo per class")
     _add_config_args(explore)
