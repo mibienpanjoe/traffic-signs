@@ -1,0 +1,26 @@
+name: Report
+
+on:
+  push:
+    branches: [main]
+    paths: ["report/**", "results/**", ".github/workflows/report.yml"]
+  pull_request:
+    paths: ["report/**", "results/**", ".github/workflows/report.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: xu-cheng/latex-action@v3
+        with:
+          root_file: report.tex
+          working_directory: report
+      - uses: actions/upload-artifact@v4
+        with:
+          name: report
+          path: report/report.pdf
