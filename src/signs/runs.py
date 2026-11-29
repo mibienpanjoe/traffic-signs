@@ -12,6 +12,10 @@ profile.json         size and CPU latency, written by `signs profile`
 robustness.csv       scores under each degradation, written by `signs benchmark`
 robustness_restored.csv  the same, with each image restored first (`--restore`)
 frequency.csv        scores on low- and high-pass filtered images (`signs frequency`)
+calibration.csv      temperature scaling and selective prediction, per condition
+reliability.csv      confidence bins, before and after scaling (`signs calibrate`)
+risk_coverage.csv    error among answered images against the share answered
+temperature.json     the fitted temperature and the abstention threshold
 """
 
 import csv
@@ -42,6 +46,10 @@ RUN_FILES = (
     "robustness.csv",
     "robustness_restored.csv",
     "frequency.csv",
+    "calibration.csv",
+    "reliability.csv",
+    "risk_coverage.csv",
+    "temperature.json",
     "confusion_matrix.png",
 )
 

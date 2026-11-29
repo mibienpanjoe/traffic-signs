@@ -301,6 +301,48 @@ def cmd_gradcam(args) -> None:
         print(f"saved attention.csv and 2 figures in {out}")
 
 
+def cmd_calibrate(args) -> None:
+    from signs.analysis.calibration import CALIBRATION_FILE, calibrate_run
+
+    for run in args.runs:
+        if (Path(run) / CALIBRATION_FILE).is_file() and not args.overwrite:
+            print(f"{run}: {CALIBRATION_FILE} exists, skipping (--overwrite to score again)")
+            continue
+        calibrate_run(
+            run,
+            args.degradations,
+            args.severities,
+            seed=args.seed,
+            workers=args.workers,
+            target_risk=args.target_risk,
+        )
+        print(f"saved calibration files in {run}")
+
+
+def cmd_calibration_summary(args) -> None:
+    from signs.analysis.calibration import calibration_table, summarize
+    from signs.runs import write_csv
+    from signs.viz.figures import plot_ece_by_severity, plot_reliability, plot_risk_coverage
+
+    summary = summarize(_labelled(args.models, lambda first: first.name))
+    out = args.out
+    out.mkdir(parents=True, exist_ok=True)
+    for name in ("conditions", "reliability", "curves", "runs"):
+        write_csv(out / f"{name}.csv", summary[name])
+    table = calibration_table(summary)
+    (out / "calibration.md").write_text(table)
+    targets = {r["target_risk"] for r in summary["runs"]}
+    plot_reliability(summary["reliability"], out / "reliability.png")
+    plot_risk_coverage(
+        summary["curves"],
+        out / "risk_coverage.png",
+        target_risk=targets.pop() if len(targets) == 1 else None,
+    )
+    plot_ece_by_severity(summary["conditions"], out / "ece_by_severity.png")
+    print(table, end="")
+    print(f"saved 4 tables, calibration.md and 3 figures in {out}")
+
+
 def cmd_restoration_gain(args) -> None:
     import csv
 
@@ -534,6 +576,42 @@ def build_parser() -> argparse.ArgumentParser:
     gradcam.add_argument("--per-row", type=int, default=6, help="examples per gallery row")
     gradcam.add_argument("--seed", type=int, default=0, help="seed for noise and blur direction")
     gradcam.set_defaults(func=cmd_gradcam)
+
+    calibrate = commands.add_parser(
+        "calibrate",
+        help="fit a temperature on validation, then score calibration and selective prediction",
+    )
+    calibrate.add_argument("runs", type=Path, nargs="+", help="network run folders")
+    calibrate.add_argument(
+        "--degradations", nargs="+", default=None, help="names to score (default: all)"
+    )
+    calibrate.add_argument(
+        "--severities", type=int, nargs="+", default=[1, 3, 5], help="severities (default: 1 3 5)"
+    )
+    calibrate.add_argument("--seed", type=int, default=0, help="seed for noise and blur direction")
+    calibrate.add_argument(
+        "--workers", type=int, default=None, help="loader workers (default: the run's config)"
+    )
+    calibrate.add_argument(
+        "--target-risk",
+        type=float,
+        default=0.01,
+        help="error rate the threshold allows on validation (default: 0.01)",
+    )
+    calibrate.add_argument("--overwrite", action="store_true", help="score runs again")
+    calibrate.set_defaults(func=cmd_calibrate)
+
+    calibration_summary = commands.add_parser(
+        "calibration-summary", help="compare calibrated models: table, reliability, risk–coverage"
+    )
+    calibration_summary.add_argument(
+        "models",
+        nargs="+",
+        metavar="[LABEL=]RUN[,RUN...]",
+        help="one model per argument; several runs (seeds) separated by commas",
+    )
+    calibration_summary.add_argument("--out", type=Path, default=Path("results/calibration"))
+    calibration_summary.set_defaults(func=cmd_calibration_summary)
 
     gain = commands.add_parser(
         "restoration-gain", help="compare restoration's PSNR/SSIM gain with its accuracy gain"
