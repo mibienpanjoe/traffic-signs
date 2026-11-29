@@ -273,6 +273,34 @@ def cmd_frequency_summary(args) -> None:
     print(f"saved frequency.csv, frequency.md and 2 figures in {out}")
 
 
+def cmd_gradcam(args) -> None:
+    from signs.analysis.gradcam import attention_shift, degraded_examples, gallery_examples
+    from signs.runs import write_csv
+    from signs.viz.figures import plot_gradcam_degraded, plot_gradcam_gallery
+
+    for run in args.runs:
+        out = args.out / Path(run).name
+        out.mkdir(parents=True, exist_ok=True)
+        rows = attention_shift(
+            run, args.degradations, args.severity, images=args.images, seed=args.seed
+        )
+        write_csv(out / "attention.csv", rows)
+        found = gallery_examples(run, per_row=args.per_row, seed=args.seed)
+        plot_gradcam_gallery(
+            found, out / "gradcam_gallery.png", title=f"{Path(run).name}: speed limits"
+        )
+        grid = degraded_examples(run, severity=args.severity, seed=args.seed)
+        plot_gradcam_degraded(
+            grid,
+            out / "gradcam_degraded.png",
+            title=(
+                f"{Path(run).name}: heatmap of the predicted class, clean and at severity "
+                f"{args.severity} (red title: wrong)"
+            ),
+        )
+        print(f"saved attention.csv and 2 figures in {out}")
+
+
 def cmd_restoration_gain(args) -> None:
     import csv
 
@@ -490,6 +518,22 @@ def build_parser() -> argparse.ArgumentParser:
         "--min-size", type=int, default=64, help="smallest example sign, in pixels"
     )
     frequency_summary.set_defaults(func=cmd_frequency_summary)
+
+    gradcam = commands.add_parser(
+        "gradcam", help="Grad-CAM galleries and how attention moves under degradation"
+    )
+    gradcam.add_argument("runs", type=Path, nargs="+", help="network run folders")
+    gradcam.add_argument("--out", type=Path, default=Path("results/gradcam"))
+    gradcam.add_argument(
+        "--degradations", nargs="+", default=None, help="names to measure (default: all)"
+    )
+    gradcam.add_argument("--severity", type=int, default=3, help="severity (default: 3)")
+    gradcam.add_argument(
+        "--images", type=int, default=500, help="evenly spaced test images for attention.csv"
+    )
+    gradcam.add_argument("--per-row", type=int, default=6, help="examples per gallery row")
+    gradcam.add_argument("--seed", type=int, default=0, help="seed for noise and blur direction")
+    gradcam.set_defaults(func=cmd_gradcam)
 
     gain = commands.add_parser(
         "restoration-gain", help="compare restoration's PSNR/SSIM gain with its accuracy gain"

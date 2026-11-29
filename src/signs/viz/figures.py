@@ -396,3 +396,60 @@ def plot_frequency_examples(image, size: int, cutoffs, path: Path) -> None:
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     figure.savefig(path, dpi=140)
     plt.close(figure)
+
+
+def _overlay(axis, example, title: str) -> None:
+    axis.imshow(example["image"])
+    axis.imshow(example["cam"], cmap="jet", alpha=0.4, vmin=0, vmax=1)
+    right = example["prediction"] == example["truth"]
+    axis.set_title(title, fontsize=6.5, color="black" if right else "firebrick")
+    axis.set_xticks([])
+    axis.set_yticks([])
+
+
+def plot_gradcam_gallery(found: dict, path: Path, title: str = "") -> None:
+    """Two rows of heatmaps: right answers, then wrong ones."""
+    from signs.class_names import CLASS_NAMES
+
+    columns = max(len(found["right"]), len(found["wrong"]), 1)
+    figure, axes = plt.subplots(2, columns, figsize=(1.7 * columns, 4.4), squeeze=False)
+    for row, kind in enumerate(("right", "wrong")):
+        for column in range(columns):
+            axis = axes[row, column]
+            if column >= len(found[kind]):
+                axis.axis("off")
+                continue
+            example = found[kind][column]
+            label = (
+                f"{CLASS_NAMES[example['truth']]}\n"
+                f"→ {CLASS_NAMES[example['prediction']]} ({example['confidence']:.0%})"
+            )
+            _overlay(axis, example, label)
+        axes[row, 0].set_ylabel(kind, fontsize=9)
+    figure.suptitle(title or "Grad-CAM of the predicted class (red title: wrong)", fontsize=9)
+    figure.tight_layout()
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    figure.savefig(path, dpi=140)
+    plt.close(figure)
+
+
+def plot_gradcam_degraded(grid: list[list[dict]], path: Path, title: str = "") -> None:
+    """One row per sign: its heatmap clean and under each degradation."""
+    from signs.class_names import CLASS_NAMES
+
+    rows, columns = len(grid), len(grid[0])
+    figure, axes = plt.subplots(
+        rows, columns, figsize=(1.35 * columns, 1.6 * rows + 0.5), squeeze=False
+    )
+    for row, examples in enumerate(grid):
+        for column, example in enumerate(examples):
+            label = f"{example['title']}\n→ {CLASS_NAMES[example['prediction']][:18]}"
+            _overlay(axes[row, column], example, label)
+    figure.suptitle(
+        title or "Grad-CAM of the predicted class, clean and degraded (red title: wrong)",
+        fontsize=9,
+    )
+    figure.tight_layout()
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    figure.savefig(path, dpi=140)
+    plt.close(figure)
