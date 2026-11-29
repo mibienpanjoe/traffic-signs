@@ -223,7 +223,7 @@ def markdown(rows: list[dict], classifiers: list[str]) -> str:
         "",
         "| degradation | severity | proposed | kept | named right | AP any sign | "
         "AP prohibitory | AP danger | AP mandatory | AP other | "
-        + " | ".join(f"AP any sign, {c}" for c in classifiers[1:])
+        + " | ".join(f"named right, {c}" for c in classifiers[1:])
         + " |",
         "|---|---|---|---|---|---|---|---|---|---|" + "---|" * len(classifiers[1:]),
     ]

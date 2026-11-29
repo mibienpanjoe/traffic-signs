@@ -2,7 +2,7 @@
 
 Whole photos damaged, blur sized to a 49 px reference crop (the median sign plus the GTSRB border). Verifier cut fixed at the clean validation best-F1 value. Stage shares use the clean CNN classifier; the last column names the same kept boxes with the other one. AP is for any sign (box right, class ignored) and per category (class decides the category).
 
-| degradation | severity | proposed | kept | named right | AP any sign | AP prohibitory | AP danger | AP mandatory | AP other | AP any sign, damage-trained CNN |
+| degradation | severity | proposed | kept | named right | AP any sign | AP prohibitory | AP danger | AP mandatory | AP other | named right, damage-trained CNN |
 |---|---|---|---|---|---|---|---|---|---|---|
 | clean | 0 | 68.7% | 60.4% | 59.3% | 0.614 | 0.746 | 0.700 | 0.579 | 0.315 | 59.8% |
 | motion_blur | 1 | 63.7% | 55.4% | 54.3% | 0.554 | 0.674 | 0.623 | 0.574 | 0.280 | 55.1% |
