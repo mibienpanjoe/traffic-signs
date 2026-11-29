@@ -2,6 +2,8 @@
 
 signs download
 signs explore
+signs gtsdb-download
+signs gtsdb-explore
 signs train   --config configs/mobilenet_frozen.yaml [--set train.epochs=10]
 signs eval    --run runs/mobilenet_frozen
 signs predict path/to/sign.jpg --run runs/mobilenet_frozen
@@ -55,6 +57,24 @@ def cmd_download(args) -> None:
     from signs.data.download import download
 
     download(Path(_config(args).data.data_dir))
+
+
+def cmd_gtsdb_download(args) -> None:
+    from signs.detection.gtsdb import download
+
+    download(args.data_dir, keep_archive=args.keep_archive)
+
+
+def cmd_gtsdb_explore(args) -> None:
+    from signs.detection.explore import explore
+
+    explore(
+        args.data_dir,
+        args.out,
+        val_fraction=args.val_fraction,
+        block=args.block,
+        seed=args.split_seed,
+    )
 
 
 def cmd_explore(args) -> None:
@@ -415,6 +435,27 @@ def build_parser() -> argparse.ArgumentParser:
     download = commands.add_parser("download", help="fetch the GTSRB tables into data/hf/")
     _add_config_args(download)
     download.set_defaults(func=cmd_download)
+
+    gtsdb_download = commands.add_parser(
+        "gtsdb-download", help="fetch the GTSDB street photos and boxes into data/gtsdb/"
+    )
+    gtsdb_download.add_argument("--data-dir", type=Path, default=Path("data/gtsdb"))
+    gtsdb_download.add_argument(
+        "--keep-archive", action="store_true", help="keep the 1.7 GB zip after extracting"
+    )
+    gtsdb_download.set_defaults(func=cmd_gtsdb_download)
+
+    gtsdb_explore = commands.add_parser(
+        "gtsdb-explore", help="GTSDB split, sign counts and sizes, a few annotated scenes"
+    )
+    gtsdb_explore.add_argument("--data-dir", type=Path, default=Path("data/gtsdb"))
+    gtsdb_explore.add_argument("--out", type=Path, default=Path("results/phase7/gtsdb"))
+    gtsdb_explore.add_argument("--val-fraction", type=float, default=0.2)
+    gtsdb_explore.add_argument(
+        "--block", type=int, default=20, help="consecutive training photos kept together"
+    )
+    gtsdb_explore.add_argument("--split-seed", type=int, default=42)
+    gtsdb_explore.set_defaults(func=cmd_gtsdb_explore)
 
     explore = commands.add_parser("explore", help="class counts and one photo per class")
     _add_config_args(explore)
