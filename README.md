@@ -11,7 +11,7 @@ Two benchmarks, two halves of the problem:
 
 A local web demo puts both together: damage a sign or a street photo and watch each model answer. Its weights are on Hugging Face, so it runs without training (see [Web demo](#web-demo)).
 
-The study notes, with the libraries and the training concepts, are in [GUIDE.md](GUIDE.md).
+The technical report (7 pages) is [report/report.pdf](report/report.pdf), built from [report/report.tex](report/report.tex). CI compiles the source on every change and keeps the PDF as a run artifact; the committed copy is refreshed by hand. The study notes, with the libraries and the training concepts, are in [GUIDE.md](GUIDE.md).
 
 ## Results so far
 
