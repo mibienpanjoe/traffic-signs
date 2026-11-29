@@ -188,3 +188,51 @@ def test_restoration_figure_is_drawn(fake_data_dir, tmp_path):
         ]
     )
     assert out.is_file()
+
+
+def test_restoration_gain_pairs_quality_with_accuracy(tmp_path):
+    from signs.analysis.restoration_quality import rank_correlation, restoration_gain
+
+    quality = [
+        {
+            "degradation": "jpeg",
+            "severity": s,
+            "restoration": "Bilateral filter",
+            "psnr_degraded": 30 - s,
+            "psnr_restored": 29 - s,
+            "ssim_degraded": 0.9,
+            "ssim_restored": 0.85,
+        }
+        for s in (1, 2)
+    ]
+    strategies = [
+        {"model": model, "degradation": "jpeg", "severity": str(s), "accuracy_mean": str(value)}
+        for model, values in (("nothing", (0.8, 0.6)), ("restore", (0.85, 0.7)))
+        for s, value in zip((1, 2), values, strict=True)
+    ]
+    gains = restoration_gain(quality, strategies, "nothing", "restore")
+    assert [g["psnr_gain"] for g in gains] == [-1, -1]
+    assert [g["accuracy_gain"] for g in gains] == pytest.approx([0.05, 0.1])
+    assert rank_correlation([1, 2, 3], [10, 20, 30]) == pytest.approx(1)
+    with pytest.raises(ValueError, match="needs rows"):
+        restoration_gain(quality, strategies, "nothing", "missing")
+
+    quality_csv, strategy_csv = tmp_path / "q.csv", tmp_path / "s.csv"
+    for path, rows in ((quality_csv, quality), (strategy_csv, strategies)):
+        with path.open("w", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+            writer.writeheader()
+            writer.writerows(rows)
+    out = tmp_path / "gain"
+    main(
+        [
+            "restoration-gain",
+            "--quality",
+            str(quality_csv),
+            "--strategies",
+            str(strategy_csv),
+            "--out",
+            str(out),
+        ]
+    )
+    assert (tmp_path / "gain.csv").is_file() and (tmp_path / "gain.png").is_file()

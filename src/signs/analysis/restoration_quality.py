@@ -78,3 +78,52 @@ def restoration_quality(data_dir, images: int = 500, seed: int = 0) -> list[dict
                 f"{row['ssim_restored']:.3f}"
             )
     return rows
+
+
+def restoration_gain(
+    quality_rows: list[dict], strategy_rows: list[dict], baseline: str, restored: str
+) -> list[dict]:
+    """Per degradation × severity: what restoration did to PSNR, SSIM and accuracy.
+
+    quality_rows come from `restoration_quality`, strategy_rows from
+    `signs robustness` (robustness.csv), where `baseline` and `restored`
+    are the labels of the same model without and with restoration.
+    """
+
+    def accuracy(label):
+        return {
+            (row["degradation"], int(row["severity"])): float(row["accuracy_mean"])
+            for row in strategy_rows
+            if row["model"] == label
+        }
+
+    before, after = accuracy(baseline), accuracy(restored)
+    if not before or not after:
+        raise ValueError(f"the strategy table needs rows for {baseline!r} and {restored!r}")
+    gains = []
+    for row in quality_rows:
+        key = (row["degradation"], int(row["severity"]))
+        if key not in before or key not in after:
+            continue
+        gains.append(
+            {
+                "degradation": key[0],
+                "severity": key[1],
+                "restoration": row["restoration"],
+                "psnr_gain": round(float(row["psnr_restored"]) - float(row["psnr_degraded"]), 4),
+                "ssim_gain": round(float(row["ssim_restored"]) - float(row["ssim_degraded"]), 4),
+                "accuracy_gain": round(after[key] - before[key], 6),
+            }
+        )
+    if not gains:
+        raise ValueError("the quality and strategy tables share no degradation and severity")
+    return gains
+
+
+def rank_correlation(x, y) -> float:
+    """Spearman's ρ: the correlation of the ranks, so only the order matters."""
+    from scipy.stats import spearmanr
+
+    if len(set(x)) < 2 or len(set(y)) < 2:
+        return float("nan")  # a constant has no ranking to correlate
+    return float(spearmanr(x, y).statistic)

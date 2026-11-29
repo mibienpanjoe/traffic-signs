@@ -231,6 +231,29 @@ def cmd_robustness(args) -> None:
     print(f"saved robustness.csv, robustness.md and {figures} figures in {out}")
 
 
+def cmd_restoration_gain(args) -> None:
+    import csv
+
+    from signs.analysis.restoration_quality import rank_correlation, restoration_gain
+    from signs.runs import write_csv
+    from signs.viz.figures import plot_restoration_gain
+
+    def read(path):
+        with Path(path).open() as handle:
+            return list(csv.DictReader(handle))
+
+    gains = restoration_gain(
+        read(args.quality), read(args.strategies), args.baseline, args.restored
+    )
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    write_csv(args.out.with_suffix(".csv"), gains)
+    plot_restoration_gain(gains, args.out.with_suffix(".png"))
+    for metric in ("psnr_gain", "ssim_gain"):
+        rho = rank_correlation([g[metric] for g in gains], [g["accuracy_gain"] for g in gains])
+        print(f"Spearman correlation of {metric} with accuracy_gain: {rho:+.2f}")
+    print(f"saved {args.out.with_suffix('.csv')} and {args.out.with_suffix('.png')}")
+
+
 def cmd_eval(args) -> None:
     from signs.evaluate import evaluate
 
@@ -390,6 +413,18 @@ def build_parser() -> argparse.ArgumentParser:
     )
     robustness.add_argument("--out", type=Path, default=Path("results/robustness"))
     robustness.set_defaults(func=cmd_robustness)
+
+    gain = commands.add_parser(
+        "restoration-gain", help="compare restoration's PSNR/SSIM gain with its accuracy gain"
+    )
+    gain.add_argument("--quality", type=Path, required=True, help="restoration-quality CSV")
+    gain.add_argument("--strategies", type=Path, required=True, help="robustness.csv of a summary")
+    gain.add_argument(
+        "--baseline", default="nothing", help="label of the model without restoration"
+    )
+    gain.add_argument("--restored", default="restore", help="label of the same model, restored")
+    gain.add_argument("--out", type=Path, default=Path("results/restoration_gain"))
+    gain.set_defaults(func=cmd_restoration_gain)
 
     run_help = "run folder (default: the run of the default config)"
     evaluate = commands.add_parser("eval", help="score a run on the official test set")
