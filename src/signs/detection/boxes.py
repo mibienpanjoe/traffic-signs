@@ -35,10 +35,11 @@ def iou_matrix(a, b) -> np.ndarray:
 def match(detections, truths, scores=None, threshold: float = 0.5) -> list[int]:
     """Greedy one-to-one matching, the PASCAL VOC way.
 
-    Detections are taken from the highest score down; each takes the
-    unmatched truth it overlaps most, if that overlap reaches the
-    threshold. Returns, per detection in the given order, the index of
-    its truth or -1.
+    Detections are taken from the highest score down. Each looks at the
+    truth it overlaps most: if that overlap reaches the threshold and the
+    truth is still free, it is matched; otherwise the detection is a
+    false positive, even if it also covers a free neighbouring sign.
+    Returns, per detection in the given order, the index of its truth or -1.
     """
     overlaps = iou_matrix(detections, truths)
     n = overlaps.shape[0]
@@ -48,9 +49,8 @@ def match(detections, truths, scores=None, threshold: float = 0.5) -> list[int]:
     for i in order:
         if not overlaps.shape[1]:
             break
-        candidates = np.where(taken, -1.0, overlaps[i])
-        j = int(np.argmax(candidates))
-        if candidates[j] >= threshold:
+        j = int(np.argmax(overlaps[i]))
+        if overlaps[i, j] >= threshold and not taken[j]:
             taken[j] = True
             result[i] = j
     return result

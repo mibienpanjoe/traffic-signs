@@ -231,9 +231,12 @@ def empty_photos(boxes: dict[str, list[Box]]) -> frozenset[int]:
     return frozenset(image_index(name) for name, signs in boxes.items() if not signs)
 
 
-def official_split(boxes: dict[str, list[Box]], **split_args) -> dict[str, list[str]]:
+SPLIT_DEFAULTS = {"val_fraction": 0.2, "block": 20, "seed": 42}
+
+
+def official_split(boxes: dict[str, list[Box]]) -> dict[str, list[str]]:
     """The split every Phase 7 step uses: `split_images` stratified by these boxes."""
-    return split_images(n_images=len(boxes), empty=empty_photos(boxes), **split_args)
+    return split_images(n_images=len(boxes), empty=empty_photos(boxes), **SPLIT_DEFAULTS)
 
 
 # ---------------------------------------------------------------- dataset
@@ -242,7 +245,7 @@ def official_split(boxes: dict[str, list[Box]], **split_args) -> dict[str, list[
 class Scenes:
     """The photos of one split with their boxes; scenes[i] is (RGB array, boxes, name)."""
 
-    def __init__(self, data_dir: Path, split: str, **split_args):
+    def __init__(self, data_dir: Path, split: str):
         if split not in SPLITS:
             raise ValueError(f"unknown split {split!r}; known: {list(SPLITS)}")
         self.data_dir = Path(data_dir)
@@ -250,7 +253,7 @@ class Scenes:
         if not gt.is_file():
             raise FileNotFoundError(f"{gt} is missing; run `signs gtsdb-download` first")
         all_boxes = parse_ground_truth(gt)
-        self.names = official_split(all_boxes, **split_args)[split]
+        self.names = official_split(all_boxes)[split]
         self.boxes = {name: all_boxes[name] for name in self.names}
 
     def __len__(self) -> int:
