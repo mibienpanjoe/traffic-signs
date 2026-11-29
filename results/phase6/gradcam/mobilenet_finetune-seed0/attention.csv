@@ -1,0 +1,10 @@
+run_name,degradation,severity,images,accuracy,centre_share,centre_share_speed_limits,similarity_to_clean
+mobilenet_finetune-seed0,clean,0,500,0.858,0.423113,0.417944,1.0
+mobilenet_finetune-seed0,motion_blur,3,500,0.608,0.432823,0.357286,0.559558
+mobilenet_finetune-seed0,defocus_blur,3,500,0.606,0.433041,0.332114,0.558082
+mobilenet_finetune-seed0,sensor_noise,3,500,0.522,0.407084,0.3782,0.549432
+mobilenet_finetune-seed0,low_light,3,500,0.292,0.361948,0.347618,0.507073
+mobilenet_finetune-seed0,overexposure,3,500,0.824,0.426064,0.418464,0.735956
+mobilenet_finetune-seed0,low_resolution,3,500,0.594,0.420411,0.358391,0.561945
+mobilenet_finetune-seed0,jpeg,3,500,0.486,0.397959,0.349795,0.54008
+mobilenet_finetune-seed0,haze,3,500,0.514,0.426346,0.405516,0.535336

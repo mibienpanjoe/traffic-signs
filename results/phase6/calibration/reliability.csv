@@ -1,0 +1,481 @@
+model,group,scaling,bin_low,bin_high,count,confidence,accuracy
+Small CNN,clean,before,0.0,0.066667,0,,
+Small CNN,clean,before,0.066667,0.133333,24,0.121899,0.208333
+Small CNN,clean,before,0.133333,0.2,136,0.17271,0.316176
+Small CNN,clean,before,0.2,0.266667,253,0.234602,0.391304
+Small CNN,clean,before,0.266667,0.333333,375,0.302511,0.466666
+Small CNN,clean,before,0.333333,0.4,483,0.366198,0.498964
+Small CNN,clean,before,0.4,0.466667,545,0.433736,0.640367
+Small CNN,clean,before,0.466667,0.533333,662,0.499253,0.661631
+Small CNN,clean,before,0.533333,0.6,695,0.567131,0.752518
+Small CNN,clean,before,0.6,0.666667,794,0.634936,0.814861
+Small CNN,clean,before,0.666667,0.733333,879,0.700129,0.874857
+Small CNN,clean,before,0.733333,0.8,1058,0.769606,0.917769
+Small CNN,clean,before,0.8,0.866667,1677,0.835094,0.958259
+Small CNN,clean,before,0.866667,0.933333,2819,0.903381,0.987229
+Small CNN,clean,before,0.933333,1.0,27490,0.988942,0.998982
+Small CNN,clean,after,0.0,0.066667,0,,
+Small CNN,clean,after,0.066667,0.133333,0,,
+Small CNN,clean,after,0.133333,0.2,6,0.183566,0.333333
+Small CNN,clean,after,0.2,0.266667,46,0.234972,0.260869
+Small CNN,clean,after,0.266667,0.333333,95,0.304351,0.28421
+Small CNN,clean,after,0.333333,0.4,160,0.367828,0.36875
+Small CNN,clean,after,0.4,0.466667,237,0.436859,0.392405
+Small CNN,clean,after,0.466667,0.533333,404,0.502488,0.519802
+Small CNN,clean,after,0.533333,0.6,444,0.566897,0.515766
+Small CNN,clean,after,0.6,0.666667,400,0.633147,0.545
+Small CNN,clean,after,0.666667,0.733333,455,0.698163,0.685714
+Small CNN,clean,after,0.733333,0.8,550,0.767065,0.729091
+Small CNN,clean,after,0.8,0.866667,687,0.835486,0.778748
+Small CNN,clean,after,0.866667,0.933333,1091,0.904,0.862512
+Small CNN,clean,after,0.933333,1.0,33315,0.996338,0.992736
+Small CNN,severity 1,before,0.0,0.066667,10,0.062263,0.0
+Small CNN,severity 1,before,0.066667,0.133333,1789,0.113677,0.089995
+Small CNN,severity 1,before,0.133333,0.2,6088,0.169779,0.130913
+Small CNN,severity 1,before,0.2,0.266667,8359,0.234227,0.202058
+Small CNN,severity 1,before,0.266667,0.333333,9386,0.299983,0.268485
+Small CNN,severity 1,before,0.333333,0.4,9484,0.366397,0.353332
+Small CNN,severity 1,before,0.4,0.466667,9282,0.433364,0.444086
+Small CNN,severity 1,before,0.466667,0.533333,9181,0.499869,0.54188
+Small CNN,severity 1,before,0.533333,0.6,8647,0.566488,0.645079
+Small CNN,severity 1,before,0.6,0.666667,8659,0.633329,0.72468
+Small CNN,severity 1,before,0.666667,0.733333,9243,0.700822,0.796386
+Small CNN,severity 1,before,0.733333,0.8,10749,0.768013,0.854405
+Small CNN,severity 1,before,0.8,0.866667,14239,0.83503,0.911722
+Small CNN,severity 1,before,0.866667,0.933333,22947,0.903379,0.954547
+Small CNN,severity 1,before,0.933333,1.0,175057,0.987757,0.993756
+Small CNN,severity 1,after,0.0,0.066667,0,,
+Small CNN,severity 1,after,0.066667,0.133333,51,0.120115,0.058824
+Small CNN,severity 1,after,0.133333,0.2,641,0.174925,0.082684
+Small CNN,severity 1,after,0.2,0.266667,1924,0.237217,0.10499
+Small CNN,severity 1,after,0.266667,0.333333,3415,0.302279,0.147877
+Small CNN,severity 1,after,0.333333,0.4,4741,0.367742,0.195739
+Small CNN,severity 1,after,0.4,0.466667,5673,0.434512,0.258593
+Small CNN,severity 1,after,0.466667,0.533333,7158,0.500858,0.314194
+Small CNN,severity 1,after,0.533333,0.6,7194,0.56658,0.369752
+Small CNN,severity 1,after,0.6,0.666667,7023,0.633361,0.411221
+Small CNN,severity 1,after,0.666667,0.733333,7279,0.700204,0.465448
+Small CNN,severity 1,after,0.733333,0.8,7848,0.767537,0.528287
+Small CNN,severity 1,after,0.8,0.866667,9365,0.834624,0.610891
+Small CNN,severity 1,after,0.866667,0.933333,13235,0.902594,0.722856
+Small CNN,severity 1,after,0.933333,1.0,227573,0.994987,0.971495
+Small CNN,severity 3,before,0.0,0.066667,14,0.062529,0.0
+Small CNN,severity 3,before,0.066667,0.133333,3396,0.113268,0.078916
+Small CNN,severity 3,before,0.133333,0.2,12066,0.170195,0.111885
+Small CNN,severity 3,before,0.2,0.266667,18103,0.234666,0.152129
+Small CNN,severity 3,before,0.266667,0.333333,20406,0.300484,0.193374
+Small CNN,severity 3,before,0.333333,0.4,20285,0.36609,0.252058
+Small CNN,severity 3,before,0.4,0.466667,19035,0.433385,0.311689
+Small CNN,severity 3,before,0.466667,0.533333,18042,0.499277,0.367476
+Small CNN,severity 3,before,0.533333,0.6,15674,0.565926,0.441304
+Small CNN,severity 3,before,0.6,0.666667,13573,0.632548,0.547779
+Small CNN,severity 3,before,0.666667,0.733333,12269,0.699568,0.642106
+Small CNN,severity 3,before,0.733333,0.8,12738,0.767078,0.725153
+Small CNN,severity 3,before,0.8,0.866667,14713,0.834554,0.814042
+Small CNN,severity 3,before,0.866667,0.933333,20824,0.902844,0.884941
+Small CNN,severity 3,before,0.933333,1.0,101982,0.984743,0.980095
+Small CNN,severity 3,after,0.0,0.066667,0,,
+Small CNN,severity 3,after,0.066667,0.133333,92,0.120706,0.086957
+Small CNN,severity 3,after,0.133333,0.2,1201,0.175756,0.074105
+Small CNN,severity 3,after,0.2,0.266667,3678,0.237766,0.104133
+Small CNN,severity 3,after,0.266667,0.333333,6733,0.302473,0.12461
+Small CNN,severity 3,after,0.333333,0.4,9648,0.368378,0.161381
+Small CNN,severity 3,after,0.4,0.466667,12029,0.434251,0.188794
+Small CNN,severity 3,after,0.466667,0.533333,14569,0.500878,0.236049
+Small CNN,severity 3,after,0.533333,0.6,14513,0.566648,0.261903
+Small CNN,severity 3,after,0.6,0.666667,14472,0.633172,0.285379
+Small CNN,severity 3,after,0.666667,0.733333,14584,0.699989,0.303414
+Small CNN,severity 3,after,0.733333,0.8,15735,0.766684,0.343692
+Small CNN,severity 3,after,0.8,0.866667,17248,0.833847,0.414135
+Small CNN,severity 3,after,0.866667,0.933333,20916,0.9018,0.518885
+Small CNN,severity 3,after,0.933333,1.0,157702,0.991714,0.909767
+Small CNN,severity 5,before,0.0,0.066667,12,0.061275,0.0
+Small CNN,severity 5,before,0.066667,0.133333,4932,0.113838,0.059408
+Small CNN,severity 5,before,0.133333,0.2,20423,0.170672,0.079323
+Small CNN,severity 5,before,0.2,0.266667,32039,0.235163,0.085864
+Small CNN,severity 5,before,0.266667,0.333333,34859,0.299241,0.10465
+Small CNN,severity 5,before,0.333333,0.4,30372,0.365983,0.133808
+Small CNN,severity 5,before,0.4,0.466667,26955,0.432502,0.164756
+Small CNN,severity 5,before,0.466667,0.533333,23644,0.498812,0.202335
+Small CNN,severity 5,before,0.533333,0.6,17627,0.564657,0.26363
+Small CNN,severity 5,before,0.6,0.666667,13966,0.632286,0.328655
+Small CNN,severity 5,before,0.666667,0.733333,11924,0.699396,0.390725
+Small CNN,severity 5,before,0.733333,0.8,11444,0.76671,0.47929
+Small CNN,severity 5,before,0.8,0.866667,11614,0.833645,0.573876
+Small CNN,severity 5,before,0.866667,0.933333,14237,0.902123,0.672965
+Small CNN,severity 5,before,0.933333,1.0,49072,0.982824,0.914636
+Small CNN,severity 5,after,0.0,0.066667,0,,
+Small CNN,severity 5,after,0.066667,0.133333,108,0.121102,0.027778
+Small CNN,severity 5,after,0.133333,0.2,1701,0.176671,0.058201
+Small CNN,severity 5,after,0.2,0.266667,5403,0.238203,0.075143
+Small CNN,severity 5,after,0.266667,0.333333,10741,0.302737,0.094777
+Small CNN,severity 5,after,0.333333,0.4,16013,0.368112,0.091426
+Small CNN,severity 5,after,0.4,0.466667,20631,0.43455,0.098589
+Small CNN,severity 5,after,0.466667,0.533333,22562,0.500008,0.122861
+Small CNN,severity 5,after,0.533333,0.6,20657,0.566292,0.142857
+Small CNN,severity 5,after,0.6,0.666667,19838,0.632998,0.154804
+Small CNN,severity 5,after,0.666667,0.733333,20013,0.70028,0.167991
+Small CNN,severity 5,after,0.733333,0.8,20534,0.76725,0.185984
+Small CNN,severity 5,after,0.8,0.866667,22372,0.833196,0.210531
+Small CNN,severity 5,after,0.866667,0.933333,24567,0.900215,0.279358
+Small CNN,severity 5,after,0.933333,1.0,97980,0.987365,0.709727
+"Small CNN, trained on damage",clean,before,0.0,0.066667,0,,
+"Small CNN, trained on damage",clean,before,0.066667,0.133333,50,0.111949,0.12
+"Small CNN, trained on damage",clean,before,0.133333,0.2,261,0.172876,0.318008
+"Small CNN, trained on damage",clean,before,0.2,0.266667,464,0.236326,0.471982
+"Small CNN, trained on damage",clean,before,0.266667,0.333333,697,0.301656,0.5868
+"Small CNN, trained on damage",clean,before,0.333333,0.4,824,0.367303,0.637136
+"Small CNN, trained on damage",clean,before,0.4,0.466667,989,0.434007,0.686552
+"Small CNN, trained on damage",clean,before,0.466667,0.533333,1053,0.499445,0.77113
+"Small CNN, trained on damage",clean,before,0.533333,0.6,1146,0.567447,0.843805
+"Small CNN, trained on damage",clean,before,0.6,0.666667,1202,0.633967,0.892679
+"Small CNN, trained on damage",clean,before,0.666667,0.733333,1469,0.702386,0.94486
+"Small CNN, trained on damage",clean,before,0.733333,0.8,1889,0.768257,0.969296
+"Small CNN, trained on damage",clean,before,0.8,0.866667,2390,0.835097,0.983682
+"Small CNN, trained on damage",clean,before,0.866667,0.933333,3993,0.903734,0.998497
+"Small CNN, trained on damage",clean,before,0.933333,1.0,21463,0.982727,0.999907
+"Small CNN, trained on damage",clean,after,0.0,0.066667,0,,
+"Small CNN, trained on damage",clean,after,0.066667,0.133333,2,0.128863,0.0
+"Small CNN, trained on damage",clean,after,0.133333,0.2,16,0.176023,0.0625
+"Small CNN, trained on damage",clean,after,0.2,0.266667,49,0.239565,0.265306
+"Small CNN, trained on damage",clean,after,0.266667,0.333333,129,0.305359,0.317829
+"Small CNN, trained on damage",clean,after,0.333333,0.4,269,0.368274,0.360595
+"Small CNN, trained on damage",clean,after,0.4,0.466667,381,0.436078,0.47769
+"Small CNN, trained on damage",clean,after,0.466667,0.533333,604,0.50183,0.531457
+"Small CNN, trained on damage",clean,after,0.533333,0.6,672,0.565669,0.60119
+"Small CNN, trained on damage",clean,after,0.6,0.666667,658,0.633268,0.671732
+"Small CNN, trained on damage",clean,after,0.666667,0.733333,714,0.700017,0.707283
+"Small CNN, trained on damage",clean,after,0.733333,0.8,743,0.768479,0.786003
+"Small CNN, trained on damage",clean,after,0.8,0.866667,997,0.834869,0.847543
+"Small CNN, trained on damage",clean,after,0.866667,0.933333,1664,0.903896,0.911659
+"Small CNN, trained on damage",clean,after,0.933333,1.0,30992,0.994395,0.995063
+"Small CNN, trained on damage",severity 1,before,0.0,0.066667,84,0.061208,0.107143
+"Small CNN, trained on damage",severity 1,before,0.066667,0.133333,3856,0.107184,0.135114
+"Small CNN, trained on damage",severity 1,before,0.133333,0.2,6281,0.16797,0.26015
+"Small CNN, trained on damage",severity 1,before,0.2,0.266667,7583,0.234722,0.388369
+"Small CNN, trained on damage",severity 1,before,0.266667,0.333333,8570,0.300383,0.5
+"Small CNN, trained on damage",severity 1,before,0.333333,0.4,9413,0.367156,0.600871
+"Small CNN, trained on damage",severity 1,before,0.4,0.466667,9924,0.433611,0.675937
+"Small CNN, trained on damage",severity 1,before,0.466667,0.533333,10501,0.500314,0.740977
+"Small CNN, trained on damage",severity 1,before,0.533333,0.6,10726,0.566525,0.838244
+"Small CNN, trained on damage",severity 1,before,0.6,0.666667,10949,0.634069,0.891223
+"Small CNN, trained on damage",severity 1,before,0.666667,0.733333,12503,0.70095,0.936335
+"Small CNN, trained on damage",severity 1,before,0.733333,0.8,14848,0.767753,0.969895
+"Small CNN, trained on damage",severity 1,before,0.8,0.866667,19244,0.835186,0.986334
+"Small CNN, trained on damage",severity 1,before,0.866667,0.933333,30608,0.903639,0.997256
+"Small CNN, trained on damage",severity 1,before,0.933333,1.0,148030,0.982411,0.999851
+"Small CNN, trained on damage",severity 1,after,0.0,0.066667,0,,
+"Small CNN, trained on damage",severity 1,after,0.066667,0.133333,129,0.118157,0.093023
+"Small CNN, trained on damage",severity 1,after,0.133333,0.2,1066,0.173029,0.102251
+"Small CNN, trained on damage",severity 1,after,0.2,0.266667,2221,0.235646,0.162989
+"Small CNN, trained on damage",severity 1,after,0.266667,0.333333,3352,0.302206,0.220465
+"Small CNN, trained on damage",severity 1,after,0.333333,0.4,4325,0.368279,0.30104
+"Small CNN, trained on damage",severity 1,after,0.4,0.466667,5236,0.434419,0.374905
+"Small CNN, trained on damage",severity 1,after,0.466667,0.533333,7053,0.501169,0.465476
+"Small CNN, trained on damage",severity 1,after,0.533333,0.6,7220,0.566547,0.529363
+"Small CNN, trained on damage",severity 1,after,0.6,0.666667,7056,0.633486,0.599206
+"Small CNN, trained on damage",severity 1,after,0.666667,0.733333,7115,0.700429,0.677583
+"Small CNN, trained on damage",severity 1,after,0.733333,0.8,7917,0.768041,0.741569
+"Small CNN, trained on damage",severity 1,after,0.8,0.866667,9829,0.834872,0.810255
+"Small CNN, trained on damage",severity 1,after,0.866667,0.933333,15465,0.903437,0.891432
+"Small CNN, trained on damage",severity 1,after,0.933333,1.0,225136,0.993683,0.993386
+"Small CNN, trained on damage",severity 3,before,0.0,0.066667,446,0.061077,0.051569
+"Small CNN, trained on damage",severity 3,before,0.066667,0.133333,11597,0.104868,0.127447
+"Small CNN, trained on damage",severity 3,before,0.133333,0.2,14713,0.166462,0.233195
+"Small CNN, trained on damage",severity 3,before,0.2,0.266667,14534,0.23348,0.33487
+"Small CNN, trained on damage",severity 3,before,0.266667,0.333333,14668,0.299969,0.447641
+"Small CNN, trained on damage",severity 3,before,0.333333,0.4,14643,0.366647,0.537868
+"Small CNN, trained on damage",severity 3,before,0.4,0.466667,14766,0.433219,0.630367
+"Small CNN, trained on damage",severity 3,before,0.466667,0.533333,14217,0.499931,0.714216
+"Small CNN, trained on damage",severity 3,before,0.533333,0.6,13384,0.566105,0.791468
+"Small CNN, trained on damage",severity 3,before,0.6,0.666667,13223,0.633537,0.863647
+"Small CNN, trained on damage",severity 3,before,0.666667,0.733333,13935,0.700617,0.920344
+"Small CNN, trained on damage",severity 3,before,0.733333,0.8,15704,0.767563,0.951923
+"Small CNN, trained on damage",severity 3,before,0.8,0.866667,19074,0.834714,0.978609
+"Small CNN, trained on damage",severity 3,before,0.866667,0.933333,27367,0.90285,0.991852
+"Small CNN, trained on damage",severity 3,before,0.933333,1.0,100849,0.980963,0.999564
+"Small CNN, trained on damage",severity 3,after,0.0,0.066667,2,0.063608,0.0
+"Small CNN, trained on damage",severity 3,after,0.066667,0.133333,551,0.117359,0.067151
+"Small CNN, trained on damage",severity 3,after,0.133333,0.2,3452,0.171888,0.094438
+"Small CNN, trained on damage",severity 3,after,0.2,0.266667,6186,0.235161,0.143388
+"Small CNN, trained on damage",severity 3,after,0.266667,0.333333,7910,0.30077,0.198103
+"Small CNN, trained on damage",severity 3,after,0.333333,0.4,8920,0.366999,0.266143
+"Small CNN, trained on damage",severity 3,after,0.4,0.466667,9892,0.434173,0.332491
+"Small CNN, trained on damage",severity 3,after,0.466667,0.533333,11725,0.500935,0.401876
+"Small CNN, trained on damage",severity 3,after,0.533333,0.6,11270,0.565953,0.466016
+"Small CNN, trained on damage",severity 3,after,0.6,0.666667,10620,0.633163,0.532862
+"Small CNN, trained on damage",severity 3,after,0.666667,0.733333,10334,0.700618,0.602187
+"Small CNN, trained on damage",severity 3,after,0.733333,0.8,11212,0.76758,0.680699
+"Small CNN, trained on damage",severity 3,after,0.8,0.866667,13203,0.834572,0.754904
+"Small CNN, trained on damage",severity 3,after,0.866667,0.933333,18975,0.902972,0.846166
+"Small CNN, trained on damage",severity 3,after,0.933333,1.0,178868,0.991602,0.984659
+"Small CNN, trained on damage",severity 5,before,0.0,0.066667,1903,0.060179,0.076721
+"Small CNN, trained on damage",severity 5,before,0.066667,0.133333,35358,0.103259,0.107387
+"Small CNN, trained on damage",severity 5,before,0.133333,0.2,33583,0.164829,0.197064
+"Small CNN, trained on damage",severity 5,before,0.2,0.266667,26760,0.232519,0.298505
+"Small CNN, trained on damage",severity 5,before,0.266667,0.333333,23734,0.299358,0.389989
+"Small CNN, trained on damage",severity 5,before,0.333333,0.4,20218,0.365945,0.477297
+"Small CNN, trained on damage",severity 5,before,0.4,0.466667,17106,0.432447,0.56033
+"Small CNN, trained on damage",severity 5,before,0.466667,0.533333,14819,0.499318,0.643633
+"Small CNN, trained on damage",severity 5,before,0.533333,0.6,12734,0.565849,0.717842
+"Small CNN, trained on damage",severity 5,before,0.6,0.666667,11386,0.633122,0.783945
+"Small CNN, trained on damage",severity 5,before,0.666667,0.733333,10976,0.699834,0.854501
+"Small CNN, trained on damage",severity 5,before,0.733333,0.8,11436,0.767189,0.908447
+"Small CNN, trained on damage",severity 5,before,0.8,0.866667,12701,0.834593,0.954728
+"Small CNN, trained on damage",severity 5,before,0.866667,0.933333,17517,0.902569,0.976651
+"Small CNN, trained on damage",severity 5,before,0.933333,1.0,52889,0.979281,0.997088
+"Small CNN, trained on damage",severity 5,after,0.0,0.066667,7,0.062524,0.142857
+"Small CNN, trained on damage",severity 5,after,0.066667,0.133333,2213,0.116113,0.071848
+"Small CNN, trained on damage",severity 5,after,0.133333,0.2,11370,0.170464,0.088303
+"Small CNN, trained on damage",severity 5,after,0.2,0.266667,16880,0.234471,0.116232
+"Small CNN, trained on damage",severity 5,after,0.266667,0.333333,18399,0.300018,0.156476
+"Small CNN, trained on damage",severity 5,after,0.333333,0.4,18040,0.366383,0.210421
+"Small CNN, trained on damage",severity 5,after,0.4,0.466667,17654,0.433199,0.271667
+"Small CNN, trained on damage",severity 5,after,0.466667,0.533333,17742,0.500187,0.339872
+"Small CNN, trained on damage",severity 5,after,0.533333,0.6,16187,0.565809,0.387224
+"Small CNN, trained on damage",severity 5,after,0.6,0.666667,14408,0.632848,0.450375
+"Small CNN, trained on damage",severity 5,after,0.666667,0.733333,13623,0.699721,0.502533
+"Small CNN, trained on damage",severity 5,after,0.733333,0.8,13577,0.767006,0.562422
+"Small CNN, trained on damage",severity 5,after,0.8,0.866667,14409,0.834087,0.650774
+"Small CNN, trained on damage",severity 5,after,0.866667,0.933333,18241,0.901926,0.738117
+"Small CNN, trained on damage",severity 5,after,0.933333,1.0,110370,0.989323,0.957461
+MobileNetV2 fine-tuned,clean,before,0.0,0.066667,0,,
+MobileNetV2 fine-tuned,clean,before,0.066667,0.133333,0,,
+MobileNetV2 fine-tuned,clean,before,0.133333,0.2,5,0.171292,0.6
+MobileNetV2 fine-tuned,clean,before,0.2,0.266667,34,0.240708,0.323529
+MobileNetV2 fine-tuned,clean,before,0.266667,0.333333,122,0.306872,0.278688
+MobileNetV2 fine-tuned,clean,before,0.333333,0.4,318,0.368777,0.333333
+MobileNetV2 fine-tuned,clean,before,0.4,0.466667,511,0.4363,0.375734
+MobileNetV2 fine-tuned,clean,before,0.466667,0.533333,911,0.50296,0.412733
+MobileNetV2 fine-tuned,clean,before,0.533333,0.6,1017,0.567341,0.470993
+MobileNetV2 fine-tuned,clean,before,0.6,0.666667,986,0.633476,0.518255
+MobileNetV2 fine-tuned,clean,before,0.666667,0.733333,1027,0.69968,0.563778
+MobileNetV2 fine-tuned,clean,before,0.733333,0.8,1166,0.767596,0.598628
+MobileNetV2 fine-tuned,clean,before,0.8,0.866667,1598,0.835551,0.680851
+MobileNetV2 fine-tuned,clean,before,0.866667,0.933333,2282,0.902618,0.751095
+MobileNetV2 fine-tuned,clean,before,0.933333,1.0,27913,0.992624,0.968402
+MobileNetV2 fine-tuned,clean,after,0.0,0.066667,0,,
+MobileNetV2 fine-tuned,clean,after,0.066667,0.133333,3,0.10819,0.666667
+MobileNetV2 fine-tuned,clean,after,0.133333,0.2,43,0.179169,0.348837
+MobileNetV2 fine-tuned,clean,after,0.2,0.266667,171,0.240627,0.280702
+MobileNetV2 fine-tuned,clean,after,0.266667,0.333333,445,0.304212,0.368539
+MobileNetV2 fine-tuned,clean,after,0.333333,0.4,694,0.368066,0.378963
+MobileNetV2 fine-tuned,clean,after,0.4,0.466667,1063,0.435073,0.42333
+MobileNetV2 fine-tuned,clean,after,0.466667,0.533333,1309,0.500643,0.504966
+MobileNetV2 fine-tuned,clean,after,0.533333,0.6,1364,0.567595,0.56305
+MobileNetV2 fine-tuned,clean,after,0.6,0.666667,1324,0.634327,0.626888
+MobileNetV2 fine-tuned,clean,after,0.666667,0.733333,1516,0.700521,0.689973
+MobileNetV2 fine-tuned,clean,after,0.733333,0.8,1715,0.767678,0.759767
+MobileNetV2 fine-tuned,clean,after,0.8,0.866667,2095,0.835289,0.827208
+MobileNetV2 fine-tuned,clean,after,0.866667,0.933333,3514,0.903395,0.90239
+MobileNetV2 fine-tuned,clean,after,0.933333,1.0,22634,0.983714,0.988248
+MobileNetV2 fine-tuned,severity 1,before,0.0,0.066667,93,0.059528,0.021505
+MobileNetV2 fine-tuned,severity 1,before,0.066667,0.133333,331,0.098323,0.02719
+MobileNetV2 fine-tuned,severity 1,before,0.133333,0.2,1242,0.174894,0.050725
+MobileNetV2 fine-tuned,severity 1,before,0.2,0.266667,2976,0.237378,0.084005
+MobileNetV2 fine-tuned,severity 1,before,0.266667,0.333333,4967,0.302028,0.136299
+MobileNetV2 fine-tuned,severity 1,before,0.333333,0.4,6864,0.368097,0.191725
+MobileNetV2 fine-tuned,severity 1,before,0.4,0.466667,8772,0.434622,0.25171
+MobileNetV2 fine-tuned,severity 1,before,0.466667,0.533333,11410,0.501212,0.314286
+MobileNetV2 fine-tuned,severity 1,before,0.533333,0.6,11938,0.566218,0.375943
+MobileNetV2 fine-tuned,severity 1,before,0.6,0.666667,11420,0.633288,0.415149
+MobileNetV2 fine-tuned,severity 1,before,0.666667,0.733333,11533,0.700418,0.464146
+MobileNetV2 fine-tuned,severity 1,before,0.733333,0.8,12344,0.767307,0.501863
+MobileNetV2 fine-tuned,severity 1,before,0.8,0.866667,14791,0.834472,0.584544
+MobileNetV2 fine-tuned,severity 1,before,0.866667,0.933333,21158,0.902787,0.674166
+MobileNetV2 fine-tuned,severity 1,before,0.933333,1.0,183281,0.990799,0.944828
+MobileNetV2 fine-tuned,severity 1,after,0.0,0.066667,264,0.053138,0.022727
+MobileNetV2 fine-tuned,severity 1,after,0.066667,0.133333,1163,0.113013,0.040413
+MobileNetV2 fine-tuned,severity 1,after,0.133333,0.2,4566,0.171099,0.084538
+MobileNetV2 fine-tuned,severity 1,after,0.2,0.266667,7464,0.2352,0.141881
+MobileNetV2 fine-tuned,severity 1,after,0.266667,0.333333,9766,0.30132,0.214417
+MobileNetV2 fine-tuned,severity 1,after,0.333333,0.4,11546,0.367638,0.283648
+MobileNetV2 fine-tuned,severity 1,after,0.4,0.466667,12960,0.43383,0.352315
+MobileNetV2 fine-tuned,severity 1,after,0.466667,0.533333,14623,0.500419,0.424468
+MobileNetV2 fine-tuned,severity 1,after,0.533333,0.6,13699,0.5664,0.483831
+MobileNetV2 fine-tuned,severity 1,after,0.6,0.666667,13471,0.63338,0.547695
+MobileNetV2 fine-tuned,severity 1,after,0.666667,0.733333,13727,0.700489,0.614337
+MobileNetV2 fine-tuned,severity 1,after,0.733333,0.8,15066,0.767579,0.69919
+MobileNetV2 fine-tuned,severity 1,after,0.8,0.866667,18395,0.834836,0.780049
+MobileNetV2 fine-tuned,severity 1,after,0.866667,0.933333,28013,0.903575,0.871631
+MobileNetV2 fine-tuned,severity 1,after,0.933333,1.0,138397,0.981874,0.979703
+MobileNetV2 fine-tuned,severity 3,before,0.0,0.066667,245,0.059238,0.053061
+MobileNetV2 fine-tuned,severity 3,before,0.066667,0.133333,1405,0.096932,0.049111
+MobileNetV2 fine-tuned,severity 3,before,0.133333,0.2,3316,0.173593,0.04614
+MobileNetV2 fine-tuned,severity 3,before,0.2,0.266667,7443,0.236417,0.074835
+MobileNetV2 fine-tuned,severity 3,before,0.266667,0.333333,10991,0.301246,0.114821
+MobileNetV2 fine-tuned,severity 3,before,0.333333,0.4,13564,0.367599,0.154011
+MobileNetV2 fine-tuned,severity 3,before,0.4,0.466667,15232,0.433874,0.195641
+MobileNetV2 fine-tuned,severity 3,before,0.466667,0.533333,17544,0.500506,0.260146
+MobileNetV2 fine-tuned,severity 3,before,0.533333,0.6,16745,0.566289,0.306241
+MobileNetV2 fine-tuned,severity 3,before,0.6,0.666667,15728,0.633068,0.335898
+MobileNetV2 fine-tuned,severity 3,before,0.666667,0.733333,15425,0.70043,0.376272
+MobileNetV2 fine-tuned,severity 3,before,0.733333,0.8,15974,0.766898,0.422061
+MobileNetV2 fine-tuned,severity 3,before,0.8,0.866667,17894,0.834169,0.484129
+MobileNetV2 fine-tuned,severity 3,before,0.866667,0.933333,23488,0.902172,0.582042
+MobileNetV2 fine-tuned,severity 3,before,0.933333,1.0,128126,0.987541,0.883185
+MobileNetV2 fine-tuned,severity 3,after,0.0,0.066667,973,0.054591,0.05036
+MobileNetV2 fine-tuned,severity 3,after,0.066667,0.133333,3434,0.109276,0.042807
+MobileNetV2 fine-tuned,severity 3,after,0.133333,0.2,11746,0.170071,0.072791
+MobileNetV2 fine-tuned,severity 3,after,0.2,0.266667,16789,0.234211,0.120377
+MobileNetV2 fine-tuned,severity 3,after,0.266667,0.333333,19083,0.300426,0.177016
+MobileNetV2 fine-tuned,severity 3,after,0.333333,0.4,19610,0.366922,0.239368
+MobileNetV2 fine-tuned,severity 3,after,0.4,0.466667,19522,0.433268,0.30417
+MobileNetV2 fine-tuned,severity 3,after,0.466667,0.533333,19205,0.499714,0.365842
+MobileNetV2 fine-tuned,severity 3,after,0.533333,0.6,17251,0.566034,0.412962
+MobileNetV2 fine-tuned,severity 3,after,0.6,0.666667,16296,0.633076,0.477909
+MobileNetV2 fine-tuned,severity 3,after,0.666667,0.733333,15611,0.70008,0.537121
+MobileNetV2 fine-tuned,severity 3,after,0.733333,0.8,16192,0.767008,0.612772
+MobileNetV2 fine-tuned,severity 3,after,0.8,0.866667,18395,0.834627,0.70019
+MobileNetV2 fine-tuned,severity 3,after,0.866667,0.933333,24834,0.902357,0.803535
+MobileNetV2 fine-tuned,severity 3,after,0.933333,1.0,84179,0.979054,0.950059
+MobileNetV2 fine-tuned,severity 5,before,0.0,0.066667,264,0.05922,0.030303
+MobileNetV2 fine-tuned,severity 5,before,0.066667,0.133333,3244,0.10048,0.037608
+MobileNetV2 fine-tuned,severity 5,before,0.133333,0.2,7141,0.172535,0.049153
+MobileNetV2 fine-tuned,severity 5,before,0.2,0.266667,14412,0.235548,0.066542
+MobileNetV2 fine-tuned,severity 5,before,0.266667,0.333333,19837,0.301041,0.083985
+MobileNetV2 fine-tuned,severity 5,before,0.333333,0.4,21987,0.367022,0.114522
+MobileNetV2 fine-tuned,severity 5,before,0.4,0.466667,22351,0.433289,0.144289
+MobileNetV2 fine-tuned,severity 5,before,0.466667,0.533333,22497,0.499701,0.177757
+MobileNetV2 fine-tuned,severity 5,before,0.533333,0.6,20436,0.565867,0.200333
+MobileNetV2 fine-tuned,severity 5,before,0.6,0.666667,18647,0.632984,0.230064
+MobileNetV2 fine-tuned,severity 5,before,0.666667,0.733333,17371,0.699651,0.259513
+MobileNetV2 fine-tuned,severity 5,before,0.733333,0.8,17235,0.766714,0.291848
+MobileNetV2 fine-tuned,severity 5,before,0.8,0.866667,18237,0.833835,0.341558
+MobileNetV2 fine-tuned,severity 5,before,0.866667,0.933333,22051,0.901704,0.417442
+MobileNetV2 fine-tuned,severity 5,before,0.933333,1.0,77410,0.984307,0.777587
+MobileNetV2 fine-tuned,severity 5,after,0.0,0.066667,1701,0.057349,0.035861
+MobileNetV2 fine-tuned,severity 5,after,0.066667,0.133333,8210,0.107666,0.046041
+MobileNetV2 fine-tuned,severity 5,after,0.133333,0.2,23468,0.169579,0.063192
+MobileNetV2 fine-tuned,severity 5,after,0.2,0.266667,30142,0.233563,0.091732
+MobileNetV2 fine-tuned,severity 5,after,0.266667,0.333333,29947,0.299395,0.132668
+MobileNetV2 fine-tuned,severity 5,after,0.333333,0.4,27242,0.365932,0.169701
+MobileNetV2 fine-tuned,severity 5,after,0.4,0.466667,24078,0.432623,0.219162
+MobileNetV2 fine-tuned,severity 5,after,0.466667,0.533333,21224,0.499006,0.257586
+MobileNetV2 fine-tuned,severity 5,after,0.533333,0.6,17943,0.565918,0.299393
+MobileNetV2 fine-tuned,severity 5,after,0.6,0.666667,15812,0.632572,0.346319
+MobileNetV2 fine-tuned,severity 5,after,0.666667,0.733333,14570,0.699499,0.402951
+MobileNetV2 fine-tuned,severity 5,after,0.733333,0.8,14046,0.766617,0.465328
+MobileNetV2 fine-tuned,severity 5,after,0.8,0.866667,14263,0.833561,0.555774
+MobileNetV2 fine-tuned,severity 5,after,0.866667,0.933333,16739,0.901935,0.681821
+MobileNetV2 fine-tuned,severity 5,after,0.933333,1.0,43735,0.977213,0.909454
+"MobileNetV2 fine-tuned, 128 px",clean,before,0.0,0.066667,0,,
+"MobileNetV2 fine-tuned, 128 px",clean,before,0.066667,0.133333,0,,
+"MobileNetV2 fine-tuned, 128 px",clean,before,0.133333,0.2,1,0.194651,0.0
+"MobileNetV2 fine-tuned, 128 px",clean,before,0.2,0.266667,5,0.249399,0.2
+"MobileNetV2 fine-tuned, 128 px",clean,before,0.266667,0.333333,9,0.312159,0.111111
+"MobileNetV2 fine-tuned, 128 px",clean,before,0.333333,0.4,31,0.36883,0.387097
+"MobileNetV2 fine-tuned, 128 px",clean,before,0.4,0.466667,49,0.434061,0.265306
+"MobileNetV2 fine-tuned, 128 px",clean,before,0.466667,0.533333,107,0.506683,0.495327
+"MobileNetV2 fine-tuned, 128 px",clean,before,0.533333,0.6,115,0.565638,0.582609
+"MobileNetV2 fine-tuned, 128 px",clean,before,0.6,0.666667,144,0.634633,0.520833
+"MobileNetV2 fine-tuned, 128 px",clean,before,0.666667,0.733333,167,0.701088,0.610778
+"MobileNetV2 fine-tuned, 128 px",clean,before,0.733333,0.8,181,0.770029,0.640884
+"MobileNetV2 fine-tuned, 128 px",clean,before,0.8,0.866667,215,0.836032,0.744186
+"MobileNetV2 fine-tuned, 128 px",clean,before,0.866667,0.933333,321,0.903477,0.766355
+"MobileNetV2 fine-tuned, 128 px",clean,before,0.933333,1.0,11285,0.997108,0.989366
+"MobileNetV2 fine-tuned, 128 px",clean,after,0.0,0.066667,0,,
+"MobileNetV2 fine-tuned, 128 px",clean,after,0.066667,0.133333,0,,
+"MobileNetV2 fine-tuned, 128 px",clean,after,0.133333,0.2,1,0.186099,0.0
+"MobileNetV2 fine-tuned, 128 px",clean,after,0.2,0.266667,5,0.235107,0.2
+"MobileNetV2 fine-tuned, 128 px",clean,after,0.266667,0.333333,14,0.308363,0.214286
+"MobileNetV2 fine-tuned, 128 px",clean,after,0.333333,0.4,42,0.368159,0.333333
+"MobileNetV2 fine-tuned, 128 px",clean,after,0.4,0.466667,58,0.436691,0.37931
+"MobileNetV2 fine-tuned, 128 px",clean,after,0.466667,0.533333,115,0.505168,0.495652
+"MobileNetV2 fine-tuned, 128 px",clean,after,0.533333,0.6,127,0.568045,0.606299
+"MobileNetV2 fine-tuned, 128 px",clean,after,0.6,0.666667,159,0.631364,0.503145
+"MobileNetV2 fine-tuned, 128 px",clean,after,0.666667,0.733333,178,0.699325,0.646067
+"MobileNetV2 fine-tuned, 128 px",clean,after,0.733333,0.8,189,0.764993,0.68254
+"MobileNetV2 fine-tuned, 128 px",clean,after,0.8,0.866667,238,0.835659,0.731092
+"MobileNetV2 fine-tuned, 128 px",clean,after,0.866667,0.933333,323,0.902201,0.820433
+"MobileNetV2 fine-tuned, 128 px",clean,after,0.933333,1.0,11181,0.996249,0.99043
+"MobileNetV2 fine-tuned, 128 px",severity 1,before,0.0,0.066667,1,0.058677,0.0
+"MobileNetV2 fine-tuned, 128 px",severity 1,before,0.066667,0.133333,161,0.107623,0.006211
+"MobileNetV2 fine-tuned, 128 px",severity 1,before,0.133333,0.2,944,0.170519,0.024364
+"MobileNetV2 fine-tuned, 128 px",severity 1,before,0.2,0.266667,1302,0.233674,0.0553
+"MobileNetV2 fine-tuned, 128 px",severity 1,before,0.266667,0.333333,1418,0.300563,0.096615
+"MobileNetV2 fine-tuned, 128 px",severity 1,before,0.333333,0.4,1617,0.367034,0.147186
+"MobileNetV2 fine-tuned, 128 px",severity 1,before,0.4,0.466667,1668,0.434128,0.206835
+"MobileNetV2 fine-tuned, 128 px",severity 1,before,0.466667,0.533333,2019,0.501897,0.335315
+"MobileNetV2 fine-tuned, 128 px",severity 1,before,0.533333,0.6,2104,0.566092,0.361692
+"MobileNetV2 fine-tuned, 128 px",severity 1,before,0.6,0.666667,2080,0.63371,0.414423
+"MobileNetV2 fine-tuned, 128 px",severity 1,before,0.666667,0.733333,2050,0.700229,0.476098
+"MobileNetV2 fine-tuned, 128 px",severity 1,before,0.733333,0.8,2271,0.767393,0.540291
+"MobileNetV2 fine-tuned, 128 px",severity 1,before,0.8,0.866667,2742,0.835136,0.636032
+"MobileNetV2 fine-tuned, 128 px",severity 1,before,0.866667,0.933333,4006,0.903518,0.709685
+"MobileNetV2 fine-tuned, 128 px",severity 1,before,0.933333,1.0,76657,0.995267,0.975958
+"MobileNetV2 fine-tuned, 128 px",severity 1,after,0.0,0.066667,6,0.062496,0.0
+"MobileNetV2 fine-tuned, 128 px",severity 1,after,0.066667,0.133333,281,0.111354,0.007117
+"MobileNetV2 fine-tuned, 128 px",severity 1,after,0.133333,0.2,1242,0.169037,0.035427
+"MobileNetV2 fine-tuned, 128 px",severity 1,after,0.2,0.266667,1436,0.233883,0.061281
+"MobileNetV2 fine-tuned, 128 px",severity 1,after,0.266667,0.333333,1573,0.301228,0.113795
+"MobileNetV2 fine-tuned, 128 px",severity 1,after,0.333333,0.4,1653,0.366834,0.171809
+"MobileNetV2 fine-tuned, 128 px",severity 1,after,0.4,0.466667,1772,0.43344,0.239278
+"MobileNetV2 fine-tuned, 128 px",severity 1,after,0.466667,0.533333,2153,0.501975,0.343242
+"MobileNetV2 fine-tuned, 128 px",severity 1,after,0.533333,0.6,2145,0.566419,0.393473
+"MobileNetV2 fine-tuned, 128 px",severity 1,after,0.6,0.666667,2171,0.634004,0.457393
+"MobileNetV2 fine-tuned, 128 px",severity 1,after,0.666667,0.733333,2124,0.700814,0.505179
+"MobileNetV2 fine-tuned, 128 px",severity 1,after,0.733333,0.8,2335,0.768088,0.593576
+"MobileNetV2 fine-tuned, 128 px",severity 1,after,0.8,0.866667,2874,0.834894,0.65762
+"MobileNetV2 fine-tuned, 128 px",severity 1,after,0.866667,0.933333,4277,0.903081,0.759645
+"MobileNetV2 fine-tuned, 128 px",severity 1,after,0.933333,1.0,74998,0.994471,0.980359
+"MobileNetV2 fine-tuned, 128 px",severity 3,before,0.0,0.066667,34,0.060355,0.058824
+"MobileNetV2 fine-tuned, 128 px",severity 3,before,0.066667,0.133333,944,0.106176,0.036017
+"MobileNetV2 fine-tuned, 128 px",severity 3,before,0.133333,0.2,2759,0.170775,0.036607
+"MobileNetV2 fine-tuned, 128 px",severity 3,before,0.2,0.266667,3610,0.233647,0.060942
+"MobileNetV2 fine-tuned, 128 px",severity 3,before,0.266667,0.333333,3400,0.300337,0.096176
+"MobileNetV2 fine-tuned, 128 px",severity 3,before,0.333333,0.4,3593,0.36665,0.153632
+"MobileNetV2 fine-tuned, 128 px",severity 3,before,0.4,0.466667,3586,0.433055,0.204964
+"MobileNetV2 fine-tuned, 128 px",severity 3,before,0.466667,0.533333,3806,0.500648,0.269049
+"MobileNetV2 fine-tuned, 128 px",severity 3,before,0.533333,0.6,3658,0.566191,0.33789
+"MobileNetV2 fine-tuned, 128 px",severity 3,before,0.6,0.666667,3468,0.633281,0.3812
+"MobileNetV2 fine-tuned, 128 px",severity 3,before,0.666667,0.733333,3449,0.700367,0.431139
+"MobileNetV2 fine-tuned, 128 px",severity 3,before,0.733333,0.8,3572,0.766898,0.50056
+"MobileNetV2 fine-tuned, 128 px",severity 3,before,0.8,0.866667,4181,0.834346,0.557283
+"MobileNetV2 fine-tuned, 128 px",severity 3,before,0.866667,0.933333,5696,0.90267,0.663097
+"MobileNetV2 fine-tuned, 128 px",severity 3,before,0.933333,1.0,55284,0.99183,0.938246
+"MobileNetV2 fine-tuned, 128 px",severity 3,after,0.0,0.066667,58,0.059417,0.051724
+"MobileNetV2 fine-tuned, 128 px",severity 3,after,0.066667,0.133333,1316,0.106016,0.031155
+"MobileNetV2 fine-tuned, 128 px",severity 3,after,0.133333,0.2,3534,0.168911,0.040464
+"MobileNetV2 fine-tuned, 128 px",severity 3,after,0.2,0.266667,3823,0.232558,0.070887
+"MobileNetV2 fine-tuned, 128 px",severity 3,after,0.266667,0.333333,3714,0.300355,0.112816
+"MobileNetV2 fine-tuned, 128 px",severity 3,after,0.333333,0.4,3724,0.366881,0.18072
+"MobileNetV2 fine-tuned, 128 px",severity 3,after,0.4,0.466667,3633,0.433065,0.225158
+"MobileNetV2 fine-tuned, 128 px",severity 3,after,0.466667,0.533333,3875,0.500837,0.303484
+"MobileNetV2 fine-tuned, 128 px",severity 3,after,0.533333,0.6,3684,0.566092,0.358578
+"MobileNetV2 fine-tuned, 128 px",severity 3,after,0.6,0.666667,3490,0.633078,0.414327
+"MobileNetV2 fine-tuned, 128 px",severity 3,after,0.666667,0.733333,3517,0.700201,0.476827
+"MobileNetV2 fine-tuned, 128 px",severity 3,after,0.733333,0.8,3666,0.767574,0.535734
+"MobileNetV2 fine-tuned, 128 px",severity 3,after,0.8,0.866667,4205,0.834418,0.599762
+"MobileNetV2 fine-tuned, 128 px",severity 3,after,0.866667,0.933333,5989,0.902819,0.704625
+"MobileNetV2 fine-tuned, 128 px",severity 3,after,0.933333,1.0,52812,0.990932,0.948856
+"MobileNetV2 fine-tuned, 128 px",severity 5,before,0.0,0.066667,402,0.059649,0.069652
+"MobileNetV2 fine-tuned, 128 px",severity 5,before,0.066667,0.133333,4392,0.098704,0.040756
+"MobileNetV2 fine-tuned, 128 px",severity 5,before,0.133333,0.2,6866,0.169924,0.050102
+"MobileNetV2 fine-tuned, 128 px",severity 5,before,0.2,0.266667,8072,0.232646,0.062066
+"MobileNetV2 fine-tuned, 128 px",severity 5,before,0.266667,0.333333,7033,0.299216,0.090715
+"MobileNetV2 fine-tuned, 128 px",severity 5,before,0.333333,0.4,6197,0.366133,0.134904
+"MobileNetV2 fine-tuned, 128 px",severity 5,before,0.4,0.466667,5661,0.433081,0.160926
+"MobileNetV2 fine-tuned, 128 px",severity 5,before,0.466667,0.533333,5373,0.499794,0.223711
+"MobileNetV2 fine-tuned, 128 px",severity 5,before,0.533333,0.6,4526,0.565446,0.262483
+"MobileNetV2 fine-tuned, 128 px",severity 5,before,0.6,0.666667,4345,0.632465,0.313924
+"MobileNetV2 fine-tuned, 128 px",severity 5,before,0.666667,0.733333,3973,0.699541,0.327964
+"MobileNetV2 fine-tuned, 128 px",severity 5,before,0.733333,0.8,4066,0.766723,0.387605
+"MobileNetV2 fine-tuned, 128 px",severity 5,before,0.8,0.866667,4220,0.833752,0.448578
+"MobileNetV2 fine-tuned, 128 px",severity 5,before,0.866667,0.933333,5340,0.902001,0.53839
+"MobileNetV2 fine-tuned, 128 px",severity 5,before,0.933333,1.0,30574,0.98881,0.88137
+"MobileNetV2 fine-tuned, 128 px",severity 5,after,0.0,0.066667,694,0.059059,0.06196
+"MobileNetV2 fine-tuned, 128 px",severity 5,after,0.066667,0.133333,5216,0.098755,0.041219
+"MobileNetV2 fine-tuned, 128 px",severity 5,after,0.133333,0.2,8604,0.168813,0.052534
+"MobileNetV2 fine-tuned, 128 px",severity 5,after,0.2,0.266667,8431,0.232376,0.067726
+"MobileNetV2 fine-tuned, 128 px",severity 5,after,0.266667,0.333333,7090,0.29929,0.108181
+"MobileNetV2 fine-tuned, 128 px",severity 5,after,0.333333,0.4,6149,0.366337,0.144576
+"MobileNetV2 fine-tuned, 128 px",severity 5,after,0.4,0.466667,5620,0.432976,0.193416
+"MobileNetV2 fine-tuned, 128 px",severity 5,after,0.466667,0.533333,5146,0.499353,0.248154
+"MobileNetV2 fine-tuned, 128 px",severity 5,after,0.533333,0.6,4507,0.56642,0.300865
+"MobileNetV2 fine-tuned, 128 px",severity 5,after,0.6,0.666667,4131,0.632855,0.319293
+"MobileNetV2 fine-tuned, 128 px",severity 5,after,0.666667,0.733333,3906,0.700181,0.379672
+"MobileNetV2 fine-tuned, 128 px",severity 5,after,0.733333,0.8,3877,0.76695,0.419654
+"MobileNetV2 fine-tuned, 128 px",severity 5,after,0.8,0.866667,4097,0.834554,0.500366
+"MobileNetV2 fine-tuned, 128 px",severity 5,after,0.866667,0.933333,5190,0.902187,0.601927
+"MobileNetV2 fine-tuned, 128 px",severity 5,after,0.933333,1.0,28382,0.988017,0.899338

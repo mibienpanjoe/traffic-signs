@@ -115,12 +115,49 @@ Left out of training, defocus keeps 80% of its gain, motion blur 40% and the noi
 
 **Training on damage makes the model underconfident on clean images**: 94.5% right with a mean confidence of 85% (ECE 0.09, against 0.05 for the plain model).
 
+### What the models see, and when to trust them
+
+**Frequencies.** Each test image is resized to the model's input size and filtered in the Fourier domain: a low-pass keeps only the coarse shape and colour below a cutoff, a high-pass only the edges and fine detail above it. Cutoffs are fractions of the Nyquist frequency. Test accuracy in percent (mean of 3 seeds; 1 seed for the 128 px model and HOG):
+
+| Model | Unfiltered | Low 0.1 | Low 0.2 | Low 0.3 | High 0.1 | High 0.2 | High 0.3 | High 0.5 |
+|---|---|---|---|---|---|---|---|---|
+| Small CNN | 95.3 | 25.6 | 81.8 | 91.6 | 77.5 | 44.0 | 32.0 | 20.2 |
+| Small CNN, trained on damage | 94.5 | 61.0 | 88.7 | 92.8 | 77.9 | 50.5 | 38.2 | 22.8 |
+| MobileNetV2 fine-tuned | 86.6 | 34.8 | 69.1 | 80.3 | 66.2 | 39.9 | 31.7 | 23.9 |
+| MobileNetV2 fine-tuned, 128 px | 95.1 | 83.2 | 93.7 | 94.5 | 68.3 | 48.9 | 34.8 | 22.2 |
+| HOG + linear SVM | 91.2 | 38.4 | 79.9 | 88.8 | 87.4 | 82.2 | 77.7 | 64.2 |
+
+Every network reads signs from the lower third of the spectrum: with only frequencies below 0.3 of Nyquist they keep most of their accuracy, and with only those above 0.2 they lose half of it. HOG is the opposite: it describes gradient directions, normalised per cell, so it still reads 64% of signs from the top half of the spectrum alone. Training on damage moves the small CNN further towards coarse shape (61% against 26% with only frequencies below 0.1), which is why blur, low resolution and JPEG, which remove fine detail first, hurt it less. At 128 px MobileNetV2 keeps 83% with only frequencies below 0.1 of its Nyquist; its input holds twice the detail, so that is the same picture the 64 px models see at 0.2, where they score 69 to 89%. Figures: [curves](results/phase6/frequency/frequency.png), [filtered examples](results/phase6/frequency/frequency_examples.png).
+
+**Where the networks look.** Grad-CAM heatmaps of the true class on 500 test images, clean and at severity 3 (seed 0 of each model). *Similarity* is the cosine between each image's degraded and clean heatmaps, averaged over the eight degradations; *centre* is the share of the heatmap inside the sign's interior, where the digits and pictograms are (28% for a uniform map):
+
+| Model | Accuracy, degraded | Similarity to clean | Centre, clean → degraded |
+|---|---|---|---|
+| Small CNN | 62.1 | 0.78 | 80% → 69% |
+| Small CNN, trained on damage | 81.0 | 0.91 | 82% → 79% |
+| MobileNetV2 fine-tuned | 55.6 | 0.57 | 42% → 41% |
+| MobileNetV2 fine-tuned, 128 px | 66.4 | 0.53 | 35% → 37% |
+
+The small CNN looks at the inside of the sign and, on speed limits, mostly at the first digit: in its typical mistakes, 20 → 70 and 70 → 30, the heatmap sits on that digit ([gallery](results/phase6/gradcam/cnn_scratch-seed0/gradcam_gallery.png)). Damage pulls its attention off the sign, most under haze (similarity 0.54, centre 80% → 50%) and in low light (0.60), the two conditions where it fails most. The model trained on damage keeps looking at the same place (0.91), and its accuracy follows. MobileNetV2's heatmaps come from a 4×4 map at 64 px (8×8 at 128 px), so they are coarse and spread over the ring and the background; their similarity is low under every degradation, and it does not tell the damage that breaks the model from the damage that does not ([damaged examples](results/phase6/gradcam/mobilenet_finetune_128-seed0/gradcam_degraded.png)). Every number: `results/phase6/gradcam/<run>/attention.csv`.
+
+**Calibration and abstaining.** One temperature *T* per network is fitted on clean validation images; it rescales the confidence and keeps every answer. A confidence threshold is then chosen on clean validation so that at most 1% of the answers given are wrong, and the model abstains below it. Test results, mean of 3 seeds (1 for 128 px); *degraded* pools the eight degradations at severities 1, 3 and 5:
+
+| Model | T | ECE clean (before → after) | ECE degraded (before → after) | Clean: answered / error | Degraded: answered / error |
+|---|---|---|---|---|---|
+| Small CNN | 0.54 | 0.045 → 0.009 | 0.113 → 0.222 | 93.3% / 1.7% | 67.3% / 25.9% |
+| Small CNN, trained on damage | 0.49 | 0.094 → 0.006 | 0.096 → 0.056 | 86.5% / 1.0% | 63.0% / 4.2% |
+| MobileNetV2 fine-tuned | 1.45 | 0.052 → 0.010 | 0.208 → 0.110 | 47.7% / 0.5% | 21.5% / 3.9% |
+| MobileNetV2 fine-tuned, 128 px | 1.09 | 0.017 → 0.014 | 0.134 → 0.118 | 92.2% / 1.8% | 58.7% / 11.5% |
+
+**A temperature fitted on clean images is not safe under damage.** The small CNN is underconfident on clean images (*T* < 1 sharpens it), and that same sharpening doubles its calibration error on damaged ones (0.11 → 0.22). Its 1% threshold, applied to damaged images, still answers two thirds of them and is wrong on a quarter of those. MobileNetV2 is overconfident (*T* > 1), so softening it helps everywhere. The model trained on damage is the only one where the threshold roughly holds: it is wrong on 4% of the damaged images it answers, at almost the same coverage as the plain small CNN (63% against 67%) ([reliability diagrams](results/phase6/calibration/reliability.png), [risk against coverage](results/phase6/calibration/risk_coverage.png), [ECE by severity](results/phase6/calibration/ece_by_severity.png)). Every number: [`results/phase6/calibration/conditions.csv`](results/phase6/calibration/conditions.csv).
+
 Reproduce:
 
 ```bash
 bash scripts/phase3.sh   # about 8 hours on a laptop CPU
 bash scripts/phase4.sh   # about 4 hours
 bash scripts/phase5.sh   # about 8 hours
+bash scripts/phase6.sh   # about 4 hours
 uv run signs tracks --out results/track_structure.json
 uv run signs experiment --config configs/mobilenet_frozen.yaml --seeds 0 1 2
 uv run signs experiment --config configs/mobilenet_frozen_random_split.yaml --seeds 0 1 2
@@ -234,7 +271,8 @@ CI runs the same lint and tests on pushes to `main` and on every pull request, o
 - Train the small CNN longer at 96×96 and 128×128, to see whether larger images help it once it converges.
 - Restore without being told the damage: estimate the blur kernel and the noise level from the image, as a camera would have to.
 - Dehaze with an airlight estimated from the scene around the sign, not from the crop.
-- Calibrate the networks' confidence (temperature scaling) and check whether it still holds on damaged images.
+- Fit the temperature on damaged validation images too, or pick the abstention threshold per detected condition, so a 1% risk target still holds under damage.
+- Read Grad-CAM from an earlier MobileNetV2 layer, or at 128 px and above only, so its heatmaps are fine enough to compare.
 
 ## License
 
