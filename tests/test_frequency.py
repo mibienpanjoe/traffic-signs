@@ -104,6 +104,8 @@ def test_summarize_rejects_runs_with_different_cutoffs(tiny_config):
         run_dirs.append(tiny_config.run_dir)
     with pytest.raises(ValueError, match="same cutoffs"):
         summarize({"tiny": run_dirs})
+    with pytest.raises(ValueError, match="other cutoffs"):
+        summarize({"a": run_dirs[:1], "b": run_dirs[1:]})
     with pytest.raises(FileNotFoundError, match="signs frequency"):
         summarize({"none": [run_dirs[0].parent / "missing"]})
 

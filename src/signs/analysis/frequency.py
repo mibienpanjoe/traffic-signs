@@ -156,6 +156,7 @@ def _read(run_dir: Path) -> list[dict]:
 def summarize(models: dict[str, list[Path]]) -> list[dict]:
     """Mean ± std of accuracy over seeds, per model label × filter × cutoff."""
     summary = []
+    first_keys = None
     for label, run_dirs in models.items():
         if not run_dirs:
             raise ValueError(f"no runs given for {label}")
@@ -163,6 +164,10 @@ def summarize(models: dict[str, list[Path]]) -> list[dict]:
         keys = [[(r["filter"], r["cutoff"]) for r in table] for table in tables]
         if any(k != keys[0] for k in keys):
             raise ValueError(f"the runs of {label} did not score the same cutoffs")
+        # The table and the figure compare models column by column.
+        first_keys = keys[0] if first_keys is None else first_keys
+        if keys[0] != first_keys:
+            raise ValueError(f"{label} was scored at other cutoffs than the first model")
         for position, (kind, cutoff) in enumerate(keys[0]):
             values = [float(table[position]["accuracy"]) for table in tables]
             mean, std = mean_std(values)
