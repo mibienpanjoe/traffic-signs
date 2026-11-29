@@ -151,6 +151,33 @@ The small CNN looks at the inside of the sign and, on speed limits, mostly at th
 
 **A temperature fitted on clean images is not safe under damage.** The small CNN is underconfident on clean images (*T* < 1 sharpens it), and that same sharpening doubles its calibration error on damaged ones (0.11 → 0.22). Its 1% threshold, applied to damaged images, still answers two thirds of them and is wrong on a quarter of those. MobileNetV2 is overconfident (*T* > 1), so softening it helps everywhere. The threshold, chosen on clean validation, already misses 1% on the clean test set for the small CNN (1.7%) and the 128 px MobileNetV2 (1.8%); only the model trained on damage (1.0%) and the 64 px MobileNetV2 (0.5%) stay within it. Under damage no model keeps it. Fine-tuned MobileNetV2 at 64 px comes closest, wrong on 3.9% of the damaged images it answers, but it answers only 21.5% of them. The model trained on damage has a similar risk (4.2%) at about three times that coverage (63%, against 67% for the plain small CNN) ([reliability diagrams](results/phase6/calibration/reliability.png), [risk against coverage](results/phase6/calibration/risk_coverage.png), [ECE by severity](results/phase6/calibration/ece_by_severity.png)). Every number: [`results/phase6/calibration/conditions.csv`](results/phase6/calibration/conditions.csv).
 
+**Fitting on damaged images instead.** The same temperature and 1% threshold, fitted on other validation images (`signs calibrate --fit-on`): *damaged* puts each validation image under one random degradation at severity 1 to 5; *mixed* uses the clean and damaged sets together; *held out* is mixed without the validation images of the family being tested, so the fit has never seen that damage. Same test images as above, mean of 3 seeds (1 for 128 px):
+
+| Model | Fitted on | T | ECE degraded | Clean: answered / error | Degraded: answered / error | Severity 5: answered / error |
+|---|---|---|---|---|---|---|
+| Small CNN | clean | 0.54 | 0.222 | 93.3% / 1.7% | 67.3% / 25.9% | 51.0% / 50.6% |
+| | damaged | 1.57 | 0.123 | 68.2% / 0.1% | 32.6% / 3.8% | 13.9% / 8.8% |
+| | mixed | 1.31 | 0.106 | 80.1% / 0.3% | 41.8% / 7.5% | 20.2% / 17.2% |
+| | held out | 1.28 | 0.109 | 80.1% / 0.3% | 42.5% / 8.2% | 20.8% / 18.5% |
+| Small CNN, trained on damage | clean | 0.49 | 0.056 | 86.5% / 1.0% | 63.0% / 4.2% | 43.2% / 8.1% |
+| | damaged | 0.69 | 0.038 | 79.0% / 0.3% | 53.1% / 1.5% | 32.9% / 3.0% |
+| | mixed | 0.63 | 0.037 | 82.1% / 0.5% | 56.5% / 2.1% | 36.2% / 4.3% |
+| | held out | 0.63 | 0.038 | 82.1% / 0.5% | 56.9% / 2.2% | 36.5% / 4.5% |
+| MobileNetV2 fine-tuned | clean | 1.45 | 0.110 | 47.7% / 0.5% | 21.5% / 3.9% | 9.8% / 7.4% |
+| | damaged | 2.00 | 0.071 | 22.9% / 0.2% | 9.1% / 1.9% | 3.7% / 2.9% |
+| | mixed | 1.79 | 0.071 | 34.8% / 0.3% | 14.7% / 2.8% | 6.3% / 5.0% |
+| | held out | 1.77 | 0.073 | 34.8% / 0.3% | 15.0% / 2.8% | 6.4% / 5.2% |
+| MobileNetV2 fine-tuned, 128 px | clean | 1.09 | 0.118 | 92.2% / 1.8% | 58.7% / 11.5% | 35.5% / 20.8% |
+| | damaged | 1.74 | 0.046 | 77.7% / 0.3% | 38.1% / 2.2% | 16.8% / 4.3% |
+| | mixed | 1.59 | 0.050 | 85.4% / 0.6% | 45.8% / 4.1% | 22.5% / 7.6% |
+| | held out | 1.58 | 0.054 | 85.4% / 0.6% | 46.3% / 4.3% | 22.9% / 8.0% |
+
+**Fitting on damage makes abstaining far safer, at a price in coverage.** For the plain small CNN, the error among answered damaged images falls from 25.9% to 7.5% with the mixed fit, and to 3.8% fitted on damage alone, but it then answers a third of the damaged images and 68% of the clean ones instead of 93%. The mixed fit is the middle ground: on clean images it stays within the 1% target for every model, and it costs 4 to 13 points of clean coverage.
+
+**The fit carries over to damage it never saw.** Leaving the tested family out of the fit changes almost nothing (7.5% → 8.2% error for the small CNN, 2.1% → 2.2% for the model trained on damage). What the fit learns is that damaged images make the model less reliable in general, not something about one family. The exception is haze, the family least like the others: for the small CNN its error goes from 21.2% to 25.0% when haze is left out.
+
+**Still, no fit keeps 1% under damage**, and none comes close at severity 5. A single temperature cannot tell a clean image from a damaged one, so it must trade one for the other. The best trade is the model trained on damage with the mixed fit: wrong on 2.1% of the damaged images it answers while answering 56.5% of them, and 82% of clean images at 0.5% error ([comparison figure](results/phase6/calibration_fits/fit_comparison.png); every number: [`results/phase6/calibration_fits/`](results/phase6/calibration_fits/)).
+
 Reproduce:
 
 ```bash
@@ -272,7 +299,7 @@ CI runs the same lint and tests on pushes to `main` and on every pull request, o
 - Train the small CNN longer at 96×96 and 128×128, to see whether larger images help it once it converges.
 - Restore without being told the damage: estimate the blur kernel and the noise level from the image, as a camera would have to.
 - Dehaze with an airlight estimated from the scene around the sign, not from the crop.
-- Fit the temperature on damaged validation images too, or pick the abstention threshold per detected condition, so a 1% risk target still holds under damage.
+- Pick the temperature and threshold per detected condition (estimate the damage first, then calibrate for it), since one temperature cannot keep a 1% risk on clean and damaged images at once.
 - Read Grad-CAM from an earlier MobileNetV2 layer, or at 128 px and above only, so its heatmaps are fine enough to compare.
 
 ## License

@@ -1,0 +1,11 @@
+model,run,temperature,target_risk,threshold,val_images,val_nll_before,val_nll_after,val_ece_before,val_ece_after
+Small CNN,cnn_scratch-seed0,1.322007,0.01,0.715649,10560,1.009044,0.964292,0.024739,0.06471
+Small CNN,cnn_scratch-seed1,1.287521,0.01,0.697552,10560,0.986358,0.949823,0.035582,0.063223
+Small CNN,cnn_scratch-seed2,1.314251,0.01,0.804561,10560,0.959949,0.917448,0.018919,0.058737
+"Small CNN, trained on damage",cnn_degrade-seed0,0.639219,0.01,0.83911,10560,0.479821,0.428299,0.082046,0.014007
+"Small CNN, trained on damage",cnn_degrade-seed1,0.636144,0.01,0.885972,10560,0.522858,0.465734,0.089184,0.018103
+"Small CNN, trained on damage",cnn_degrade-seed2,0.621022,0.01,0.854148,10560,0.526803,0.463939,0.093094,0.012025
+MobileNetV2 fine-tuned,mobilenet_finetune-seed0,1.798056,0.01,0.942755,10560,1.304764,1.0536,0.136901,0.027807
+MobileNetV2 fine-tuned,mobilenet_finetune-seed1,1.768229,0.01,0.925398,10560,1.266964,1.044129,0.119757,0.022481
+MobileNetV2 fine-tuned,mobilenet_finetune-seed2,1.797371,0.01,0.982162,10560,1.292827,1.045706,0.126439,0.025613
+"MobileNetV2 fine-tuned, 128 px",mobilenet_finetune_128-seed0,1.591622,0.01,0.877561,10560,0.789354,0.694194,0.063636,0.019081
