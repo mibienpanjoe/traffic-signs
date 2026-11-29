@@ -170,6 +170,33 @@ def cmd_detect(args) -> None:
             print(f"saved {args.out / 'scenes_test.png'}")
 
 
+def cmd_detect_degraded(args) -> None:
+    import json
+
+    from signs.data.degradations import DEGRADATIONS
+    from signs.detection import pipeline, robustness
+
+    cut = json.loads((args.detection_dir / "scores_val.json").read_text())["score_cut"]
+    classifiers = dict(item.split("=", 1) for item in args.classifiers)
+    names = list(DEGRADATIONS) if args.degradations == ["all"] else args.degradations
+    conditions = [("clean", 0)] + [(n, s) for n in names for s in args.severities]
+    args.out.mkdir(parents=True, exist_ok=True)
+    rows = robustness.run(
+        args.data_dir,
+        args.proposal_config,
+        pipeline.CACHE_DIR / "verifier.pkl",
+        classifiers,
+        cut,
+        conditions,
+        args.out / "detection_degraded.csv",
+        args.workers,
+    )
+    tags = list(classifiers)
+    robustness.figure(rows, args.out / "detection_degraded.png", tags)
+    (args.out / "detection_degraded.md").write_text(robustness.markdown(rows, tags))
+    print(f"saved {args.out / 'detection_degraded.md'} and the figure next to it")
+
+
 def cmd_explore(args) -> None:
     from signs.explore import explore
 
@@ -603,6 +630,32 @@ def build_parser() -> argparse.ArgumentParser:
         help="proposer thresholds saved by `signs proposals --tune`",
     )
     detect.set_defaults(func=cmd_detect)
+
+    degraded = commands.add_parser(
+        "detect-degraded", help="the detector on damaged GTSDB test photos, stage by stage"
+    )
+    degraded.add_argument("--data-dir", type=Path, default=Path("data/gtsdb"))
+    degraded.add_argument("--out", type=Path, default=Path("results/phase7/robustness"))
+    degraded.add_argument(
+        "--detection-dir",
+        type=Path,
+        default=Path("results/phase7/detection"),
+        help="where `signs detect` saved scores_val.json (the verifier cut)",
+    )
+    degraded.add_argument(
+        "--classifiers",
+        nargs="+",
+        default=["clean CNN=runs/cnn_scratch-seed0", "damage-trained CNN=runs/cnn_degrade-seed0"],
+        metavar="LABEL=RUN",
+        help="first one sets the stage shares",
+    )
+    degraded.add_argument("--degradations", nargs="+", default=["all"])
+    degraded.add_argument("--severities", type=int, nargs="+", default=[1, 3, 5])
+    degraded.add_argument("--workers", type=int, default=6)
+    degraded.add_argument(
+        "--proposal-config", type=Path, default=Path("results/phase7/proposals/config.json")
+    )
+    degraded.set_defaults(func=cmd_detect_degraded)
 
     explore = commands.add_parser("explore", help="class counts and one photo per class")
     _add_config_args(explore)
