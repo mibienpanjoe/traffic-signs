@@ -24,6 +24,7 @@ Finding the sign inside a full street photo is a different problem (object detec
 | `src/signs/data/tracks.py` | Check that training rows form 30-frame tracks (`signs tracks`) |
 | `src/signs/data/degradations.py` | Blur, noise, exposure, low resolution, JPEG and haze, each at 5 severities (`signs degrade`) |
 | `src/signs/data/restoration.py` | The classical restoration for each degradation |
+| `src/signs/analysis/frequency.py` | Which spatial frequencies a model relies on (`signs frequency`) |
 | `src/signs/models/` | The neural network |
 | `src/signs/explore.py` | Look at the data before training |
 | `src/signs/training/trainer.py` | Fit the network and save the best weights |
@@ -262,6 +263,16 @@ The other answer to damage is to show it during training. With `data.augment.deg
 - `cnn_degrade_no_haze.yaml`: no haze
 
 The random choices come from NumPy's generator. `seed_everything` seeds it in the main process and `worker_init_fn` in each loader worker, so a run repeats.
+
+## 10. What the models see
+
+### Which frequencies a model relies on
+
+A picture can be split, with the Fourier transform, into waves of different fineness. Slow waves carry the coarse shape and colour of a sign: a red disc on grey. Fast waves carry edges, the strokes of the digits and texture. A low-pass filter keeps only the waves slower than a cutoff, a high-pass filter only the faster ones. The cutoff is a fraction of the Nyquist frequency, the finest wave a pixel grid can hold (one cycle every two pixels).
+
+`signs frequency RUN...` resizes each test image to the model's input size, filters it at 6 cutoffs each way (`--cutoffs`), and writes `runs/<run>/frequency.csv`. The filter is a smooth Gaussian with gain one half at the cutoff, because a sharp cut would add ripples that are not in the photo. A high-pass also removes the mean colour, which is added back so the picture stays in range. `signs frequency-summary [LABEL=]RUN[,RUN...]` averages seeds and draws the accuracy curves and one sign at every cutoff.
+
+A model that still recognises high-passed signs reads fine detail. That is the detail blur, low resolution and strong JPEG remove first, so such a model should suffer most from them.
 
 ## Commands
 

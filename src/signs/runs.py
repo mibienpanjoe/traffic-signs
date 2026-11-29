@@ -11,6 +11,7 @@ confused_pairs.csv   the most frequent test mistakes
 profile.json         size and CPU latency, written by `signs profile`
 robustness.csv       scores under each degradation, written by `signs benchmark`
 robustness_restored.csv  the same, with each image restored first (`--restore`)
+frequency.csv        scores on low- and high-pass filtered images (`signs frequency`)
 """
 
 import csv
@@ -40,6 +41,7 @@ RUN_FILES = (
     "profile.json",
     "robustness.csv",
     "robustness_restored.csv",
+    "frequency.csv",
     "confusion_matrix.png",
 )
 

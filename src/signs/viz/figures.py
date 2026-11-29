@@ -327,3 +327,72 @@ def plot_restoration_gain(gains: list[dict], path: Path) -> None:
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     figure.savefig(path, dpi=140)
     plt.close(figure)
+
+
+def plot_frequency_curves(summary: list[dict], path: Path) -> None:
+    """Accuracy against cutoff: low-pass on the left, high-pass on the right."""
+    models = list(dict.fromkeys(row["model"] for row in summary))
+    figure, axes = plt.subplots(1, 2, figsize=(10, 4), sharey=True)
+    titles = {
+        "low_pass": "Low-pass: only frequencies below the cutoff",
+        "high_pass": "High-pass: only frequencies above the cutoff",
+    }
+    for axis, kind in zip(axes, ("low_pass", "high_pass"), strict=True):
+        for index, model in enumerate(models):
+            color = f"C{index}"
+            rows = [r for r in summary if r["model"] == model and r["filter"] == kind]
+            cutoffs = [r["cutoff"] for r in rows]
+            means = [r["accuracy_mean"] for r in rows]
+            stds = [r["accuracy_std"] for r in rows]
+            axis.plot(cutoffs, means, marker="o", markersize=3, color=color, label=model)
+            axis.fill_between(
+                cutoffs,
+                [m - s for m, s in zip(means, stds, strict=True)],
+                [m + s for m, s in zip(means, stds, strict=True)],
+                color=color,
+                alpha=0.15,
+                linewidth=0,
+            )
+            clean = next(
+                r["accuracy_mean"]
+                for r in summary
+                if r["model"] == model and r["filter"] == "clean"
+            )
+            axis.axhline(clean, color=color, linestyle=":", linewidth=1)
+        axis.set_xscale("log")
+        axis.set_xlabel("cutoff (fraction of the Nyquist frequency)")
+        axis.set_title(titles[kind], fontsize=9)
+        axis.set_ylim(0, 1)
+        axis.grid(alpha=0.3)
+    axes[0].set_ylabel("test accuracy (dotted: unfiltered)")
+    handles, labels = axes[0].get_legend_handles_labels()
+    figure.legend(handles, labels, loc="lower center", ncol=len(labels), fontsize=8)
+    figure.tight_layout(rect=(0, 0.08, 1, 1))
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    figure.savefig(path, dpi=140)
+    plt.close(figure)
+
+
+def plot_frequency_examples(image, size: int, cutoffs, path: Path) -> None:
+    """One sign at the model's input size, low- and high-passed at each cutoff."""
+    from signs.analysis.frequency import filter_image
+
+    cutoffs = list(cutoffs)
+    figure, axes = plt.subplots(2, len(cutoffs) + 1, figsize=(1.5 * (len(cutoffs) + 1), 3.4))
+    original = image.convert("RGB").resize((size, size))
+    for row, kind in enumerate(("low_pass", "high_pass")):
+        pictures = [("unfiltered", original)] + [
+            (f"{cutoff:g}", filter_image(image, size, kind, cutoff)) for cutoff in cutoffs
+        ]
+        for column, (title, picture) in enumerate(pictures):
+            axis = axes[row, column]
+            axis.imshow(picture)
+            axis.set_xticks([])
+            axis.set_yticks([])
+            axis.set_title(title, fontsize=8)
+        axes[row, 0].set_ylabel(kind.replace("_", "-"), fontsize=8)
+    figure.suptitle("One sign, filtered at each cutoff (fraction of Nyquist)", fontsize=9)
+    figure.tight_layout()
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    figure.savefig(path, dpi=140)
+    plt.close(figure)

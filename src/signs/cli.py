@@ -87,25 +87,44 @@ def cmd_hog_figure(args) -> None:
     print(f"saved {args.out}")
 
 
+def _example_sign(data_dir, class_id: int, min_size: int):
+    """The first test image of a class at least min_size pixels across: (image, row)."""
+    from signs.data.dataset import SignDataset
+
+    test = SignDataset(data_dir, "test", transform=None)
+    for index, label in enumerate(test.labels):
+        if label == class_id:
+            image, _ = test[index]
+            if min(image.size) >= min_size:
+                return image, index
+    raise ValueError(f"no test image of class {class_id} is at least {min_size} pixels across")
+
+
+def _labelled(texts, default_label) -> dict:
+    """Parse [LABEL=]PATH[,PATH...] arguments into {label: [paths]}."""
+    models = {}
+    for text in texts:
+        label, _, folders = text.rpartition("=")
+        paths = [Path(folder) for folder in folders.split(",") if folder]
+        if not paths:
+            raise ValueError(f"no run given in {text!r}")
+        label = label or default_label(paths[0])
+        if label in models:
+            raise ValueError(f"two models are labelled {label!r}; name them with LABEL=")
+        models[label] = paths
+    return models
+
+
 def cmd_degrade(args) -> None:
     from PIL import Image
 
     from signs.class_names import CLASS_NAMES
-    from signs.data.dataset import SignDataset
     from signs.viz.figures import plot_degradation_grid
 
     if args.image is not None:
         image, title = Image.open(args.image).convert("RGB"), ""
     else:
-        test = SignDataset(_config(args).data.data_dir, "test", transform=None)
-        for index, label in enumerate(test.labels):
-            image, _ = test[index]
-            if label == args.class_id and min(image.size) >= args.min_size:
-                break
-        else:
-            raise ValueError(
-                f"no test image of class {args.class_id} is at least {args.min_size} pixels across"
-            )
+        image, index = _example_sign(_config(args).data.data_dir, args.class_id, args.min_size)
         title = (
             f"{CLASS_NAMES[args.class_id]}, test image {index} ({image.size[0]}×{image.size[1]}): "
             "each degradation at severities 1 to 5"
@@ -199,22 +218,12 @@ def cmd_robustness(args) -> None:
     from signs.runs import write_csv
     from signs.viz.figures import plot_robustness_curves, plot_robustness_heatmap
 
-    models = {}
-    for text in args.models:
-        label, _, folders = text.rpartition("=")
-        paths = [Path(folder) for folder in folders.split(",") if folder]
-        if not label:
-            first = paths[0]
-            restored = first.name == "robustness_restored.csv"
-            label = (
-                (first.parent.name + " restored")
-                if restored
-                else (first.parent.name if first.suffix == ".csv" else first.name)
-            )
-        if label in models:
-            raise ValueError(f"two models are labelled {label!r}; name them with LABEL=")
-        models[label] = paths
-    summary = summarize(models)
+    def default_label(first: Path) -> str:
+        if first.name == "robustness_restored.csv":
+            return first.parent.name + " restored"
+        return first.parent.name if first.suffix == ".csv" else first.name
+
+    summary = summarize(_labelled(args.models, default_label))
     out = args.out
     out.mkdir(parents=True, exist_ok=True)
     write_csv(out / "robustness.csv", summary)
@@ -229,6 +238,39 @@ def cmd_robustness(args) -> None:
         figures += 1
     print(table, end="")
     print(f"saved robustness.csv, robustness.md and {figures} figures in {out}")
+
+
+def cmd_frequency(args) -> None:
+    from signs.analysis.frequency import FREQUENCY_FILE, frequency_run
+
+    for run in args.runs:
+        if (Path(run) / FREQUENCY_FILE).is_file() and not args.overwrite:
+            print(f"{run}: {FREQUENCY_FILE} exists, skipping (--overwrite to score again)")
+            continue
+        frequency_run(run, args.cutoffs, workers=args.workers)
+        print(f"saved {Path(run) / FREQUENCY_FILE}")
+
+
+def cmd_frequency_summary(args) -> None:
+    from signs.analysis.frequency import frequency_table, summarize
+    from signs.runs import load_run_config, write_csv
+    from signs.viz.figures import plot_frequency_curves, plot_frequency_examples
+
+    models = _labelled(args.models, lambda first: first.name)
+    summary = summarize(models)
+    out = args.out
+    out.mkdir(parents=True, exist_ok=True)
+    write_csv(out / "frequency.csv", summary)
+    table = frequency_table(summary)
+    (out / "frequency.md").write_text(table)
+    plot_frequency_curves(summary, out / "frequency.png")
+    first_run = next(iter(models.values()))[0]
+    data = load_run_config(first_run).data
+    image, _ = _example_sign(data.data_dir, args.class_id, args.min_size)
+    cutoffs = sorted({row["cutoff"] for row in summary if row["cutoff"] != ""})
+    plot_frequency_examples(image, data.image_size, cutoffs, out / "frequency_examples.png")
+    print(table, end="")
+    print(f"saved frequency.csv, frequency.md and 2 figures in {out}")
 
 
 def cmd_restoration_gain(args) -> None:
@@ -413,6 +455,41 @@ def build_parser() -> argparse.ArgumentParser:
     )
     robustness.add_argument("--out", type=Path, default=Path("results/robustness"))
     robustness.set_defaults(func=cmd_robustness)
+
+    frequency = commands.add_parser(
+        "frequency", help="score runs on low- and high-pass filtered test images"
+    )
+    frequency.add_argument("runs", type=Path, nargs="+", help="run folders")
+    frequency.add_argument(
+        "--cutoffs",
+        type=float,
+        nargs="+",
+        default=None,
+        help="fractions of the Nyquist frequency (default: 0.05 0.1 0.2 0.3 0.5 0.75)",
+    )
+    frequency.add_argument(
+        "--workers", type=int, default=None, help="loader workers (default: the run's config)"
+    )
+    frequency.add_argument("--overwrite", action="store_true", help="score runs again")
+    frequency.set_defaults(func=cmd_frequency)
+
+    frequency_summary = commands.add_parser(
+        "frequency-summary", help="compare models on filtered images: table and figures"
+    )
+    frequency_summary.add_argument(
+        "models",
+        nargs="+",
+        metavar="[LABEL=]RUN[,RUN...]",
+        help="one model per argument; several runs (seeds) separated by commas",
+    )
+    frequency_summary.add_argument("--out", type=Path, default=Path("results/frequency"))
+    frequency_summary.add_argument(
+        "--class-id", type=int, default=1, help="class of the example sign (default: 1)"
+    )
+    frequency_summary.add_argument(
+        "--min-size", type=int, default=64, help="smallest example sign, in pixels"
+    )
+    frequency_summary.set_defaults(func=cmd_frequency_summary)
 
     gain = commands.add_parser(
         "restoration-gain", help="compare restoration's PSNR/SSIM gain with its accuracy gain"
