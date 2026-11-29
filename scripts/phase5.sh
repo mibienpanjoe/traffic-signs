@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Phase 5: restore or adapt? Needs the small CNN runs of scripts/phase3.sh.
-# About 6 hours on a laptop CPU.
+# About 8 hours on a laptop CPU.
 set -euo pipefail
 
 R=results/phase5

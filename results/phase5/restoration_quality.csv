@@ -1,0 +1,41 @@
+degradation,severity,level,restoration,images,psnr_degraded,psnr_restored,ssim_degraded,ssim_restored
+motion_blur,1,0.05,"Wiener, known kernel",500,32.609,36.6555,0.9475,0.9703
+motion_blur,2,0.1,"Wiener, known kernel",500,27.8108,29.7058,0.8504,0.8945
+motion_blur,3,0.15,"Wiener, known kernel",500,25.2882,26.6437,0.7506,0.8099
+motion_blur,4,0.2,"Wiener, known kernel",500,23.8089,24.8874,0.6714,0.7453
+motion_blur,5,0.25,"Wiener, known kernel",500,22.8524,23.7068,0.6151,0.6918
+defocus_blur,1,0.02,"Wiener, known kernel",500,36.9843,39.7722,0.9622,0.9778
+defocus_blur,2,0.04,"Wiener, known kernel",500,28.2959,30.491,0.8578,0.9047
+defocus_blur,3,0.06,"Wiener, known kernel",500,25.4388,27.3227,0.7422,0.8181
+defocus_blur,4,0.08,"Wiener, known kernel",500,23.6687,25.2893,0.637,0.7251
+defocus_blur,5,0.1,"Wiener, known kernel",500,22.5752,24.0277,0.5597,0.6643
+sensor_noise,1,400,Non-local means,500,26.8294,32.019,0.7198,0.9001
+sensor_noise,2,150,Non-local means,500,24.9972,30.7044,0.667,0.8811
+sensor_noise,3,60,Non-local means,500,22.5949,28.7195,0.586,0.8451
+sensor_noise,4,25,Non-local means,500,19.7462,25.9491,0.48,0.782
+sensor_noise,5,10,Non-local means,500,16.7696,22.3819,0.3611,0.6793
+low_light,1,0.4,Non-local means + CLAHE,500,20.0879,15.657,0.6011,0.5242
+low_light,2,0.2,Non-local means + CLAHE,500,17.0059,15.2562,0.4686,0.4773
+low_light,3,0.1,Non-local means + CLAHE,500,14.9451,14.5311,0.3371,0.4058
+low_light,4,0.05,Non-local means + CLAHE,500,13.443,13.2718,0.2231,0.3123
+low_light,5,0.025,Non-local means + CLAHE,500,12.2627,11.6763,0.1345,0.2007
+overexposure,1,1.5,Inverse exposure,500,25.6454,44.0847,0.9613,0.9808
+overexposure,2,2,Inverse exposure,500,20.7413,39.9284,0.9029,0.9575
+overexposure,3,3,Inverse exposure,500,16.4634,35.0506,0.7955,0.9165
+overexposure,4,4.5,Inverse exposure,500,13.5182,31.1076,0.6756,0.8647
+overexposure,5,7,Inverse exposure,500,11.1365,27.2135,0.5498,0.7947
+low_resolution,1,1.5,Unsharp mask,500,30.9926,31.8045,0.9308,0.9467
+low_resolution,2,2,Unsharp mask,500,28.6915,29.7983,0.8783,0.9093
+low_resolution,3,3,Unsharp mask,500,26.0352,26.7838,0.7749,0.8163
+low_resolution,4,4,Unsharp mask,500,24.3581,25.0434,0.6793,0.7261
+low_resolution,5,6,Unsharp mask,500,22.4576,22.9561,0.5433,0.5793
+jpeg,1,40,Bilateral filter,500,29.7996,27.0326,0.8964,0.8063
+jpeg,2,25,Bilateral filter,500,28.5017,26.4901,0.8676,0.7909
+jpeg,3,15,Bilateral filter,500,26.9371,25.6955,0.8245,0.7663
+jpeg,4,10,Bilateral filter,500,25.5939,24.8484,0.778,0.7378
+jpeg,5,5,Bilateral filter,500,23.1767,23.0216,0.6736,0.6636
+haze,1,0.9,Dark channel prior,500,20.7955,21.3539,0.8296,0.8595
+haze,2,0.75,Dark channel prior,500,15.2067,17.3152,0.6843,0.7869
+haze,3,0.6,Dark channel prior,500,12.485,14.7813,0.5708,0.7257
+haze,4,0.45,Dark channel prior,500,10.6795,12.922,0.4672,0.6664
+haze,5,0.3,Dark channel prior,500,9.3215,11.4116,0.3647,0.5962

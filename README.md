@@ -80,11 +80,47 @@ Figures: [heatmap](results/phase4/robustness_heatmap.png), [accuracy against sev
 
 **Accuracy falls faster than confidence.** The fine-tuned MobileNetV2 is the most overconfident: at medium low light it is right 30% of the time while its mean confidence is 60% (ECE 0.30). The small CNN stays calibrated under blur, JPEG and moderate noise (ECE ≤ 0.07 up to severity 3), but not under haze, where it is 62% confident and 36% right. The frozen MobileNetV2 keeps a low ECE only because it was never confident.
 
+### Restore or adapt
+
+Two answers to damage, tried on the small CNN: repair each image with a classical method before classifying it (*restore*: Wiener deconvolution, non-local means, CLAHE, inverse exposure, unsharp masking, a bilateral filter, dark channel dehazing; [`results/figures/restorations.png`](results/figures/restorations.png)), or train on images where half are randomly damaged (*adapt*). The restoration is told the exact degradation, severity and blur kernel, so it is the best case for restoring. Test accuracy in percent, mean of 3 seeds, averaged over severities 1 to 5:
+
+| Strategy | Clean | Motion blur | Defocus blur | Sensor noise | Low light | Overexposure | Low resolution | JPEG | Dust haze | Mean degraded |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Nothing | 95.3 | 66.5 | 64.1 | 60.5 | 36.9 | 90.7 | 63.7 | 63.8 | 38.7 | 60.6 |
+| Restore | 95.3 | 80.9 | 76.1 | 70.8 | 37.3 | 89.9 | 68.7 | 59.7 | 26.6 | 63.8 |
+| Adapt | 94.5 | 76.5 | 80.7 | 79.2 | 58.5 | 90.7 | 74.4 | 74.9 | 78.7 | 76.7 |
+| Adapt + restore | 94.5 | 84.4 | 84.0 | 76.0 | 44.9 | 90.3 | 75.6 | 71.2 | 55.7 | 72.7 |
+
+Figures: [accuracy against severity](results/phase5/strategies/robustness_accuracy.png), [calibration error](results/phase5/strategies/robustness_ece.png), [PSNR gain against accuracy gain](results/phase5/restoration_gain.png). Every number: [`results/phase5/strategies/robustness.csv`](results/phase5/strategies/robustness.csv), [`results/phase5/restoration_gain.csv`](results/phase5/restoration_gain.csv).
+
+**Training on damage wins overall**: 76.7% under damage against 60.6%, for 0.8 points lost on clean images. It gains most where the plain model was weakest: +40 points under haze and +22 in low light.
+
+**Restoration helps only where it inverts the physics.** With the exact kernel, Wiener deconvolution adds 12 to 14 points under blur, and non-local means 10 under noise. Restore and adapt then add up: under blur, *adapt + restore* is the best of the four (84%).
+
+**Restoration hurts under haze, JPEG and, once combined with training, low light.** Dark channel dehazing raises PSNR by about 2 dB yet costs the plain model 12 points, and makes it more overconfident (ECE 0.22 → 0.45). On a sign crop the brightest pixels belong to the sign, not to the haze, so the airlight estimate is wrong and the dehazed sign turns orange: the red ring, a cue the classifier relies on, is lost. The bilateral filter smooths away detail along with block edges (−4 points), and CLAHE on dark images amplifies the noise left behind.
+
+**A cleaner image is not a better answer.** Over the 40 degradation × severity pairs, PSNR gain and accuracy gain barely rank together (Spearman ρ = 0.16; 0.34 for SSIM). Inverse exposure gains 16 to 19 dB and no accuracy, because overexposure barely hurt the model in the first place.
+
+**Training on damage carries over, partly, to families it never saw.** Each run below left one family out of training (one seed each):
+
+| Trained on | Blur (motion / defocus) | Sensor noise / low light | Dust haze | Mean degraded |
+|---|---|---|---|---|
+| No damage | 66.5 / 64.1 | 60.5 / 36.9 | 38.7 | 60.6 |
+| All damage | 76.5 / 80.7 | 79.2 / 58.5 | 78.7 | 76.7 |
+| All but blur | 70.6 / 77.4 | 79.8 / 59.4 | 81.1 | 75.8 |
+| All but noise | 76.9 / 80.6 | 66.4 / 42.9 | 79.4 | 73.0 |
+| All but haze | 76.1 / 80.0 | 79.1 / 58.8 | 35.1 | 70.8 |
+
+Left out of training, defocus keeps 80% of its gain, motion blur 40% and the noise family about 30%: the other damage, such as low resolution for defocus, teaches part of the same invariance. Haze keeps none of it: nothing else in training lowers contrast and lifts the black level the way haze does. Every number: [`results/phase5/held_out/robustness.csv`](results/phase5/held_out/robustness.csv).
+
+**Training on damage makes the model underconfident on clean images**: 94.5% right with a mean confidence of 85% (ECE 0.09, against 0.05 for the plain model).
+
 Reproduce:
 
 ```bash
 bash scripts/phase3.sh   # about 8 hours on a laptop CPU
 bash scripts/phase4.sh   # about 4 hours
+bash scripts/phase5.sh   # about 8 hours
 uv run signs tracks --out results/track_structure.json
 uv run signs experiment --config configs/mobilenet_frozen.yaml --seeds 0 1 2
 uv run signs experiment --config configs/mobilenet_frozen_random_split.yaml --seeds 0 1 2
@@ -189,7 +225,8 @@ CI runs the same lint and tests on pushes to `main` and on every pull request, o
 ## Next steps
 
 - Train the small CNN longer at 96×96 and 128×128, to see whether larger images help it once it converges.
-- Compare two answers to damage: restore the image first (deblurring, denoising, contrast and dehazing), or train on damaged images.
+- Restore without being told the damage: estimate the blur kernel and the noise level from the image, as a camera would have to.
+- Dehaze with an airlight estimated from the scene around the sign, not from the crop.
 - Calibrate the networks' confidence (temperature scaling) and check whether it still holds on damaged images.
 
 ## License
