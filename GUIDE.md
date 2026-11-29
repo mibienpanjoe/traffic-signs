@@ -298,6 +298,15 @@ A model can also be allowed to abstain: it answers only when its confidence reac
 
 `signs calibrate RUN...` scores the clean test set and every degradation at severities 1, 3 and 5 (`--severities`). The temperature and threshold come from clean images only, as they would in a deployed model. The question is whether they still hold under damage. `signs calibration-summary [LABEL=]RUN[,RUN...]` averages seeds into `calibration.md`, reliability diagrams, risk–coverage curves, and ECE against severity.
 
+By default the temperature and threshold come from clean validation images. `--fit-on` chooses other validation images, one or several fits in the same run (the test images are scored once and each fit is applied to the same answers):
+
+- `clean`: the clean validation images, as above.
+- `damaged`: each validation image under one degradation drawn for it, at a severity from 1 to 5.
+- `mixed`: both sets together.
+- `held_out`: both sets, minus the validation images under the family being tested. It answers whether fitting on damage helps with damage the fit never saw.
+
+Fits other than `clean` write `calibration_damaged.csv`, `temperature_mixed.json` and so on. `signs calibration-summary ... --fit-on clean damaged mixed held_out --out DIR` writes one folder per fit and a comparison in `DIR/fit_comparison.md` and `.png`.
+
 ## Commands
 
 From the repository root:

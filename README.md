@@ -230,6 +230,7 @@ Each training run gets its own folder, `runs/<run_name>/`:
 | `temperature.json` | `calibrate` | Temperature fitted on validation, the abstention threshold and validation scores |
 | `calibration.csv` | `calibrate` | NLL and ECE before and after scaling, AURC, coverage and error at the threshold, clean and degraded |
 | `reliability.csv`, `risk_coverage.csv` | `calibrate` | Reliability bins and risk–coverage curves, clean and per severity |
+| `*_damaged`, `*_mixed`, `*_held_out` | `calibrate --fit-on` | The same four files, with T and the threshold fitted on other validation images |
 
 The test images are not used to choose the checkpoint. `eval` and `predict` rebuild the model from the run's own `config.yaml`.
 
