@@ -1,0 +1,245 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{caption}
+\usepackage[section]{placeins}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{../results/}}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\tabcolsep}{4pt}
+
+\newcommand{\pct}[1]{#1\%}
+
+\title{Traffic signs under damage:\\finding and naming signs when the picture is bad}
+\author{traffic-signs project\\\small\url{https://github.com/mibienpanjoe/traffic-signs}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study traffic-sign recognition when the camera image is damaged. On GTSRB crops we compare a frozen and a fine-tuned MobileNetV2, a 75k-parameter CNN trained from scratch and HOG with a linear SVM, under eight degradations modelled on image formation (motion and defocus blur, sensor noise, low light, overexposure, low resolution, JPEG and dust haze) at five severities. Clean accuracy does not rank robustness: two networks tied at 95\% clean differ by 32 points under haze, and HOG + SVM, the weakest of the three clean, has the best mean under damage. Training on randomly damaged images raises the small CNN's mean accuracy under damage from 60.6\% to 76.7\% for 0.8 points lost clean, while classical restoration helps only where it inverts the physics (deblurring, denoising) and hurts elsewhere; PSNR gain barely predicts accuracy gain (Spearman $\rho = 0.16$). A temperature and abstention threshold fitted on clean images do not transfer to damaged ones; fitting on mixed clean and damaged images does, even for damage families left out of the fit. Finally, a classical detector on GTSDB street photos (colour and shape proposals, HOG + SVM verifier, CNN classifier) reaches AP 0.614 for any sign, and under damage it is the proposer, not the classifier, that fails first.
+\end{abstract}
+
+\section{Introduction}
+
+A driver-assist demo or a small robot that reads traffic signs turns a label into an action: stop, yield, slow to 30. Benchmarks report accuracy on clean, well-lit crops; the camera on the road sees motion blur, sensor noise at dusk, JPEG from a cheap encoder and dust in the air. We ask four questions. Which classifier survives damage, and does clean accuracy predict it? Is it better to repair the image or to train on damaged ones? What do the networks look at, and can their confidence be trusted when the image is bad? And when the sign must first be found in a full street photo, which step breaks?
+
+Every number below is on the official test sets, reproducible from one command per phase, with three seeds for the main configurations (mean $\pm$ standard deviation). All training ran on a laptop CPU.
+
+\section{Data and evaluation protocol}
+
+\paragraph{GTSRB} \cite{stallkamp2012} has 43 classes; the copy we use has 26{,}640 training and 12{,}630 test crops, 26 to 266 px across. Training images come in \emph{tracks}: 888 runs of 30 consecutive video frames of the same physical sign. A random frame-level validation split puts frames of the same sign on both sides. With frozen MobileNetV2 it reports validation accuracy 17.9 points above test accuracy, while validation that holds out whole tracks is within 2 points of test (Table~\ref{tab:split}). All later model selection uses the track split. We report accuracy and macro-F1, since some classes have ten times more images than others.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Validation split, frozen MobileNetV2, 64 px, 3 seeds. Test accuracy barely moves; only the estimate does.}
+\label{tab:split}
+\begin{tabular}{lcccc}
+\toprule
+Split & Val accuracy & Test accuracy & Test macro-F1 & Val $-$ test \\
+\midrule
+Whole tracks held out & $44.0 \pm 0.7$ & $45.5 \pm 1.1$ & $35.4 \pm 1.1$ & $-1.5 \pm 0.8$ \\
+Random frames & $64.3 \pm 0.6$ & $46.3 \pm 0.7$ & $36.5 \pm 0.8$ & $17.9 \pm 0.3$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{GTSDB} \cite{houben2013} has 900 street photos of $1360 \times 800$ px with 1{,}213 signs of 17 to 129 px, grouped in four categories (prohibitory, danger, mandatory, other). Photos 0--599 train and 600--899 test. Validation takes whole blocks of 20 consecutive training photos, since 7\% of neighbouring photos show nearly the same place, drawn so that its share of photos without signs matches the test set. Detection uses strict VOC matching at IoU 0.5 and all-point average precision.
+
+\paragraph{Degradations.} Each degradation follows image formation (Figure~\ref{fig:degradations}): blur, haze and exposure act on linear light (gamma 2.2), sensor noise on photon counts (Poisson shot noise plus 1\% read noise), and resolution and JPEG on the final pixels. Blur sizes are a fraction of the crop's shorter side, so a severity means the same visible damage on a 26 px sign and a 266 px one. Severities 1 to 5 are: motion blur of 5--25\% of the side; defocus radius 2--10\%; 400 to 10 photons at full white; exposure $\times 0.4$ to $\times 0.025$ (low light) and $\times 1.5$ to $\times 7$ (overexposure); downscaling by 1.5 to 6; JPEG quality 40 to 5; and dust haze with transmission 0.9 to 0.3 towards a yellow-brown airlight \cite{hendrycks2019}.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[height=0.42\textheight,keepaspectratio]{figures/degradations.png}
+\caption{One GTSRB sign under the eight degradations, severities 1 to 5.}
+\label{fig:degradations}
+\end{figure}
+
+\section{Classifiers on clean crops}
+
+We compare MobileNetV2 \cite{sandler2018} pretrained on ImageNet with only the last layer trained (frozen) or with all layers trained at a tenth of the head's learning rate (fine-tuned); a small CNN from scratch (three blocks of two $3 \times 3$ convolutions with batch normalisation, global average pooling, 75k parameters); and HOG \cite{dalal2005} with a linear SVM. Networks train with Adam, a cosine learning-rate schedule, early stopping on the track-split validation, and augmentation by rotation ($\pm 15^\circ$) and colour jitter ($\pm 30\%$ brightness and contrast).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Classifiers at 64 px on the GTSRB test set (3 seeds; HOG one run). Latency: median end-to-end time per image, one CPU thread.}
+\label{tab:models}
+\begin{tabular}{lcccc}
+\toprule
+Model & Test accuracy & Macro-F1 & Parameters & CPU ms/image \\
+\midrule
+MobileNetV2, frozen & $46.5 \pm 0.3$ & $36.6 \pm 0.1$ & 2.28 M & 5.1 \\
+MobileNetV2, fine-tuned & $86.6 \pm 0.3$ & $81.1 \pm 0.9$ & 2.28 M & 4.8 \\
+MobileNetV2, fine-tuned, 128 px & 95.1 & -- & 2.28 M & -- \\
+Small CNN from scratch & $\mathbf{95.3 \pm 0.4}$ & $\mathbf{92.1 \pm 1.1}$ & 75 k & 2.0 \\
+HOG + linear SVM & 91.2 & 90.1 & 76 k & 1.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At 64 px the small CNN wins (Table~\ref{tab:models}): 30 times smaller than MobileNetV2, more than twice as fast, and 9 points more accurate than the fine-tuned version. Training the pretrained layers matters far more than the schedule: the frozen model gains 1 point from a cosine schedule and 41 points from fine-tuning. MobileNetV2 wants larger inputs and matches the small CNN only at 128 px, for four times the pixels. HOG + SVM reaches 91.2\% in five CPU minutes with no network. For every model the hardest pairs are speed limits (120 $\to$ 80, 30 $\leftrightarrow$ 50), which share a red ring and differ only in their digits.
+
+\section{Robustness to degradation}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Test accuracy (\%) under damage, averaged over severities 1--5. 64 px networks: mean of 3 seeds.}
+\label{tab:robust}
+\begin{tabular}{lcccccccccc}
+\toprule
+Model & Clean & Motion & Defocus & Noise & Low light & Overexp. & Low res. & JPEG & Haze & Mean \\
+\midrule
+MobileNetV2 frozen & 46.5 & 28.5 & 28.5 & 24.5 & 16.0 & 44.8 & 28.0 & 26.6 & 22.7 & 27.4 \\
+MobileNetV2 fine-tuned & 86.6 & 60.7 & 60.7 & 49.3 & 31.5 & 82.2 & 58.7 & 50.8 & 51.1 & 55.6 \\
+\quad 128 px & 95.1 & 73.2 & 70.7 & 53.1 & 33.1 & 91.2 & 66.5 & 58.7 & 70.3 & 64.6 \\
+Small CNN & 95.3 & 66.5 & 64.1 & 60.5 & 36.9 & 90.7 & 63.7 & 63.8 & 38.7 & 60.6 \\
+HOG + linear SVM & 91.2 & 64.3 & 67.0 & 56.3 & 37.7 & 87.3 & 63.1 & 68.4 & 80.8 & \textbf{65.6} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Clean accuracy does not rank robustness} (Table~\ref{tab:robust}). The small CNN and the 128 px MobileNetV2 tie at 95\% clean yet differ by 32 points under haze; HOG + SVM, the weakest of the three clean, has the best mean under damage. Haze separates the models by construction: it multiplies the sign's contrast by the transmission and adds a constant airlight, and HOG normalises each block of gradient histograms, so it keeps 71\% at the strongest haze while the small CNN, trained with only $\pm 30\%$ contrast jitter, falls to 12\%.
+
+Low light is the hardest condition for every model (31--38\% for the trained ones): many GTSRB photos are already dark, so less light leaves few, noisy photons. Overexposure is the easiest (at most 5 points lost): more light first restores contrast before anything clips. Mild noise already costs 14--25 points.
+
+\textbf{Accuracy falls faster than confidence.} Fine-tuned MobileNetV2 at medium low light is right 30\% of the time at 60\% mean confidence (ECE 0.30). The small CNN stays calibrated under blur, JPEG and moderate noise (ECE $\le 0.07$ to severity 3), but not under haze, where it is 62\% confident and 36\% right.
+
+\section{Restore or adapt}
+
+Two remedies, on the small CNN: repair each image before classifying it, or train on images half of which are randomly damaged. Restoration is given the exact degradation, severity and blur kernel, so it is the best case for restoring: Wiener deconvolution for blur, non-local means \cite{buades2005} for noise, non-local means and CLAHE for low light, inverse exposure, unsharp masking for low resolution, a bilateral filter for JPEG, and dark-channel dehazing \cite{he2009}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Small CNN, test accuracy (\%) averaged over severities 1--5, mean of 3 seeds.}
+\label{tab:strategies}
+\begin{tabular}{lcccccccccc}
+\toprule
+Strategy & Clean & Motion & Defocus & Noise & Low light & Overexp. & Low res. & JPEG & Haze & Mean \\
+\midrule
+Nothing & 95.3 & 66.5 & 64.1 & 60.5 & 36.9 & 90.7 & 63.7 & 63.8 & 38.7 & 60.6 \\
+Restore & 95.3 & 80.9 & 76.1 & 70.8 & 37.3 & 89.9 & 68.7 & 59.7 & 26.6 & 63.8 \\
+Adapt & 94.5 & 76.5 & 80.7 & 79.2 & 58.5 & 90.7 & 74.4 & 74.9 & 78.7 & \textbf{76.7} \\
+Adapt + restore & 94.5 & 84.4 & 84.0 & 76.0 & 44.9 & 90.3 & 75.6 & 71.2 & 55.7 & 72.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Training on damage wins overall} (Table~\ref{tab:strategies}): 76.7\% against 60.6\% under damage for 0.8 points clean, with +40 points under haze and +22 in low light. Restoration helps only where it inverts the physics: Wiener adds 12--14 points under blur and non-local means 10 under noise, and under blur restoring the adapted model is best of all (84\%). Elsewhere restoration hurts. Dark-channel dehazing raises PSNR by about 2 dB yet costs 12 points and doubles calibration error: on a crop the brightest pixels belong to the sign, not the haze, so the airlight estimate is wrong and the red ring turns orange.
+
+\textbf{A cleaner image is not a better answer.} Over the 40 degradation $\times$ severity pairs, PSNR gain and accuracy gain barely rank together (Spearman $\rho = 0.16$; 0.34 for SSIM; Figure~\ref{fig:gain}). Inverse exposure gains 16--19 dB and no accuracy, since overexposure barely hurt in the first place.
+
+Leaving one family out of damage training shows how far the invariance carries: defocus keeps 80\% of its gain without defocus in training (low resolution teaches part of it), motion blur 40\%, the noise family about 30\%, and haze none, since nothing else lowers contrast and lifts the black level the way haze does.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.48\linewidth]{phase5/restoration_gain.png}\hfill
+\includegraphics[width=0.48\linewidth]{phase6/frequency/frequency.png}
+\caption{Left: PSNR gain of restoration against accuracy gain, per degradation and severity. Right: test accuracy when only frequencies below (low-pass) or above (high-pass) a cutoff are kept.}
+\label{fig:gain}
+\end{figure}
+
+\section{What the networks see}
+
+\paragraph{Frequencies.} Filtering test images in the Fourier domain shows every network reads signs from the lower third of the spectrum: with frequencies below 0.3 of Nyquist the small CNN keeps 91.6\%, and with only those above 0.2 it keeps 44\% (Figure~\ref{fig:gain}, right). HOG is the opposite and still reads 64\% of signs from the top half of the spectrum alone. Damage training moves the small CNN further towards coarse shape (61\% against 26\% below 0.1 of Nyquist), which is why blur, low resolution and JPEG, which remove fine detail first, hurt it less.
+
+\paragraph{Grad-CAM} \cite{selvaraju2017} heatmaps of the true class on 500 test images show the small CNN looking inside the sign (80\% of the heatmap on the interior, against 28\% for a uniform map), mostly at the first digit of speed limits, where its typical mistakes (20 $\to$ 70, 70 $\to$ 30) also sit. Damage pulls its attention off the sign, most under haze (cosine similarity to the clean heatmap 0.54) and in low light (0.60), its two worst conditions. The damage-trained model keeps looking at the same place (similarity 0.91 against 0.78 on average), and its accuracy follows.
+
+\section{When to trust the answer}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{phase6/calibration/risk_coverage.png}
+\caption{Risk (error among answered images) against coverage, clean and damaged test images, temperature fitted on clean validation.}
+\label{fig:risk}
+\end{figure}
+
+We fit one temperature per network \cite{guo2017} on validation images, then a confidence threshold so that at most 1\% of the answers given are wrong; the model abstains below it \cite{geifman2017}. Fitted on clean images, the small CNN gets $T = 0.54$: it is underconfident clean, and sharpening it doubles its calibration error under damage (ECE 0.11 $\to$ 0.22). Its 1\% threshold still answers two thirds of damaged images and is wrong on a quarter of those (Figure~\ref{fig:risk}).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Temperature and 1\% threshold fitted on different validation sets; \emph{held out} is mixed without the tested family. Test, mean of 3 seeds. Answered / error among answered.}
+\label{tab:fits}
+\begin{tabular}{llcccc}
+\toprule
+Model & Fitted on & $T$ & Clean & Degraded & Severity 5 \\
+\midrule
+Small CNN & clean & 0.54 & 93.3 / 1.7 & 67.3 / 25.9 & 51.0 / 50.6 \\
+ & mixed & 1.31 & 80.1 / 0.3 & 41.8 / 7.5 & 20.2 / 17.2 \\
+ & held out & 1.28 & 80.1 / 0.3 & 42.5 / 8.2 & 20.8 / 18.5 \\
+Small CNN, damage-trained & clean & 0.49 & 86.5 / 1.0 & 63.0 / 4.2 & 43.2 / 8.1 \\
+ & mixed & 0.63 & 82.1 / 0.5 & 56.5 / 2.1 & 36.2 / 4.3 \\
+ & held out & 0.63 & 82.1 / 0.5 & 56.9 / 2.2 & 36.5 / 4.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Fitting on damage makes abstaining far safer, and it transfers} (Table~\ref{tab:fits}). With a mixed clean and damaged fit, the plain small CNN's error among answered damaged images falls from 25.9\% to 7.5\%, at 13 points of clean coverage. Leaving the tested family out of the fit changes almost nothing (7.5\% $\to$ 8.2\%): the fit learns that damaged images make the model less reliable in general. Still, no fit keeps 1\% under damage, since one temperature cannot tell a clean image from a damaged one. The best trade is the damage-trained model with the mixed fit: 2.1\% error on the 56.5\% of damaged images it answers, and 0.5\% on 82\% of clean ones.
+
+\section{Finding signs in street photos}
+
+The detector is classical up to the last step. (1) \emph{Proposals}: HSV masks for sign red, blue and yellow, morphological closing at two radii and hole filling, then each blob's convex hull compared by IoU with a disc, up and down triangles, an octagon and a diamond, followed by non-maximum suppression. Thresholds were grid-searched on training photos under a budget of 80 boxes per photo: 72 per photo, overlapping 66\% of training signs at IoU $\ge 0.5$. (2) \emph{Verifier}: HOG on 32 px crops with a class-balanced linear SVM, sign against background, $C$ chosen by validation AP. (3) \emph{Name}: the kept box, cut with the GTSRB border, goes to the small CNN with its fitted temperature.
+
+\begin{table}[htbp]
+\centering\small
+\caption{GTSDB test, 300 photos. Stage shares at the verifier cut chosen on validation (best F1).}
+\label{tab:detect}
+\begin{tabular}{lcccc@{\hspace{2em}}lc}
+\toprule
+Category & Signs & AP & Best F1 & & Stage & Share of signs \\
+\midrule
+Any sign & 361 & 0.614 & 0.691 & & Proposed & 68.7\% \\
+Prohibitory & 161 & 0.746 & 0.816 & & Kept by verifier & 60.4\% \\
+Danger & 63 & 0.700 & 0.735 & & Named right & 59.3\% \\
+Mandatory & 49 & 0.579 & 0.626 & & & \\
+Other & 88 & 0.315 & 0.437 & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{The proposer is the bottleneck} (Table~\ref{tab:detect}). The classifier loses 4 of the 218 boxes it is given; the proposer misses 31\% of signs. ``Other'' scores lowest because white end-of signs have no colour for the masks to find. Figure~\ref{fig:scenes} shows both outcomes: speed limits found and named, and four small signs in a dim photo never proposed.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{phase7/detection/scenes_test.png}
+\caption{Detections kept on GTSDB test photos (red, with the CNN's class and probability); true boxes in white.}
+\label{fig:scenes}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.85\linewidth]{phase7/robustness/detection_degraded.png}
+\caption{Share of GTSDB test signs proposed, kept and named right under each degradation of the whole photo.}
+\label{fig:detdeg}
+\end{figure}
+
+\textbf{Under damage the detector breaks long before the classifier would} (Figure~\ref{fig:detdeg}). Whole photos get the same degradations, with blur sized to a 49 px reference crop so that a median sign receives the damage a GTSRB crop does at that severity. At severity 1, sensor noise, JPEG and haze cut the share of signs named right from 59\% to 33\%, 34\% and 25\%, keeping 42--57\% of the clean count, while the same damage on crops keeps 75--89\% of the small CNN's accuracy. Noise and JPEG's chroma subsampling scatter the colour masks, and haze washes out the saturation they rely on. Overexposure is the exception: 48\% still named right at severity 5. The damage-trained classifier, given the same boxes, adds at most 4 points (defocus severity 3: 28.5\% $\to$ 32.7\%), since few lost signs ever reach it.
+
+\section{Limitations}
+
+Degradations are synthetic and one at a time; real images combine them, and our noise and haze models are simple. Restoration is given the true degradation and kernel, an upper bound no deployed system has. The 128 px MobileNetV2 and HOG results are single runs, as are the held-out-family experiments. The detector's proposer is hand-tuned colour and shape, so its failure under noise and haze is partly a property of this design; a learned detector trained on damage may degrade differently. GTSDB is small (361 test signs, 49 mandatory), so per-category AP moves by several points with a few signs.
+
+\section{Conclusion}
+
+Clean accuracy is a poor guide to how a sign classifier behaves on a bad image: block-normalised HOG survives haze that breaks a 95\% CNN. Training on damaged images is the most reliable remedy and also makes the network attend to the same place and lean on coarser shape, while classical restoration pays off only when it inverts a known blur or noise, and image quality metrics do not predict when. Confidence fitted on clean images is unsafe under damage, but a fit on mixed images transfers even to unseen damage. In full street photos, finding the sign, not naming it, is where damage does its harm first: robustness work on detection should start with the proposer.
+
+\begin{thebibliography}{9}\small
+\bibitem{stallkamp2012} J. Stallkamp, M. Schlipsing, J. Salmen, C. Igel. Man vs.\ computer: benchmarking machine learning algorithms for traffic sign recognition. \emph{Neural Networks}, 32:323--332, 2012.
+\bibitem{houben2013} S. Houben, J. Stallkamp, J. Salmen, M. Schlipsing, C. Igel. Detection of traffic signs in real-world images: the German Traffic Sign Detection Benchmark. \emph{IJCNN}, 2013.
+\bibitem{sandler2018} M. Sandler, A. Howard, M. Zhu, A. Zhmoginov, L.-C. Chen. MobileNetV2: inverted residuals and linear bottlenecks. \emph{CVPR}, 2018.
+\bibitem{dalal2005} N. Dalal, B. Triggs. Histograms of oriented gradients for human detection. \emph{CVPR}, 2005.
+\bibitem{hendrycks2019} D. Hendrycks, T. Dietterich. Benchmarking neural network robustness to common corruptions and perturbations. \emph{ICLR}, 2019.
+\bibitem{buades2005} A. Buades, B. Coll, J.-M. Morel. A non-local algorithm for image denoising. \emph{CVPR}, 2005.
+\bibitem{he2009} K. He, J. Sun, X. Tang. Single image haze removal using dark channel prior. \emph{CVPR}, 2009.
+\bibitem{selvaraju2017} R. R. Selvaraju et al. Grad-CAM: visual explanations from deep networks via gradient-based localization. \emph{ICCV}, 2017.
+\bibitem{guo2017} C. Guo, G. Pleiss, Y. Sun, K. Q. Weinberger. On calibration of modern neural networks. \emph{ICML}, 2017.
+\bibitem{geifman2017} Y. Geifman, R. El-Yaniv. Selective classification for deep neural networks. \emph{NeurIPS}, 2017.
+\end{thebibliography}
+
+\end{document}
