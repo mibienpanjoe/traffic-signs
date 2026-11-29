@@ -1,0 +1,1601 @@
+model,group,coverage,risk
+Small CNN,clean,0.01,0.0
+Small CNN,clean,0.02,0.0
+Small CNN,clean,0.03,0.0
+Small CNN,clean,0.04,0.0
+Small CNN,clean,0.05,0.0
+Small CNN,clean,0.06,0.0
+Small CNN,clean,0.07,0.0
+Small CNN,clean,0.08,0.0
+Small CNN,clean,0.09,0.0
+Small CNN,clean,0.1,0.0
+Small CNN,clean,0.11,0.0
+Small CNN,clean,0.12,0.0
+Small CNN,clean,0.13,0.0
+Small CNN,clean,0.14,0.0
+Small CNN,clean,0.15,0.0
+Small CNN,clean,0.16,0.0
+Small CNN,clean,0.17,0.0
+Small CNN,clean,0.18,0.0
+Small CNN,clean,0.19,0.0
+Small CNN,clean,0.2,0.0
+Small CNN,clean,0.21,0.0
+Small CNN,clean,0.22,0.0
+Small CNN,clean,0.23,0.0
+Small CNN,clean,0.24,0.0
+Small CNN,clean,0.25,0.0
+Small CNN,clean,0.26,0.0
+Small CNN,clean,0.27,0.0
+Small CNN,clean,0.28,0.0
+Small CNN,clean,0.29,0.0
+Small CNN,clean,0.3,0.0
+Small CNN,clean,0.31,0.0
+Small CNN,clean,0.32,8.2e-05
+Small CNN,clean,0.33,8e-05
+Small CNN,clean,0.34,7.8e-05
+Small CNN,clean,0.35,7.5e-05
+Small CNN,clean,0.36,7.3e-05
+Small CNN,clean,0.37,7.1e-05
+Small CNN,clean,0.38,6.9e-05
+Small CNN,clean,0.39,6.8e-05
+Small CNN,clean,0.4,6.6e-05
+Small CNN,clean,0.41,6.4e-05
+Small CNN,clean,0.42,6.3e-05
+Small CNN,clean,0.43,6.1e-05
+Small CNN,clean,0.44,6e-05
+Small CNN,clean,0.45,5.9e-05
+Small CNN,clean,0.46,5.7e-05
+Small CNN,clean,0.47,5.6e-05
+Small CNN,clean,0.48,5.5e-05
+Small CNN,clean,0.49,5.4e-05
+Small CNN,clean,0.5,5.3e-05
+Small CNN,clean,0.51,5.2e-05
+Small CNN,clean,0.52,0.000101
+Small CNN,clean,0.53,9.9e-05
+Small CNN,clean,0.54,9.8e-05
+Small CNN,clean,0.55,9.6e-05
+Small CNN,clean,0.56,0.000236
+Small CNN,clean,0.57,0.000232
+Small CNN,clean,0.58,0.000228
+Small CNN,clean,0.59,0.000224
+Small CNN,clean,0.6,0.00022
+Small CNN,clean,0.61,0.000216
+Small CNN,clean,0.62,0.000298
+Small CNN,clean,0.63,0.000293
+Small CNN,clean,0.64,0.000289
+Small CNN,clean,0.65,0.000325
+Small CNN,clean,0.66,0.00032
+Small CNN,clean,0.67,0.000433
+Small CNN,clean,0.68,0.000427
+Small CNN,clean,0.69,0.000497
+Small CNN,clean,0.7,0.000603
+Small CNN,clean,0.71,0.000669
+Small CNN,clean,0.72,0.00077
+Small CNN,clean,0.73,0.000795
+Small CNN,clean,0.74,0.00107
+Small CNN,clean,0.75,0.001196
+Small CNN,clean,0.76,0.001354
+Small CNN,clean,0.77,0.00144
+Small CNN,clean,0.78,0.001591
+Small CNN,clean,0.79,0.001771
+Small CNN,clean,0.8,0.002243
+Small CNN,clean,0.81,0.002606
+Small CNN,clean,0.82,0.002929
+Small CNN,clean,0.83,0.003975
+Small CNN,clean,0.84,0.004996
+Small CNN,clean,0.85,0.005806
+Small CNN,clean,0.86,0.006813
+Small CNN,clean,0.87,0.008129
+Small CNN,clean,0.88,0.009687
+Small CNN,clean,0.89,0.011505
+Small CNN,clean,0.9,0.013548
+Small CNN,clean,0.91,0.015631
+Small CNN,clean,0.92,0.017957
+Small CNN,clean,0.93,0.019468
+Small CNN,clean,0.94,0.022039
+Small CNN,clean,0.95,0.024863
+Small CNN,clean,0.96,0.028013
+Small CNN,clean,0.97,0.032158
+Small CNN,clean,0.98,0.035924
+Small CNN,clean,0.99,0.040813
+Small CNN,clean,1.0,0.046925
+Small CNN,severity 1,0.01,0.0
+Small CNN,severity 1,0.02,0.0
+Small CNN,severity 1,0.03,0.00044
+Small CNN,severity 1,0.04,0.00033
+Small CNN,severity 1,0.05,0.000396
+Small CNN,severity 1,0.06,0.000385
+Small CNN,severity 1,0.07,0.000424
+Small CNN,severity 1,0.08,0.000412
+Small CNN,severity 1,0.09,0.00044
+Small CNN,severity 1,0.1,0.000462
+Small CNN,severity 1,0.11,0.00045
+Small CNN,severity 1,0.12,0.000467
+Small CNN,severity 1,0.13,0.000584
+Small CNN,severity 1,0.14,0.000589
+Small CNN,severity 1,0.15,0.000572
+Small CNN,severity 1,0.16,0.000619
+Small CNN,severity 1,0.17,0.000621
+Small CNN,severity 1,0.18,0.000605
+Small CNN,severity 1,0.19,0.00066
+Small CNN,severity 1,0.2,0.000742
+Small CNN,severity 1,0.21,0.000739
+Small CNN,severity 1,0.22,0.000795
+Small CNN,severity 1,0.23,0.000832
+Small CNN,severity 1,0.24,0.000907
+Small CNN,severity 1,0.25,0.001016
+Small CNN,severity 1,0.26,0.001078
+Small CNN,severity 1,0.27,0.001124
+Small CNN,severity 1,0.28,0.001225
+Small CNN,severity 1,0.29,0.001342
+Small CNN,severity 1,0.3,0.001331
+Small CNN,severity 1,0.31,0.001373
+Small CNN,severity 1,0.32,0.001402
+Small CNN,severity 1,0.33,0.00147
+Small CNN,severity 1,0.34,0.001494
+Small CNN,severity 1,0.35,0.001499
+Small CNN,severity 1,0.36,0.001558
+Small CNN,severity 1,0.37,0.001623
+Small CNN,severity 1,0.38,0.001684
+Small CNN,severity 1,0.39,0.001742
+Small CNN,severity 1,0.4,0.001789
+Small CNN,severity 1,0.41,0.001931
+Small CNN,severity 1,0.42,0.002089
+Small CNN,severity 1,0.43,0.002309
+Small CNN,severity 1,0.44,0.002369
+Small CNN,severity 1,0.45,0.002471
+Small CNN,severity 1,0.46,0.002589
+Small CNN,severity 1,0.47,0.002681
+Small CNN,severity 1,0.48,0.002852
+Small CNN,severity 1,0.49,0.002983
+Small CNN,severity 1,0.5,0.003174
+Small CNN,severity 1,0.51,0.003338
+Small CNN,severity 1,0.52,0.003502
+Small CNN,severity 1,0.53,0.003722
+Small CNN,severity 1,0.54,0.004008
+Small CNN,severity 1,0.55,0.004265
+Small CNN,severity 1,0.56,0.00453
+Small CNN,severity 1,0.57,0.004891
+Small CNN,severity 1,0.58,0.005312
+Small CNN,severity 1,0.59,0.00572
+Small CNN,severity 1,0.6,0.006202
+Small CNN,severity 1,0.61,0.006749
+Small CNN,severity 1,0.62,0.007364
+Small CNN,severity 1,0.63,0.007996
+Small CNN,severity 1,0.64,0.008737
+Small CNN,severity 1,0.65,0.009501
+Small CNN,severity 1,0.66,0.010362
+Small CNN,severity 1,0.67,0.011453
+Small CNN,severity 1,0.68,0.012633
+Small CNN,severity 1,0.69,0.013961
+Small CNN,severity 1,0.7,0.015454
+Small CNN,severity 1,0.71,0.017066
+Small CNN,severity 1,0.72,0.019038
+Small CNN,severity 1,0.73,0.02106
+Small CNN,severity 1,0.74,0.023263
+Small CNN,severity 1,0.75,0.025728
+Small CNN,severity 1,0.76,0.028289
+Small CNN,severity 1,0.77,0.031007
+Small CNN,severity 1,0.78,0.033882
+Small CNN,severity 1,0.79,0.03702
+Small CNN,severity 1,0.8,0.040186
+Small CNN,severity 1,0.81,0.043917
+Small CNN,severity 1,0.82,0.047574
+Small CNN,severity 1,0.83,0.051623
+Small CNN,severity 1,0.84,0.056197
+Small CNN,severity 1,0.85,0.060931
+Small CNN,severity 1,0.86,0.065716
+Small CNN,severity 1,0.87,0.071251
+Small CNN,severity 1,0.88,0.076908
+Small CNN,severity 1,0.89,0.082979
+Small CNN,severity 1,0.9,0.089275
+Small CNN,severity 1,0.91,0.095686
+Small CNN,severity 1,0.92,0.102327
+Small CNN,severity 1,0.93,0.108916
+Small CNN,severity 1,0.94,0.11582
+Small CNN,severity 1,0.95,0.122835
+Small CNN,severity 1,0.96,0.130032
+Small CNN,severity 1,0.97,0.137171
+Small CNN,severity 1,0.98,0.144436
+Small CNN,severity 1,0.99,0.151738
+Small CNN,severity 1,1.0,0.159201
+Small CNN,severity 3,0.01,0.002638
+Small CNN,severity 3,0.02,0.002144
+Small CNN,severity 3,0.03,0.002309
+Small CNN,severity 3,0.04,0.002392
+Small CNN,severity 3,0.05,0.002507
+Small CNN,severity 3,0.06,0.002859
+Small CNN,severity 3,0.07,0.003299
+Small CNN,severity 3,0.08,0.003299
+Small CNN,severity 3,0.09,0.003409
+Small CNN,severity 3,0.1,0.003497
+Small CNN,severity 3,0.11,0.003689
+Small CNN,severity 3,0.12,0.003849
+Small CNN,severity 3,0.13,0.003984
+Small CNN,severity 3,0.14,0.004312
+Small CNN,severity 3,0.15,0.004597
+Small CNN,severity 3,0.16,0.004783
+Small CNN,severity 3,0.17,0.005298
+Small CNN,severity 3,0.18,0.005498
+Small CNN,severity 3,0.19,0.005903
+Small CNN,severity 3,0.2,0.006334
+Small CNN,severity 3,0.21,0.006755
+Small CNN,severity 3,0.22,0.007168
+Small CNN,severity 3,0.23,0.007716
+Small CNN,severity 3,0.24,0.008344
+Small CNN,severity 3,0.25,0.009171
+Small CNN,severity 3,0.26,0.010024
+Small CNN,severity 3,0.27,0.010972
+Small CNN,severity 3,0.28,0.011982
+Small CNN,severity 3,0.29,0.013003
+Small CNN,severity 3,0.3,0.014208
+Small CNN,severity 3,0.31,0.015356
+Small CNN,severity 3,0.32,0.016526
+Small CNN,severity 3,0.33,0.017934
+Small CNN,severity 3,0.34,0.019542
+Small CNN,severity 3,0.35,0.021359
+Small CNN,severity 3,0.36,0.023395
+Small CNN,severity 3,0.37,0.025385
+Small CNN,severity 3,0.38,0.027998
+Small CNN,severity 3,0.39,0.030672
+Small CNN,severity 3,0.4,0.033295
+Small CNN,severity 3,0.41,0.036361
+Small CNN,severity 3,0.42,0.039235
+Small CNN,severity 3,0.43,0.042625
+Small CNN,severity 3,0.44,0.045998
+Small CNN,severity 3,0.45,0.049698
+Small CNN,severity 3,0.46,0.053759
+Small CNN,severity 3,0.47,0.058104
+Small CNN,severity 3,0.48,0.062447
+Small CNN,severity 3,0.49,0.067266
+Small CNN,severity 3,0.5,0.071945
+Small CNN,severity 3,0.51,0.076873
+Small CNN,severity 3,0.52,0.081873
+Small CNN,severity 3,0.53,0.087311
+Small CNN,severity 3,0.54,0.092879
+Small CNN,severity 3,0.55,0.098575
+Small CNN,severity 3,0.56,0.104437
+Small CNN,severity 3,0.57,0.110303
+Small CNN,severity 3,0.58,0.116545
+Small CNN,severity 3,0.59,0.122874
+Small CNN,severity 3,0.6,0.129393
+Small CNN,severity 3,0.61,0.136383
+Small CNN,severity 3,0.62,0.143204
+Small CNN,severity 3,0.63,0.150208
+Small CNN,severity 3,0.64,0.157244
+Small CNN,severity 3,0.65,0.164454
+Small CNN,severity 3,0.66,0.171588
+Small CNN,severity 3,0.67,0.178787
+Small CNN,severity 3,0.68,0.185655
+Small CNN,severity 3,0.69,0.192409
+Small CNN,severity 3,0.7,0.199176
+Small CNN,severity 3,0.71,0.205788
+Small CNN,severity 3,0.72,0.212236
+Small CNN,severity 3,0.73,0.21861
+Small CNN,severity 3,0.74,0.22514
+Small CNN,severity 3,0.75,0.23153
+Small CNN,severity 3,0.76,0.238196
+Small CNN,severity 3,0.77,0.244517
+Small CNN,severity 3,0.78,0.250786
+Small CNN,severity 3,0.79,0.257214
+Small CNN,severity 3,0.8,0.263592
+Small CNN,severity 3,0.81,0.269732
+Small CNN,severity 3,0.82,0.276083
+Small CNN,severity 3,0.83,0.282426
+Small CNN,severity 3,0.84,0.288479
+Small CNN,severity 3,0.85,0.294634
+Small CNN,severity 3,0.86,0.300831
+Small CNN,severity 3,0.87,0.306839
+Small CNN,severity 3,0.88,0.312921
+Small CNN,severity 3,0.89,0.318788
+Small CNN,severity 3,0.9,0.324598
+Small CNN,severity 3,0.91,0.330346
+Small CNN,severity 3,0.92,0.336152
+Small CNN,severity 3,0.93,0.341854
+Small CNN,severity 3,0.94,0.34754
+Small CNN,severity 3,0.95,0.353044
+Small CNN,severity 3,0.96,0.358598
+Small CNN,severity 3,0.97,0.364072
+Small CNN,severity 3,0.98,0.36942
+Small CNN,severity 3,0.99,0.374884
+Small CNN,severity 3,1.0,0.380384
+Small CNN,severity 5,0.01,0.002967
+Small CNN,severity 5,0.02,0.003794
+Small CNN,severity 5,0.03,0.005057
+Small CNN,severity 5,0.04,0.004948
+Small CNN,severity 5,0.05,0.005807
+Small CNN,severity 5,0.06,0.007862
+Small CNN,severity 5,0.07,0.010604
+Small CNN,severity 5,0.08,0.014184
+Small CNN,severity 5,0.09,0.018584
+Small CNN,severity 5,0.1,0.022928
+Small CNN,severity 5,0.11,0.02966
+Small CNN,severity 5,0.12,0.038048
+Small CNN,severity 5,0.13,0.045904
+Small CNN,severity 5,0.14,0.055611
+Small CNN,severity 5,0.15,0.06543
+Small CNN,severity 5,0.16,0.074122
+Small CNN,severity 5,0.17,0.083949
+Small CNN,severity 5,0.18,0.094348
+Small CNN,severity 5,0.19,0.106296
+Small CNN,severity 5,0.2,0.117247
+Small CNN,severity 5,0.21,0.129994
+Small CNN,severity 5,0.22,0.141767
+Small CNN,severity 5,0.23,0.153686
+Small CNN,severity 5,0.24,0.16558
+Small CNN,severity 5,0.25,0.17754
+Small CNN,severity 5,0.26,0.189169
+Small CNN,severity 5,0.27,0.200738
+Small CNN,severity 5,0.28,0.21218
+Small CNN,severity 5,0.29,0.223818
+Small CNN,severity 5,0.3,0.235495
+Small CNN,severity 5,0.31,0.246773
+Small CNN,severity 5,0.32,0.257724
+Small CNN,severity 5,0.33,0.269254
+Small CNN,severity 5,0.34,0.280462
+Small CNN,severity 5,0.35,0.29103
+Small CNN,severity 5,0.36,0.301452
+Small CNN,severity 5,0.37,0.311943
+Small CNN,severity 5,0.38,0.323011
+Small CNN,severity 5,0.39,0.333215
+Small CNN,severity 5,0.4,0.343181
+Small CNN,severity 5,0.41,0.352709
+Small CNN,severity 5,0.42,0.362294
+Small CNN,severity 5,0.43,0.37154
+Small CNN,severity 5,0.44,0.380861
+Small CNN,severity 5,0.45,0.389798
+Small CNN,severity 5,0.46,0.39856
+Small CNN,severity 5,0.47,0.407301
+Small CNN,severity 5,0.48,0.415952
+Small CNN,severity 5,0.49,0.42452
+Small CNN,severity 5,0.5,0.432878
+Small CNN,severity 5,0.51,0.440848
+Small CNN,severity 5,0.52,0.448323
+Small CNN,severity 5,0.53,0.455694
+Small CNN,severity 5,0.54,0.462947
+Small CNN,severity 5,0.55,0.469811
+Small CNN,severity 5,0.56,0.476421
+Small CNN,severity 5,0.57,0.483056
+Small CNN,severity 5,0.58,0.489449
+Small CNN,severity 5,0.59,0.495795
+Small CNN,severity 5,0.6,0.501765
+Small CNN,severity 5,0.61,0.507812
+Small CNN,severity 5,0.62,0.513646
+Small CNN,severity 5,0.63,0.519501
+Small CNN,severity 5,0.64,0.52498
+Small CNN,severity 5,0.65,0.530503
+Small CNN,severity 5,0.66,0.535632
+Small CNN,severity 5,0.67,0.540905
+Small CNN,severity 5,0.68,0.546026
+Small CNN,severity 5,0.69,0.550996
+Small CNN,severity 5,0.7,0.555815
+Small CNN,severity 5,0.71,0.560476
+Small CNN,severity 5,0.72,0.565103
+Small CNN,severity 5,0.73,0.569776
+Small CNN,severity 5,0.74,0.574214
+Small CNN,severity 5,0.75,0.578469
+Small CNN,severity 5,0.76,0.582642
+Small CNN,severity 5,0.77,0.586788
+Small CNN,severity 5,0.78,0.590845
+Small CNN,severity 5,0.79,0.594936
+Small CNN,severity 5,0.8,0.599008
+Small CNN,severity 5,0.81,0.60287
+Small CNN,severity 5,0.82,0.606568
+Small CNN,severity 5,0.83,0.610282
+Small CNN,severity 5,0.84,0.613847
+Small CNN,severity 5,0.85,0.617375
+Small CNN,severity 5,0.86,0.620872
+Small CNN,severity 5,0.87,0.624273
+Small CNN,severity 5,0.88,0.627641
+Small CNN,severity 5,0.89,0.630926
+Small CNN,severity 5,0.9,0.634028
+Small CNN,severity 5,0.91,0.637168
+Small CNN,severity 5,0.92,0.64021
+Small CNN,severity 5,0.93,0.643187
+Small CNN,severity 5,0.94,0.646213
+Small CNN,severity 5,0.95,0.649178
+Small CNN,severity 5,0.96,0.651952
+Small CNN,severity 5,0.97,0.654807
+Small CNN,severity 5,0.98,0.657463
+Small CNN,severity 5,0.99,0.660309
+Small CNN,severity 5,1.0,0.663133
+"Small CNN, trained on damage",clean,0.01,0.0
+"Small CNN, trained on damage",clean,0.02,0.0
+"Small CNN, trained on damage",clean,0.03,0.0
+"Small CNN, trained on damage",clean,0.04,0.0
+"Small CNN, trained on damage",clean,0.05,0.0
+"Small CNN, trained on damage",clean,0.06,0.0
+"Small CNN, trained on damage",clean,0.07,0.0
+"Small CNN, trained on damage",clean,0.08,0.0
+"Small CNN, trained on damage",clean,0.09,0.0
+"Small CNN, trained on damage",clean,0.1,0.0
+"Small CNN, trained on damage",clean,0.11,0.0
+"Small CNN, trained on damage",clean,0.12,0.0
+"Small CNN, trained on damage",clean,0.13,0.0
+"Small CNN, trained on damage",clean,0.14,0.0
+"Small CNN, trained on damage",clean,0.15,0.0
+"Small CNN, trained on damage",clean,0.16,0.0
+"Small CNN, trained on damage",clean,0.17,0.0
+"Small CNN, trained on damage",clean,0.18,0.0
+"Small CNN, trained on damage",clean,0.19,0.0
+"Small CNN, trained on damage",clean,0.2,0.0
+"Small CNN, trained on damage",clean,0.21,0.0
+"Small CNN, trained on damage",clean,0.22,0.0
+"Small CNN, trained on damage",clean,0.23,0.0
+"Small CNN, trained on damage",clean,0.24,0.0
+"Small CNN, trained on damage",clean,0.25,0.0
+"Small CNN, trained on damage",clean,0.26,0.0
+"Small CNN, trained on damage",clean,0.27,0.0
+"Small CNN, trained on damage",clean,0.28,0.0
+"Small CNN, trained on damage",clean,0.29,0.0
+"Small CNN, trained on damage",clean,0.3,0.0
+"Small CNN, trained on damage",clean,0.31,0.0
+"Small CNN, trained on damage",clean,0.32,0.0
+"Small CNN, trained on damage",clean,0.33,0.0
+"Small CNN, trained on damage",clean,0.34,0.0
+"Small CNN, trained on damage",clean,0.35,0.0
+"Small CNN, trained on damage",clean,0.36,0.0
+"Small CNN, trained on damage",clean,0.37,0.0
+"Small CNN, trained on damage",clean,0.38,0.0
+"Small CNN, trained on damage",clean,0.39,0.0
+"Small CNN, trained on damage",clean,0.4,0.0
+"Small CNN, trained on damage",clean,0.41,0.0
+"Small CNN, trained on damage",clean,0.42,0.0
+"Small CNN, trained on damage",clean,0.43,6.1e-05
+"Small CNN, trained on damage",clean,0.44,6e-05
+"Small CNN, trained on damage",clean,0.45,5.9e-05
+"Small CNN, trained on damage",clean,0.46,5.7e-05
+"Small CNN, trained on damage",clean,0.47,5.6e-05
+"Small CNN, trained on damage",clean,0.48,5.5e-05
+"Small CNN, trained on damage",clean,0.49,5.4e-05
+"Small CNN, trained on damage",clean,0.5,5.3e-05
+"Small CNN, trained on damage",clean,0.51,5.2e-05
+"Small CNN, trained on damage",clean,0.52,5.1e-05
+"Small CNN, trained on damage",clean,0.53,5e-05
+"Small CNN, trained on damage",clean,0.54,4.9e-05
+"Small CNN, trained on damage",clean,0.55,4.8e-05
+"Small CNN, trained on damage",clean,0.56,9.4e-05
+"Small CNN, trained on damage",clean,0.57,9.3e-05
+"Small CNN, trained on damage",clean,0.58,9.1e-05
+"Small CNN, trained on damage",clean,0.59,8.9e-05
+"Small CNN, trained on damage",clean,0.6,8.8e-05
+"Small CNN, trained on damage",clean,0.61,0.00013
+"Small CNN, trained on damage",clean,0.62,0.00017
+"Small CNN, trained on damage",clean,0.63,0.000168
+"Small CNN, trained on damage",clean,0.64,0.000206
+"Small CNN, trained on damage",clean,0.65,0.000284
+"Small CNN, trained on damage",clean,0.66,0.00052
+"Small CNN, trained on damage",clean,0.67,0.000512
+"Small CNN, trained on damage",clean,0.68,0.00066
+"Small CNN, trained on damage",clean,0.69,0.000726
+"Small CNN, trained on damage",clean,0.7,0.000867
+"Small CNN, trained on damage",clean,0.71,0.001264
+"Small CNN, trained on damage",clean,0.72,0.001539
+"Small CNN, trained on damage",clean,0.73,0.001808
+"Small CNN, trained on damage",clean,0.74,0.001962
+"Small CNN, trained on damage",clean,0.75,0.002252
+"Small CNN, trained on damage",clean,0.76,0.002465
+"Small CNN, trained on damage",clean,0.77,0.003016
+"Small CNN, trained on damage",clean,0.78,0.003316
+"Small CNN, trained on damage",clean,0.79,0.003842
+"Small CNN, trained on damage",clean,0.8,0.004322
+"Small CNN, trained on damage",clean,0.81,0.004757
+"Small CNN, trained on damage",clean,0.82,0.005246
+"Small CNN, trained on damage",clean,0.83,0.006264
+"Small CNN, trained on damage",clean,0.84,0.007195
+"Small CNN, trained on damage",clean,0.85,0.008135
+"Small CNN, trained on damage",clean,0.86,0.009513
+"Small CNN, trained on damage",clean,0.87,0.011041
+"Small CNN, trained on damage",clean,0.88,0.012326
+"Small CNN, trained on damage",clean,0.89,0.014234
+"Small CNN, trained on damage",clean,0.9,0.016216
+"Small CNN, trained on damage",clean,0.91,0.01856
+"Small CNN, trained on damage",clean,0.92,0.021486
+"Small CNN, trained on damage",clean,0.93,0.025172
+"Small CNN, trained on damage",clean,0.94,0.028356
+"Small CNN, trained on damage",clean,0.95,0.031864
+"Small CNN, trained on damage",clean,0.96,0.035574
+"Small CNN, trained on damage",clean,0.97,0.039558
+"Small CNN, trained on damage",clean,0.98,0.043895
+"Small CNN, trained on damage",clean,0.99,0.048998
+"Small CNN, trained on damage",clean,1.0,0.055397
+"Small CNN, trained on damage",severity 1,0.01,0.0
+"Small CNN, trained on damage",severity 1,0.02,0.0
+"Small CNN, trained on damage",severity 1,0.03,0.0
+"Small CNN, trained on damage",severity 1,0.04,0.0
+"Small CNN, trained on damage",severity 1,0.05,0.0
+"Small CNN, trained on damage",severity 1,0.06,0.0
+"Small CNN, trained on damage",severity 1,0.07,0.0
+"Small CNN, trained on damage",severity 1,0.08,0.0
+"Small CNN, trained on damage",severity 1,0.09,0.0
+"Small CNN, trained on damage",severity 1,0.1,0.0
+"Small CNN, trained on damage",severity 1,0.11,0.0
+"Small CNN, trained on damage",severity 1,0.12,0.0
+"Small CNN, trained on damage",severity 1,0.13,0.0
+"Small CNN, trained on damage",severity 1,0.14,0.0
+"Small CNN, trained on damage",severity 1,0.15,0.0
+"Small CNN, trained on damage",severity 1,0.16,0.0
+"Small CNN, trained on damage",severity 1,0.17,0.0
+"Small CNN, trained on damage",severity 1,0.18,0.0
+"Small CNN, trained on damage",severity 1,0.19,0.0
+"Small CNN, trained on damage",severity 1,0.2,0.0
+"Small CNN, trained on damage",severity 1,0.21,0.0
+"Small CNN, trained on damage",severity 1,0.22,0.0
+"Small CNN, trained on damage",severity 1,0.23,0.0
+"Small CNN, trained on damage",severity 1,0.24,0.0
+"Small CNN, trained on damage",severity 1,0.25,0.0
+"Small CNN, trained on damage",severity 1,0.26,0.0
+"Small CNN, trained on damage",severity 1,0.27,0.0
+"Small CNN, trained on damage",severity 1,0.28,0.0
+"Small CNN, trained on damage",severity 1,0.29,0.0
+"Small CNN, trained on damage",severity 1,0.3,0.0
+"Small CNN, trained on damage",severity 1,0.31,0.0
+"Small CNN, trained on damage",severity 1,0.32,0.0
+"Small CNN, trained on damage",severity 1,0.33,0.0
+"Small CNN, trained on damage",severity 1,0.34,0.0
+"Small CNN, trained on damage",severity 1,0.35,1.9e-05
+"Small CNN, trained on damage",severity 1,0.36,2.7e-05
+"Small CNN, trained on damage",severity 1,0.37,3.6e-05
+"Small CNN, trained on damage",severity 1,0.38,3.5e-05
+"Small CNN, trained on damage",severity 1,0.39,3.4e-05
+"Small CNN, trained on damage",severity 1,0.4,4.1e-05
+"Small CNN, trained on damage",severity 1,0.41,4e-05
+"Small CNN, trained on damage",severity 1,0.42,4.7e-05
+"Small CNN, trained on damage",severity 1,0.43,6.1e-05
+"Small CNN, trained on damage",severity 1,0.44,6.7e-05
+"Small CNN, trained on damage",severity 1,0.45,9.5e-05
+"Small CNN, trained on damage",severity 1,0.46,0.000115
+"Small CNN, trained on damage",severity 1,0.47,0.000119
+"Small CNN, trained on damage",severity 1,0.48,0.000124
+"Small CNN, trained on damage",severity 1,0.49,0.000162
+"Small CNN, trained on damage",severity 1,0.5,0.000198
+"Small CNN, trained on damage",severity 1,0.51,0.000246
+"Small CNN, trained on damage",severity 1,0.52,0.000279
+"Small CNN, trained on damage",severity 1,0.53,0.000324
+"Small CNN, trained on damage",severity 1,0.54,0.000354
+"Small CNN, trained on damage",severity 1,0.55,0.000402
+"Small CNN, trained on damage",severity 1,0.56,0.00046
+"Small CNN, trained on damage",severity 1,0.57,0.000544
+"Small CNN, trained on damage",severity 1,0.58,0.000643
+"Small CNN, trained on damage",severity 1,0.59,0.000727
+"Small CNN, trained on damage",severity 1,0.6,0.000902
+"Small CNN, trained on damage",severity 1,0.61,0.001076
+"Small CNN, trained on damage",severity 1,0.62,0.001282
+"Small CNN, trained on damage",severity 1,0.63,0.001519
+"Small CNN, trained on damage",severity 1,0.64,0.001717
+"Small CNN, trained on damage",severity 1,0.65,0.001995
+"Small CNN, trained on damage",severity 1,0.66,0.002314
+"Small CNN, trained on damage",severity 1,0.67,0.002629
+"Small CNN, trained on damage",severity 1,0.68,0.002993
+"Small CNN, trained on damage",severity 1,0.69,0.003486
+"Small CNN, trained on damage",severity 1,0.7,0.004001
+"Small CNN, trained on damage",severity 1,0.71,0.004572
+"Small CNN, trained on damage",severity 1,0.72,0.005196
+"Small CNN, trained on damage",severity 1,0.73,0.00597
+"Small CNN, trained on damage",severity 1,0.74,0.00666
+"Small CNN, trained on damage",severity 1,0.75,0.007487
+"Small CNN, trained on damage",severity 1,0.76,0.008534
+"Small CNN, trained on damage",severity 1,0.77,0.009777
+"Small CNN, trained on damage",severity 1,0.78,0.011162
+"Small CNN, trained on damage",severity 1,0.79,0.012557
+"Small CNN, trained on damage",severity 1,0.8,0.014239
+"Small CNN, trained on damage",severity 1,0.81,0.016194
+"Small CNN, trained on damage",severity 1,0.82,0.018511
+"Small CNN, trained on damage",severity 1,0.83,0.021082
+"Small CNN, trained on damage",severity 1,0.84,0.023808
+"Small CNN, trained on damage",severity 1,0.85,0.026691
+"Small CNN, trained on damage",severity 1,0.86,0.029791
+"Small CNN, trained on damage",severity 1,0.87,0.033119
+"Small CNN, trained on damage",severity 1,0.88,0.036926
+"Small CNN, trained on damage",severity 1,0.89,0.040915
+"Small CNN, trained on damage",severity 1,0.9,0.045175
+"Small CNN, trained on damage",severity 1,0.91,0.049456
+"Small CNN, trained on damage",severity 1,0.92,0.053928
+"Small CNN, trained on damage",severity 1,0.93,0.0588
+"Small CNN, trained on damage",severity 1,0.94,0.063896
+"Small CNN, trained on damage",severity 1,0.95,0.069272
+"Small CNN, trained on damage",severity 1,0.96,0.075187
+"Small CNN, trained on damage",severity 1,0.97,0.08136
+"Small CNN, trained on damage",severity 1,0.98,0.088009
+"Small CNN, trained on damage",severity 1,0.99,0.095158
+"Small CNN, trained on damage",severity 1,1.0,0.102966
+"Small CNN, trained on damage",severity 3,0.01,0.0
+"Small CNN, trained on damage",severity 3,0.02,0.0
+"Small CNN, trained on damage",severity 3,0.03,0.0
+"Small CNN, trained on damage",severity 3,0.04,0.0
+"Small CNN, trained on damage",severity 3,0.05,0.0
+"Small CNN, trained on damage",severity 3,0.06,0.0
+"Small CNN, trained on damage",severity 3,0.07,0.0
+"Small CNN, trained on damage",severity 3,0.08,0.0
+"Small CNN, trained on damage",severity 3,0.09,0.0
+"Small CNN, trained on damage",severity 3,0.1,0.0
+"Small CNN, trained on damage",severity 3,0.11,0.0
+"Small CNN, trained on damage",severity 3,0.12,0.0
+"Small CNN, trained on damage",severity 3,0.13,0.0
+"Small CNN, trained on damage",severity 3,0.14,0.0
+"Small CNN, trained on damage",severity 3,0.15,0.0
+"Small CNN, trained on damage",severity 3,0.16,0.0
+"Small CNN, trained on damage",severity 3,0.17,0.0
+"Small CNN, trained on damage",severity 3,0.18,0.0
+"Small CNN, trained on damage",severity 3,0.19,0.0
+"Small CNN, trained on damage",severity 3,0.2,1.6e-05
+"Small CNN, trained on damage",severity 3,0.21,1.6e-05
+"Small CNN, trained on damage",severity 3,0.22,4.5e-05
+"Small CNN, trained on damage",severity 3,0.23,4.3e-05
+"Small CNN, trained on damage",severity 3,0.24,6.9e-05
+"Small CNN, trained on damage",severity 3,0.25,0.000119
+"Small CNN, trained on damage",severity 3,0.26,0.000139
+"Small CNN, trained on damage",severity 3,0.27,0.000147
+"Small CNN, trained on damage",severity 3,0.28,0.0002
+"Small CNN, trained on damage",severity 3,0.29,0.000216
+"Small CNN, trained on damage",severity 3,0.3,0.000264
+"Small CNN, trained on damage",severity 3,0.31,0.000298
+"Small CNN, trained on damage",severity 3,0.32,0.000402
+"Small CNN, trained on damage",severity 3,0.33,0.00046
+"Small CNN, trained on damage",severity 3,0.34,0.000543
+"Small CNN, trained on damage",severity 3,0.35,0.00065
+"Small CNN, trained on damage",severity 3,0.36,0.000724
+"Small CNN, trained on damage",severity 3,0.37,0.000918
+"Small CNN, trained on damage",severity 3,0.38,0.001094
+"Small CNN, trained on damage",severity 3,0.39,0.001252
+"Small CNN, trained on damage",severity 3,0.4,0.001468
+"Small CNN, trained on damage",severity 3,0.41,0.00169
+"Small CNN, trained on damage",severity 3,0.42,0.001987
+"Small CNN, trained on damage",severity 3,0.43,0.002363
+"Small CNN, trained on damage",severity 3,0.44,0.002632
+"Small CNN, trained on damage",severity 3,0.45,0.003189
+"Small CNN, trained on damage",severity 3,0.46,0.003529
+"Small CNN, trained on damage",severity 3,0.47,0.004036
+"Small CNN, trained on damage",severity 3,0.48,0.004495
+"Small CNN, trained on damage",severity 3,0.49,0.005137
+"Small CNN, trained on damage",severity 3,0.5,0.005668
+"Small CNN, trained on damage",severity 3,0.51,0.006346
+"Small CNN, trained on damage",severity 3,0.52,0.007137
+"Small CNN, trained on damage",severity 3,0.53,0.007961
+"Small CNN, trained on damage",severity 3,0.54,0.008754
+"Small CNN, trained on damage",severity 3,0.55,0.009819
+"Small CNN, trained on damage",severity 3,0.56,0.011034
+"Small CNN, trained on damage",severity 3,0.57,0.012253
+"Small CNN, trained on damage",severity 3,0.58,0.013719
+"Small CNN, trained on damage",severity 3,0.59,0.015103
+"Small CNN, trained on damage",severity 3,0.6,0.016809
+"Small CNN, trained on damage",severity 3,0.61,0.018799
+"Small CNN, trained on damage",severity 3,0.62,0.020789
+"Small CNN, trained on damage",severity 3,0.63,0.022857
+"Small CNN, trained on damage",severity 3,0.64,0.025284
+"Small CNN, trained on damage",severity 3,0.65,0.027722
+"Small CNN, trained on damage",severity 3,0.66,0.030485
+"Small CNN, trained on damage",severity 3,0.67,0.033423
+"Small CNN, trained on damage",severity 3,0.68,0.036512
+"Small CNN, trained on damage",severity 3,0.69,0.039464
+"Small CNN, trained on damage",severity 3,0.7,0.042868
+"Small CNN, trained on damage",severity 3,0.71,0.046307
+"Small CNN, trained on damage",severity 3,0.72,0.049925
+"Small CNN, trained on damage",severity 3,0.73,0.053855
+"Small CNN, trained on damage",severity 3,0.74,0.057764
+"Small CNN, trained on damage",severity 3,0.75,0.062096
+"Small CNN, trained on damage",severity 3,0.76,0.066726
+"Small CNN, trained on damage",severity 3,0.77,0.071494
+"Small CNN, trained on damage",severity 3,0.78,0.076283
+"Small CNN, trained on damage",severity 3,0.79,0.081235
+"Small CNN, trained on damage",severity 3,0.8,0.086249
+"Small CNN, trained on damage",severity 3,0.81,0.091378
+"Small CNN, trained on damage",severity 3,0.82,0.096521
+"Small CNN, trained on damage",severity 3,0.83,0.101748
+"Small CNN, trained on damage",severity 3,0.84,0.10697
+"Small CNN, trained on damage",severity 3,0.85,0.112648
+"Small CNN, trained on damage",severity 3,0.86,0.118384
+"Small CNN, trained on damage",severity 3,0.87,0.124187
+"Small CNN, trained on damage",severity 3,0.88,0.130029
+"Small CNN, trained on damage",severity 3,0.89,0.135808
+"Small CNN, trained on damage",severity 3,0.9,0.141774
+"Small CNN, trained on damage",severity 3,0.91,0.147958
+"Small CNN, trained on damage",severity 3,0.92,0.154093
+"Small CNN, trained on damage",severity 3,0.93,0.160586
+"Small CNN, trained on damage",severity 3,0.94,0.167123
+"Small CNN, trained on damage",severity 3,0.95,0.173529
+"Small CNN, trained on damage",severity 3,0.96,0.180105
+"Small CNN, trained on damage",severity 3,0.97,0.186762
+"Small CNN, trained on damage",severity 3,0.98,0.193705
+"Small CNN, trained on damage",severity 3,0.99,0.200747
+"Small CNN, trained on damage",severity 3,1.0,0.207888
+"Small CNN, trained on damage",severity 5,0.01,0.0
+"Small CNN, trained on damage",severity 5,0.02,0.0
+"Small CNN, trained on damage",severity 5,0.03,0.0
+"Small CNN, trained on damage",severity 5,0.04,0.0
+"Small CNN, trained on damage",severity 5,0.05,0.000132
+"Small CNN, trained on damage",severity 5,0.06,0.00011
+"Small CNN, trained on damage",severity 5,0.07,0.000424
+"Small CNN, trained on damage",severity 5,0.08,0.000495
+"Small CNN, trained on damage",severity 5,0.09,0.000587
+"Small CNN, trained on damage",severity 5,0.1,0.000594
+"Small CNN, trained on damage",severity 5,0.11,0.00087
+"Small CNN, trained on damage",severity 5,0.12,0.001045
+"Small CNN, trained on damage",severity 5,0.13,0.001269
+"Small CNN, trained on damage",severity 5,0.14,0.001532
+"Small CNN, trained on damage",severity 5,0.15,0.002111
+"Small CNN, trained on damage",severity 5,0.16,0.002598
+"Small CNN, trained on damage",severity 5,0.17,0.003105
+"Small CNN, trained on damage",severity 5,0.18,0.003702
+"Small CNN, trained on damage",severity 5,0.19,0.004393
+"Small CNN, trained on damage",severity 5,0.2,0.005097
+"Small CNN, trained on damage",severity 5,0.21,0.005828
+"Small CNN, trained on damage",severity 5,0.22,0.006853
+"Small CNN, trained on damage",severity 5,0.23,0.007645
+"Small CNN, trained on damage",severity 5,0.24,0.00888
+"Small CNN, trained on damage",severity 5,0.25,0.010504
+"Small CNN, trained on damage",severity 5,0.26,0.011813
+"Small CNN, trained on damage",severity 5,0.27,0.013355
+"Small CNN, trained on damage",severity 5,0.28,0.015258
+"Small CNN, trained on damage",severity 5,0.29,0.017086
+"Small CNN, trained on damage",severity 5,0.3,0.019354
+"Small CNN, trained on damage",severity 5,0.31,0.021943
+"Small CNN, trained on damage",severity 5,0.32,0.024856
+"Small CNN, trained on damage",severity 5,0.33,0.028071
+"Small CNN, trained on damage",severity 5,0.34,0.031854
+"Small CNN, trained on damage",severity 5,0.35,0.035705
+"Small CNN, trained on damage",severity 5,0.36,0.039689
+"Small CNN, trained on damage",severity 5,0.37,0.044519
+"Small CNN, trained on damage",severity 5,0.38,0.04925
+"Small CNN, trained on damage",severity 5,0.39,0.054087
+"Small CNN, trained on damage",severity 5,0.4,0.058921
+"Small CNN, trained on damage",severity 5,0.41,0.064539
+"Small CNN, trained on damage",severity 5,0.42,0.069915
+"Small CNN, trained on damage",severity 5,0.43,0.07537
+"Small CNN, trained on damage",severity 5,0.44,0.08093
+"Small CNN, trained on damage",severity 5,0.45,0.086867
+"Small CNN, trained on damage",severity 5,0.46,0.092622
+"Small CNN, trained on damage",severity 5,0.47,0.098662
+"Small CNN, trained on damage",severity 5,0.48,0.104619
+"Small CNN, trained on damage",severity 5,0.49,0.111062
+"Small CNN, trained on damage",severity 5,0.5,0.117438
+"Small CNN, trained on damage",severity 5,0.51,0.123641
+"Small CNN, trained on damage",severity 5,0.52,0.130215
+"Small CNN, trained on damage",severity 5,0.53,0.136609
+"Small CNN, trained on damage",severity 5,0.54,0.142957
+"Small CNN, trained on damage",severity 5,0.55,0.149596
+"Small CNN, trained on damage",severity 5,0.56,0.156184
+"Small CNN, trained on damage",severity 5,0.57,0.162653
+"Small CNN, trained on damage",severity 5,0.58,0.169152
+"Small CNN, trained on damage",severity 5,0.59,0.175127
+"Small CNN, trained on damage",severity 5,0.6,0.181721
+"Small CNN, trained on damage",severity 5,0.61,0.188226
+"Small CNN, trained on damage",severity 5,0.62,0.194604
+"Small CNN, trained on damage",severity 5,0.63,0.200939
+"Small CNN, trained on damage",severity 5,0.64,0.207275
+"Small CNN, trained on damage",severity 5,0.65,0.213589
+"Small CNN, trained on damage",severity 5,0.66,0.219923
+"Small CNN, trained on damage",severity 5,0.67,0.22616
+"Small CNN, trained on damage",severity 5,0.68,0.232442
+"Small CNN, trained on damage",severity 5,0.69,0.238614
+"Small CNN, trained on damage",severity 5,0.7,0.244693
+"Small CNN, trained on damage",severity 5,0.71,0.250951
+"Small CNN, trained on damage",severity 5,0.72,0.257199
+"Small CNN, trained on damage",severity 5,0.73,0.263427
+"Small CNN, trained on damage",severity 5,0.74,0.269511
+"Small CNN, trained on damage",severity 5,0.75,0.275649
+"Small CNN, trained on damage",severity 5,0.76,0.281799
+"Small CNN, trained on damage",severity 5,0.77,0.287841
+"Small CNN, trained on damage",severity 5,0.78,0.293788
+"Small CNN, trained on damage",severity 5,0.79,0.299813
+"Small CNN, trained on damage",severity 5,0.8,0.305906
+"Small CNN, trained on damage",severity 5,0.81,0.311804
+"Small CNN, trained on damage",severity 5,0.82,0.3179
+"Small CNN, trained on damage",severity 5,0.83,0.32377
+"Small CNN, trained on damage",severity 5,0.84,0.32972
+"Small CNN, trained on damage",severity 5,0.85,0.335611
+"Small CNN, trained on damage",severity 5,0.86,0.3415
+"Small CNN, trained on damage",severity 5,0.87,0.34722
+"Small CNN, trained on damage",severity 5,0.88,0.353007
+"Small CNN, trained on damage",severity 5,0.89,0.358717
+"Small CNN, trained on damage",severity 5,0.9,0.364403
+"Small CNN, trained on damage",severity 5,0.91,0.370217
+"Small CNN, trained on damage",severity 5,0.92,0.375733
+"Small CNN, trained on damage",severity 5,0.93,0.381275
+"Small CNN, trained on damage",severity 5,0.94,0.386655
+"Small CNN, trained on damage",severity 5,0.95,0.391941
+"Small CNN, trained on damage",severity 5,0.96,0.397241
+"Small CNN, trained on damage",severity 5,0.97,0.4025
+"Small CNN, trained on damage",severity 5,0.98,0.407662
+"Small CNN, trained on damage",severity 5,0.99,0.412919
+"Small CNN, trained on damage",severity 5,1.0,0.418112
+MobileNetV2 fine-tuned,clean,0.01,0.0
+MobileNetV2 fine-tuned,clean,0.02,0.0
+MobileNetV2 fine-tuned,clean,0.03,0.0
+MobileNetV2 fine-tuned,clean,0.04,0.000659
+MobileNetV2 fine-tuned,clean,0.05,0.000527
+MobileNetV2 fine-tuned,clean,0.06,0.00044
+MobileNetV2 fine-tuned,clean,0.07,0.00113
+MobileNetV2 fine-tuned,clean,0.08,0.000989
+MobileNetV2 fine-tuned,clean,0.09,0.00088
+MobileNetV2 fine-tuned,clean,0.1,0.001056
+MobileNetV2 fine-tuned,clean,0.11,0.000959
+MobileNetV2 fine-tuned,clean,0.12,0.0011
+MobileNetV2 fine-tuned,clean,0.13,0.001218
+MobileNetV2 fine-tuned,clean,0.14,0.001319
+MobileNetV2 fine-tuned,clean,0.15,0.001231
+MobileNetV2 fine-tuned,clean,0.16,0.001319
+MobileNetV2 fine-tuned,clean,0.17,0.001397
+MobileNetV2 fine-tuned,clean,0.18,0.001466
+MobileNetV2 fine-tuned,clean,0.19,0.001389
+MobileNetV2 fine-tuned,clean,0.2,0.001584
+MobileNetV2 fine-tuned,clean,0.21,0.001759
+MobileNetV2 fine-tuned,clean,0.22,0.001799
+MobileNetV2 fine-tuned,clean,0.23,0.001836
+MobileNetV2 fine-tuned,clean,0.24,0.001869
+MobileNetV2 fine-tuned,clean,0.25,0.002006
+MobileNetV2 fine-tuned,clean,0.26,0.00203
+MobileNetV2 fine-tuned,clean,0.27,0.001955
+MobileNetV2 fine-tuned,clean,0.28,0.002168
+MobileNetV2 fine-tuned,clean,0.29,0.002093
+MobileNetV2 fine-tuned,clean,0.3,0.002199
+MobileNetV2 fine-tuned,clean,0.31,0.002383
+MobileNetV2 fine-tuned,clean,0.32,0.002474
+MobileNetV2 fine-tuned,clean,0.33,0.002639
+MobileNetV2 fine-tuned,clean,0.34,0.002949
+MobileNetV2 fine-tuned,clean,0.35,0.003091
+MobileNetV2 fine-tuned,clean,0.36,0.003152
+MobileNetV2 fine-tuned,clean,0.37,0.003209
+MobileNetV2 fine-tuned,clean,0.38,0.003403
+MobileNetV2 fine-tuned,clean,0.39,0.003857
+MobileNetV2 fine-tuned,clean,0.4,0.004289
+MobileNetV2 fine-tuned,clean,0.41,0.004505
+MobileNetV2 fine-tuned,clean,0.42,0.004838
+MobileNetV2 fine-tuned,clean,0.43,0.005217
+MobileNetV2 fine-tuned,clean,0.44,0.005458
+MobileNetV2 fine-tuned,clean,0.45,0.005982
+MobileNetV2 fine-tuned,clean,0.46,0.006368
+MobileNetV2 fine-tuned,clean,0.47,0.00685
+MobileNetV2 fine-tuned,clean,0.48,0.007257
+MobileNetV2 fine-tuned,clean,0.49,0.007864
+MobileNetV2 fine-tuned,clean,0.5,0.008076
+MobileNetV2 fine-tuned,clean,0.51,0.008434
+MobileNetV2 fine-tuned,clean,0.52,0.008983
+MobileNetV2 fine-tuned,clean,0.53,0.00976
+MobileNetV2 fine-tuned,clean,0.54,0.010556
+MobileNetV2 fine-tuned,clean,0.55,0.011372
+MobileNetV2 fine-tuned,clean,0.56,0.011876
+MobileNetV2 fine-tuned,clean,0.57,0.012639
+MobileNetV2 fine-tuned,clean,0.58,0.013377
+MobileNetV2 fine-tuned,clean,0.59,0.014358
+MobileNetV2 fine-tuned,clean,0.6,0.015088
+MobileNetV2 fine-tuned,clean,0.61,0.01592
+MobileNetV2 fine-tuned,clean,0.62,0.016984
+MobileNetV2 fine-tuned,clean,0.63,0.018013
+MobileNetV2 fine-tuned,clean,0.64,0.019174
+MobileNetV2 fine-tuned,clean,0.65,0.020503
+MobileNetV2 fine-tuned,clean,0.66,0.021873
+MobileNetV2 fine-tuned,clean,0.67,0.023278
+MobileNetV2 fine-tuned,clean,0.68,0.024528
+MobileNetV2 fine-tuned,clean,0.69,0.02555
+MobileNetV2 fine-tuned,clean,0.7,0.027221
+MobileNetV2 fine-tuned,clean,0.71,0.029215
+MobileNetV2 fine-tuned,clean,0.72,0.031193
+MobileNetV2 fine-tuned,clean,0.73,0.03308
+MobileNetV2 fine-tuned,clean,0.74,0.035912
+MobileNetV2 fine-tuned,clean,0.75,0.038073
+MobileNetV2 fine-tuned,clean,0.76,0.040247
+MobileNetV2 fine-tuned,clean,0.77,0.042977
+MobileNetV2 fine-tuned,clean,0.78,0.045913
+MobileNetV2 fine-tuned,clean,0.79,0.048641
+MobileNetV2 fine-tuned,clean,0.8,0.051465
+MobileNetV2 fine-tuned,clean,0.81,0.054801
+MobileNetV2 fine-tuned,clean,0.82,0.0579
+MobileNetV2 fine-tuned,clean,0.83,0.060829
+MobileNetV2 fine-tuned,clean,0.84,0.063933
+MobileNetV2 fine-tuned,clean,0.85,0.067343
+MobileNetV2 fine-tuned,clean,0.86,0.071288
+MobileNetV2 fine-tuned,clean,0.87,0.075196
+MobileNetV2 fine-tuned,clean,0.88,0.079382
+MobileNetV2 fine-tuned,clean,0.89,0.083118
+MobileNetV2 fine-tuned,clean,0.9,0.087036
+MobileNetV2 fine-tuned,clean,0.91,0.091642
+MobileNetV2 fine-tuned,clean,0.92,0.095697
+MobileNetV2 fine-tuned,clean,0.93,0.100034
+MobileNetV2 fine-tuned,clean,0.94,0.104635
+MobileNetV2 fine-tuned,clean,0.95,0.109009
+MobileNetV2 fine-tuned,clean,0.96,0.113759
+MobileNetV2 fine-tuned,clean,0.97,0.118484
+MobileNetV2 fine-tuned,clean,0.98,0.123687
+MobileNetV2 fine-tuned,clean,0.99,0.128626
+MobileNetV2 fine-tuned,clean,1.0,0.133756
+MobileNetV2 fine-tuned,severity 1,0.01,0.002638
+MobileNetV2 fine-tuned,severity 1,0.02,0.002969
+MobileNetV2 fine-tuned,severity 1,0.03,0.002199
+MobileNetV2 fine-tuned,severity 1,0.04,0.002474
+MobileNetV2 fine-tuned,severity 1,0.05,0.002508
+MobileNetV2 fine-tuned,severity 1,0.06,0.002859
+MobileNetV2 fine-tuned,severity 1,0.07,0.002733
+MobileNetV2 fine-tuned,severity 1,0.08,0.003093
+MobileNetV2 fine-tuned,severity 1,0.09,0.003555
+MobileNetV2 fine-tuned,severity 1,0.1,0.003563
+MobileNetV2 fine-tuned,severity 1,0.11,0.003959
+MobileNetV2 fine-tuned,severity 1,0.12,0.004096
+MobileNetV2 fine-tuned,severity 1,0.13,0.004288
+MobileNetV2 fine-tuned,severity 1,0.14,0.004666
+MobileNetV2 fine-tuned,severity 1,0.15,0.004707
+MobileNetV2 fine-tuned,severity 1,0.16,0.004866
+MobileNetV2 fine-tuned,severity 1,0.17,0.005104
+MobileNetV2 fine-tuned,severity 1,0.18,0.005241
+MobileNetV2 fine-tuned,severity 1,0.19,0.005417
+MobileNetV2 fine-tuned,severity 1,0.2,0.005757
+MobileNetV2 fine-tuned,severity 1,0.21,0.006017
+MobileNetV2 fine-tuned,severity 1,0.22,0.006268
+MobileNetV2 fine-tuned,severity 1,0.23,0.006612
+MobileNetV2 fine-tuned,severity 1,0.24,0.007079
+MobileNetV2 fine-tuned,severity 1,0.25,0.007561
+MobileNetV2 fine-tuned,severity 1,0.26,0.00788
+MobileNetV2 fine-tuned,severity 1,0.27,0.008321
+MobileNetV2 fine-tuned,severity 1,0.28,0.008683
+MobileNetV2 fine-tuned,severity 1,0.29,0.00901
+MobileNetV2 fine-tuned,severity 1,0.3,0.009611
+MobileNetV2 fine-tuned,severity 1,0.31,0.010142
+MobileNetV2 fine-tuned,severity 1,0.32,0.01065
+MobileNetV2 fine-tuned,severity 1,0.33,0.011346
+MobileNetV2 fine-tuned,severity 1,0.34,0.012119
+MobileNetV2 fine-tuned,severity 1,0.35,0.012942
+MobileNetV2 fine-tuned,severity 1,0.36,0.013709
+MobileNetV2 fine-tuned,severity 1,0.37,0.014578
+MobileNetV2 fine-tuned,severity 1,0.38,0.015471
+MobileNetV2 fine-tuned,severity 1,0.39,0.016309
+MobileNetV2 fine-tuned,severity 1,0.4,0.01727
+MobileNetV2 fine-tuned,severity 1,0.41,0.018297
+MobileNetV2 fine-tuned,severity 1,0.42,0.019354
+MobileNetV2 fine-tuned,severity 1,0.43,0.020546
+MobileNetV2 fine-tuned,severity 1,0.44,0.021856
+MobileNetV2 fine-tuned,severity 1,0.45,0.023137
+MobileNetV2 fine-tuned,severity 1,0.46,0.024448
+MobileNetV2 fine-tuned,severity 1,0.47,0.025978
+MobileNetV2 fine-tuned,severity 1,0.48,0.027553
+MobileNetV2 fine-tuned,severity 1,0.49,0.029233
+MobileNetV2 fine-tuned,severity 1,0.5,0.031228
+MobileNetV2 fine-tuned,severity 1,0.51,0.033294
+MobileNetV2 fine-tuned,severity 1,0.52,0.035166
+MobileNetV2 fine-tuned,severity 1,0.53,0.037303
+MobileNetV2 fine-tuned,severity 1,0.54,0.039606
+MobileNetV2 fine-tuned,severity 1,0.55,0.042162
+MobileNetV2 fine-tuned,severity 1,0.56,0.044819
+MobileNetV2 fine-tuned,severity 1,0.57,0.04754
+MobileNetV2 fine-tuned,severity 1,0.58,0.050338
+MobileNetV2 fine-tuned,severity 1,0.59,0.053288
+MobileNetV2 fine-tuned,severity 1,0.6,0.056402
+MobileNetV2 fine-tuned,severity 1,0.61,0.05956
+MobileNetV2 fine-tuned,severity 1,0.62,0.062899
+MobileNetV2 fine-tuned,severity 1,0.63,0.066571
+MobileNetV2 fine-tuned,severity 1,0.64,0.070196
+MobileNetV2 fine-tuned,severity 1,0.65,0.073939
+MobileNetV2 fine-tuned,severity 1,0.66,0.077731
+MobileNetV2 fine-tuned,severity 1,0.67,0.081653
+MobileNetV2 fine-tuned,severity 1,0.68,0.085701
+MobileNetV2 fine-tuned,severity 1,0.69,0.089556
+MobileNetV2 fine-tuned,severity 1,0.7,0.093885
+MobileNetV2 fine-tuned,severity 1,0.71,0.098598
+MobileNetV2 fine-tuned,severity 1,0.72,0.102975
+MobileNetV2 fine-tuned,severity 1,0.73,0.107737
+MobileNetV2 fine-tuned,severity 1,0.74,0.11234
+MobileNetV2 fine-tuned,severity 1,0.75,0.117137
+MobileNetV2 fine-tuned,severity 1,0.76,0.121933
+MobileNetV2 fine-tuned,severity 1,0.77,0.126785
+MobileNetV2 fine-tuned,severity 1,0.78,0.13185
+MobileNetV2 fine-tuned,severity 1,0.79,0.136879
+MobileNetV2 fine-tuned,severity 1,0.8,0.141899
+MobileNetV2 fine-tuned,severity 1,0.81,0.147001
+MobileNetV2 fine-tuned,severity 1,0.82,0.152161
+MobileNetV2 fine-tuned,severity 1,0.83,0.157251
+MobileNetV2 fine-tuned,severity 1,0.84,0.162394
+MobileNetV2 fine-tuned,severity 1,0.85,0.167579
+MobileNetV2 fine-tuned,severity 1,0.86,0.17291
+MobileNetV2 fine-tuned,severity 1,0.87,0.178519
+MobileNetV2 fine-tuned,severity 1,0.88,0.184091
+MobileNetV2 fine-tuned,severity 1,0.89,0.189715
+MobileNetV2 fine-tuned,severity 1,0.9,0.195273
+MobileNetV2 fine-tuned,severity 1,0.91,0.20104
+MobileNetV2 fine-tuned,severity 1,0.92,0.206715
+MobileNetV2 fine-tuned,severity 1,0.93,0.212643
+MobileNetV2 fine-tuned,severity 1,0.94,0.218654
+MobileNetV2 fine-tuned,severity 1,0.95,0.224896
+MobileNetV2 fine-tuned,severity 1,0.96,0.231191
+MobileNetV2 fine-tuned,severity 1,0.97,0.237594
+MobileNetV2 fine-tuned,severity 1,0.98,0.244143
+MobileNetV2 fine-tuned,severity 1,0.99,0.250885
+MobileNetV2 fine-tuned,severity 1,1.0,0.257829
+MobileNetV2 fine-tuned,severity 3,0.01,0.008243
+MobileNetV2 fine-tuned,severity 3,0.02,0.009566
+MobileNetV2 fine-tuned,severity 3,0.03,0.010774
+MobileNetV2 fine-tuned,severity 3,0.04,0.011545
+MobileNetV2 fine-tuned,severity 3,0.05,0.013394
+MobileNetV2 fine-tuned,severity 3,0.06,0.014404
+MobileNetV2 fine-tuned,severity 3,0.07,0.015505
+MobileNetV2 fine-tuned,severity 3,0.08,0.01604
+MobileNetV2 fine-tuned,severity 3,0.09,0.017631
+MobileNetV2 fine-tuned,severity 3,0.1,0.018508
+MobileNetV2 fine-tuned,severity 3,0.11,0.019763
+MobileNetV2 fine-tuned,severity 3,0.12,0.020674
+MobileNetV2 fine-tuned,severity 3,0.13,0.022127
+MobileNetV2 fine-tuned,severity 3,0.14,0.023799
+MobileNetV2 fine-tuned,severity 3,0.15,0.025314
+MobileNetV2 fine-tuned,severity 3,0.16,0.026638
+MobileNetV2 fine-tuned,severity 3,0.17,0.028876
+MobileNetV2 fine-tuned,severity 3,0.18,0.030771
+MobileNetV2 fine-tuned,severity 3,0.19,0.032538
+MobileNetV2 fine-tuned,severity 3,0.2,0.034623
+MobileNetV2 fine-tuned,severity 3,0.21,0.036948
+MobileNetV2 fine-tuned,severity 3,0.22,0.039408
+MobileNetV2 fine-tuned,severity 3,0.23,0.041839
+MobileNetV2 fine-tuned,severity 3,0.24,0.044399
+MobileNetV2 fine-tuned,severity 3,0.25,0.047334
+MobileNetV2 fine-tuned,severity 3,0.26,0.050576
+MobileNetV2 fine-tuned,severity 3,0.27,0.053676
+MobileNetV2 fine-tuned,severity 3,0.28,0.056718
+MobileNetV2 fine-tuned,severity 3,0.29,0.05978
+MobileNetV2 fine-tuned,severity 3,0.3,0.063693
+MobileNetV2 fine-tuned,severity 3,0.31,0.067065
+MobileNetV2 fine-tuned,severity 3,0.32,0.071011
+MobileNetV2 fine-tuned,severity 3,0.33,0.075216
+MobileNetV2 fine-tuned,severity 3,0.34,0.079641
+MobileNetV2 fine-tuned,severity 3,0.35,0.084031
+MobileNetV2 fine-tuned,severity 3,0.36,0.088376
+MobileNetV2 fine-tuned,severity 3,0.37,0.093317
+MobileNetV2 fine-tuned,severity 3,0.38,0.097797
+MobileNetV2 fine-tuned,severity 3,0.39,0.102793
+MobileNetV2 fine-tuned,severity 3,0.4,0.107713
+MobileNetV2 fine-tuned,severity 3,0.41,0.112817
+MobileNetV2 fine-tuned,severity 3,0.42,0.117963
+MobileNetV2 fine-tuned,severity 3,0.43,0.12368
+MobileNetV2 fine-tuned,severity 3,0.44,0.129073
+MobileNetV2 fine-tuned,severity 3,0.45,0.134175
+MobileNetV2 fine-tuned,severity 3,0.46,0.139777
+MobileNetV2 fine-tuned,severity 3,0.47,0.145543
+MobileNetV2 fine-tuned,severity 3,0.48,0.15112
+MobileNetV2 fine-tuned,severity 3,0.49,0.157073
+MobileNetV2 fine-tuned,severity 3,0.5,0.16278
+MobileNetV2 fine-tuned,severity 3,0.51,0.168617
+MobileNetV2 fine-tuned,severity 3,0.52,0.174467
+MobileNetV2 fine-tuned,severity 3,0.53,0.180491
+MobileNetV2 fine-tuned,severity 3,0.54,0.186161
+MobileNetV2 fine-tuned,severity 3,0.55,0.191997
+MobileNetV2 fine-tuned,severity 3,0.56,0.19778
+MobileNetV2 fine-tuned,severity 3,0.57,0.203861
+MobileNetV2 fine-tuned,severity 3,0.58,0.209707
+MobileNetV2 fine-tuned,severity 3,0.59,0.21519
+MobileNetV2 fine-tuned,severity 3,0.6,0.220958
+MobileNetV2 fine-tuned,severity 3,0.61,0.226414
+MobileNetV2 fine-tuned,severity 3,0.62,0.232192
+MobileNetV2 fine-tuned,severity 3,0.63,0.237846
+MobileNetV2 fine-tuned,severity 3,0.64,0.243683
+MobileNetV2 fine-tuned,severity 3,0.65,0.249335
+MobileNetV2 fine-tuned,severity 3,0.66,0.254622
+MobileNetV2 fine-tuned,severity 3,0.67,0.260454
+MobileNetV2 fine-tuned,severity 3,0.68,0.26618
+MobileNetV2 fine-tuned,severity 3,0.69,0.271809
+MobileNetV2 fine-tuned,severity 3,0.7,0.277434
+MobileNetV2 fine-tuned,severity 3,0.71,0.282919
+MobileNetV2 fine-tuned,severity 3,0.72,0.288435
+MobileNetV2 fine-tuned,severity 3,0.73,0.293741
+MobileNetV2 fine-tuned,severity 3,0.74,0.299345
+MobileNetV2 fine-tuned,severity 3,0.75,0.304927
+MobileNetV2 fine-tuned,severity 3,0.76,0.310392
+MobileNetV2 fine-tuned,severity 3,0.77,0.31581
+MobileNetV2 fine-tuned,severity 3,0.78,0.321271
+MobileNetV2 fine-tuned,severity 3,0.79,0.326735
+MobileNetV2 fine-tuned,severity 3,0.8,0.332096
+MobileNetV2 fine-tuned,severity 3,0.81,0.337414
+MobileNetV2 fine-tuned,severity 3,0.82,0.342876
+MobileNetV2 fine-tuned,severity 3,0.83,0.348377
+MobileNetV2 fine-tuned,severity 3,0.84,0.353834
+MobileNetV2 fine-tuned,severity 3,0.85,0.359124
+MobileNetV2 fine-tuned,severity 3,0.86,0.364516
+MobileNetV2 fine-tuned,severity 3,0.87,0.369861
+MobileNetV2 fine-tuned,severity 3,0.88,0.375201
+MobileNetV2 fine-tuned,severity 3,0.89,0.380572
+MobileNetV2 fine-tuned,severity 3,0.9,0.385942
+MobileNetV2 fine-tuned,severity 3,0.91,0.391305
+MobileNetV2 fine-tuned,severity 3,0.92,0.396639
+MobileNetV2 fine-tuned,severity 3,0.93,0.401935
+MobileNetV2 fine-tuned,severity 3,0.94,0.407245
+MobileNetV2 fine-tuned,severity 3,0.95,0.412458
+MobileNetV2 fine-tuned,severity 3,0.96,0.417785
+MobileNetV2 fine-tuned,severity 3,0.97,0.422982
+MobileNetV2 fine-tuned,severity 3,0.98,0.428311
+MobileNetV2 fine-tuned,severity 3,0.99,0.43349
+MobileNetV2 fine-tuned,severity 3,1.0,0.438714
+MobileNetV2 fine-tuned,severity 5,0.01,0.007913
+MobileNetV2 fine-tuned,severity 5,0.02,0.014184
+MobileNetV2 fine-tuned,severity 5,0.03,0.020559
+MobileNetV2 fine-tuned,severity 5,0.04,0.022679
+MobileNetV2 fine-tuned,severity 5,0.05,0.028504
+MobileNetV2 fine-tuned,severity 5,0.06,0.032987
+MobileNetV2 fine-tuned,severity 5,0.07,0.038692
+MobileNetV2 fine-tuned,severity 5,0.08,0.04511
+MobileNetV2 fine-tuned,severity 5,0.09,0.052122
+MobileNetV2 fine-tuned,severity 5,0.1,0.058822
+MobileNetV2 fine-tuned,severity 5,0.11,0.066817
+MobileNetV2 fine-tuned,severity 5,0.12,0.074584
+MobileNetV2 fine-tuned,severity 5,0.13,0.083866
+MobileNetV2 fine-tuned,severity 5,0.14,0.093642
+MobileNetV2 fine-tuned,severity 5,0.15,0.103523
+MobileNetV2 fine-tuned,severity 5,0.16,0.114596
+MobileNetV2 fine-tuned,severity 5,0.17,0.124585
+MobileNetV2 fine-tuned,severity 5,0.18,0.135822
+MobileNetV2 fine-tuned,severity 5,0.19,0.147099
+MobileNetV2 fine-tuned,severity 5,0.2,0.158732
+MobileNetV2 fine-tuned,severity 5,0.21,0.169942
+MobileNetV2 fine-tuned,severity 5,0.22,0.18143
+MobileNetV2 fine-tuned,severity 5,0.23,0.192384
+MobileNetV2 fine-tuned,severity 5,0.24,0.20312
+MobileNetV2 fine-tuned,severity 5,0.25,0.214476
+MobileNetV2 fine-tuned,severity 5,0.26,0.225673
+MobileNetV2 fine-tuned,severity 5,0.27,0.236257
+MobileNetV2 fine-tuned,severity 5,0.28,0.247078
+MobileNetV2 fine-tuned,severity 5,0.29,0.257047
+MobileNetV2 fine-tuned,severity 5,0.3,0.267441
+MobileNetV2 fine-tuned,severity 5,0.31,0.276581
+MobileNetV2 fine-tuned,severity 5,0.32,0.286013
+MobileNetV2 fine-tuned,severity 5,0.33,0.295676
+MobileNetV2 fine-tuned,severity 5,0.34,0.30503
+MobileNetV2 fine-tuned,severity 5,0.35,0.314472
+MobileNetV2 fine-tuned,severity 5,0.36,0.322914
+MobileNetV2 fine-tuned,severity 5,0.37,0.331844
+MobileNetV2 fine-tuned,severity 5,0.38,0.340157
+MobileNetV2 fine-tuned,severity 5,0.39,0.348788
+MobileNetV2 fine-tuned,severity 5,0.4,0.356913
+MobileNetV2 fine-tuned,severity 5,0.41,0.364915
+MobileNetV2 fine-tuned,severity 5,0.42,0.372607
+MobileNetV2 fine-tuned,severity 5,0.43,0.379918
+MobileNetV2 fine-tuned,severity 5,0.44,0.387205
+MobileNetV2 fine-tuned,severity 5,0.45,0.394329
+MobileNetV2 fine-tuned,severity 5,0.46,0.401293
+MobileNetV2 fine-tuned,severity 5,0.47,0.407954
+MobileNetV2 fine-tuned,severity 5,0.48,0.414791
+MobileNetV2 fine-tuned,severity 5,0.49,0.42147
+MobileNetV2 fine-tuned,severity 5,0.5,0.428207
+MobileNetV2 fine-tuned,severity 5,0.51,0.434593
+MobileNetV2 fine-tuned,severity 5,0.52,0.440824
+MobileNetV2 fine-tuned,severity 5,0.53,0.446775
+MobileNetV2 fine-tuned,severity 5,0.54,0.452775
+MobileNetV2 fine-tuned,severity 5,0.55,0.458678
+MobileNetV2 fine-tuned,severity 5,0.56,0.46438
+MobileNetV2 fine-tuned,severity 5,0.57,0.470138
+MobileNetV2 fine-tuned,severity 5,0.58,0.475627
+MobileNetV2 fine-tuned,severity 5,0.59,0.481101
+MobileNetV2 fine-tuned,severity 5,0.6,0.486468
+MobileNetV2 fine-tuned,severity 5,0.61,0.491945
+MobileNetV2 fine-tuned,severity 5,0.62,0.497427
+MobileNetV2 fine-tuned,severity 5,0.63,0.502493
+MobileNetV2 fine-tuned,severity 5,0.64,0.50765
+MobileNetV2 fine-tuned,severity 5,0.65,0.512597
+MobileNetV2 fine-tuned,severity 5,0.66,0.517642
+MobileNetV2 fine-tuned,severity 5,0.67,0.522495
+MobileNetV2 fine-tuned,severity 5,0.68,0.527197
+MobileNetV2 fine-tuned,severity 5,0.69,0.53191
+MobileNetV2 fine-tuned,severity 5,0.7,0.536567
+MobileNetV2 fine-tuned,severity 5,0.71,0.54104
+MobileNetV2 fine-tuned,severity 5,0.72,0.545433
+MobileNetV2 fine-tuned,severity 5,0.73,0.54972
+MobileNetV2 fine-tuned,severity 5,0.74,0.553992
+MobileNetV2 fine-tuned,severity 5,0.75,0.558283
+MobileNetV2 fine-tuned,severity 5,0.76,0.562553
+MobileNetV2 fine-tuned,severity 5,0.77,0.566676
+MobileNetV2 fine-tuned,severity 5,0.78,0.570721
+MobileNetV2 fine-tuned,severity 5,0.79,0.574745
+MobileNetV2 fine-tuned,severity 5,0.8,0.578727
+MobileNetV2 fine-tuned,severity 5,0.81,0.582754
+MobileNetV2 fine-tuned,severity 5,0.82,0.58667
+MobileNetV2 fine-tuned,severity 5,0.83,0.590631
+MobileNetV2 fine-tuned,severity 5,0.84,0.594454
+MobileNetV2 fine-tuned,severity 5,0.85,0.598206
+MobileNetV2 fine-tuned,severity 5,0.86,0.601883
+MobileNetV2 fine-tuned,severity 5,0.87,0.605567
+MobileNetV2 fine-tuned,severity 5,0.88,0.609268
+MobileNetV2 fine-tuned,severity 5,0.89,0.612826
+MobileNetV2 fine-tuned,severity 5,0.9,0.616287
+MobileNetV2 fine-tuned,severity 5,0.91,0.619763
+MobileNetV2 fine-tuned,severity 5,0.92,0.623134
+MobileNetV2 fine-tuned,severity 5,0.93,0.626586
+MobileNetV2 fine-tuned,severity 5,0.94,0.629978
+MobileNetV2 fine-tuned,severity 5,0.95,0.633145
+MobileNetV2 fine-tuned,severity 5,0.96,0.636384
+MobileNetV2 fine-tuned,severity 5,0.97,0.639574
+MobileNetV2 fine-tuned,severity 5,0.98,0.642759
+MobileNetV2 fine-tuned,severity 5,0.99,0.64595
+MobileNetV2 fine-tuned,severity 5,1.0,0.648994
+"MobileNetV2 fine-tuned, 128 px",clean,0.01,0.0
+"MobileNetV2 fine-tuned, 128 px",clean,0.02,0.0
+"MobileNetV2 fine-tuned, 128 px",clean,0.03,0.0
+"MobileNetV2 fine-tuned, 128 px",clean,0.04,0.0
+"MobileNetV2 fine-tuned, 128 px",clean,0.05,0.0
+"MobileNetV2 fine-tuned, 128 px",clean,0.06,0.0
+"MobileNetV2 fine-tuned, 128 px",clean,0.07,0.0
+"MobileNetV2 fine-tuned, 128 px",clean,0.08,0.0
+"MobileNetV2 fine-tuned, 128 px",clean,0.09,0.0
+"MobileNetV2 fine-tuned, 128 px",clean,0.1,0.0
+"MobileNetV2 fine-tuned, 128 px",clean,0.11,0.0
+"MobileNetV2 fine-tuned, 128 px",clean,0.12,0.0
+"MobileNetV2 fine-tuned, 128 px",clean,0.13,0.0
+"MobileNetV2 fine-tuned, 128 px",clean,0.14,0.0
+"MobileNetV2 fine-tuned, 128 px",clean,0.15,0.0
+"MobileNetV2 fine-tuned, 128 px",clean,0.16,0.0
+"MobileNetV2 fine-tuned, 128 px",clean,0.17,0.0
+"MobileNetV2 fine-tuned, 128 px",clean,0.18,0.00044
+"MobileNetV2 fine-tuned, 128 px",clean,0.19,0.000417
+"MobileNetV2 fine-tuned, 128 px",clean,0.2,0.000396
+"MobileNetV2 fine-tuned, 128 px",clean,0.21,0.000377
+"MobileNetV2 fine-tuned, 128 px",clean,0.22,0.00036
+"MobileNetV2 fine-tuned, 128 px",clean,0.23,0.000344
+"MobileNetV2 fine-tuned, 128 px",clean,0.24,0.00033
+"MobileNetV2 fine-tuned, 128 px",clean,0.25,0.000317
+"MobileNetV2 fine-tuned, 128 px",clean,0.26,0.000305
+"MobileNetV2 fine-tuned, 128 px",clean,0.27,0.000293
+"MobileNetV2 fine-tuned, 128 px",clean,0.28,0.000283
+"MobileNetV2 fine-tuned, 128 px",clean,0.29,0.000273
+"MobileNetV2 fine-tuned, 128 px",clean,0.3,0.000264
+"MobileNetV2 fine-tuned, 128 px",clean,0.31,0.000255
+"MobileNetV2 fine-tuned, 128 px",clean,0.32,0.000247
+"MobileNetV2 fine-tuned, 128 px",clean,0.33,0.00024
+"MobileNetV2 fine-tuned, 128 px",clean,0.34,0.000233
+"MobileNetV2 fine-tuned, 128 px",clean,0.35,0.000452
+"MobileNetV2 fine-tuned, 128 px",clean,0.36,0.00044
+"MobileNetV2 fine-tuned, 128 px",clean,0.37,0.000428
+"MobileNetV2 fine-tuned, 128 px",clean,0.38,0.000417
+"MobileNetV2 fine-tuned, 128 px",clean,0.39,0.000609
+"MobileNetV2 fine-tuned, 128 px",clean,0.4,0.000594
+"MobileNetV2 fine-tuned, 128 px",clean,0.41,0.000772
+"MobileNetV2 fine-tuned, 128 px",clean,0.42,0.000754
+"MobileNetV2 fine-tuned, 128 px",clean,0.43,0.000737
+"MobileNetV2 fine-tuned, 128 px",clean,0.44,0.00072
+"MobileNetV2 fine-tuned, 128 px",clean,0.45,0.000704
+"MobileNetV2 fine-tuned, 128 px",clean,0.46,0.000688
+"MobileNetV2 fine-tuned, 128 px",clean,0.47,0.001011
+"MobileNetV2 fine-tuned, 128 px",clean,0.48,0.00099
+"MobileNetV2 fine-tuned, 128 px",clean,0.49,0.001131
+"MobileNetV2 fine-tuned, 128 px",clean,0.5,0.001108
+"MobileNetV2 fine-tuned, 128 px",clean,0.51,0.001087
+"MobileNetV2 fine-tuned, 128 px",clean,0.52,0.001066
+"MobileNetV2 fine-tuned, 128 px",clean,0.53,0.001046
+"MobileNetV2 fine-tuned, 128 px",clean,0.54,0.001026
+"MobileNetV2 fine-tuned, 128 px",clean,0.55,0.001008
+"MobileNetV2 fine-tuned, 128 px",clean,0.56,0.00099
+"MobileNetV2 fine-tuned, 128 px",clean,0.57,0.001111
+"MobileNetV2 fine-tuned, 128 px",clean,0.58,0.001229
+"MobileNetV2 fine-tuned, 128 px",clean,0.59,0.001208
+"MobileNetV2 fine-tuned, 128 px",clean,0.6,0.001452
+"MobileNetV2 fine-tuned, 128 px",clean,0.61,0.001428
+"MobileNetV2 fine-tuned, 128 px",clean,0.62,0.001532
+"MobileNetV2 fine-tuned, 128 px",clean,0.63,0.001508
+"MobileNetV2 fine-tuned, 128 px",clean,0.64,0.001484
+"MobileNetV2 fine-tuned, 128 px",clean,0.65,0.001462
+"MobileNetV2 fine-tuned, 128 px",clean,0.66,0.00156
+"MobileNetV2 fine-tuned, 128 px",clean,0.67,0.001772
+"MobileNetV2 fine-tuned, 128 px",clean,0.68,0.001979
+"MobileNetV2 fine-tuned, 128 px",clean,0.69,0.00218
+"MobileNetV2 fine-tuned, 128 px",clean,0.7,0.002375
+"MobileNetV2 fine-tuned, 128 px",clean,0.71,0.002453
+"MobileNetV2 fine-tuned, 128 px",clean,0.72,0.002529
+"MobileNetV2 fine-tuned, 128 px",clean,0.73,0.002495
+"MobileNetV2 fine-tuned, 128 px",clean,0.74,0.002675
+"MobileNetV2 fine-tuned, 128 px",clean,0.75,0.002745
+"MobileNetV2 fine-tuned, 128 px",clean,0.76,0.002917
+"MobileNetV2 fine-tuned, 128 px",clean,0.77,0.002982
+"MobileNetV2 fine-tuned, 128 px",clean,0.78,0.003248
+"MobileNetV2 fine-tuned, 128 px",clean,0.79,0.003608
+"MobileNetV2 fine-tuned, 128 px",clean,0.8,0.003761
+"MobileNetV2 fine-tuned, 128 px",clean,0.81,0.004301
+"MobileNetV2 fine-tuned, 128 px",clean,0.82,0.004635
+"MobileNetV2 fine-tuned, 128 px",clean,0.83,0.004865
+"MobileNetV2 fine-tuned, 128 px",clean,0.84,0.005372
+"MobileNetV2 fine-tuned, 128 px",clean,0.85,0.005682
+"MobileNetV2 fine-tuned, 128 px",clean,0.86,0.006813
+"MobileNetV2 fine-tuned, 128 px",clean,0.87,0.007917
+"MobileNetV2 fine-tuned, 128 px",clean,0.88,0.009447
+"MobileNetV2 fine-tuned, 128 px",clean,0.89,0.010675
+"MobileNetV2 fine-tuned, 128 px",clean,0.9,0.012404
+"MobileNetV2 fine-tuned, 128 px",clean,0.91,0.014529
+"MobileNetV2 fine-tuned, 128 px",clean,0.92,0.016867
+"MobileNetV2 fine-tuned, 128 px",clean,0.93,0.020092
+"MobileNetV2 fine-tuned, 128 px",clean,0.94,0.022993
+"MobileNetV2 fine-tuned, 128 px",clean,0.95,0.027169
+"MobileNetV2 fine-tuned, 128 px",clean,0.96,0.03134
+"MobileNetV2 fine-tuned, 128 px",clean,0.97,0.034688
+"MobileNetV2 fine-tuned, 128 px",clean,0.98,0.038778
+"MobileNetV2 fine-tuned, 128 px",clean,0.99,0.042786
+"MobileNetV2 fine-tuned, 128 px",clean,1.0,0.04901
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.01,0.0
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.02,0.0
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.03,0.00033
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.04,0.000247
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.05,0.000198
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.06,0.000165
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.07,0.000141
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.08,0.000124
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.09,0.00022
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.1,0.000297
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.11,0.00036
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.12,0.00033
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.13,0.000305
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.14,0.000283
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.15,0.000264
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.16,0.000247
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.17,0.000349
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.18,0.00033
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.19,0.000365
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.2,0.000346
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.21,0.000424
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.22,0.000495
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.23,0.000602
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.24,0.000701
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.25,0.000752
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.26,0.000761
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.27,0.00077
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.28,0.000778
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.29,0.000819
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.3,0.000891
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.31,0.000926
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.32,0.000928
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.33,0.00093
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.34,0.00099
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.35,0.00099
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.36,0.001045
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.37,0.001123
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.38,0.001172
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.39,0.001243
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.4,0.001287
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.41,0.001448
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.42,0.001579
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.43,0.001565
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.44,0.001709
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.45,0.001825
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.46,0.001958
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.47,0.001979
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.48,0.002103
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.49,0.002323
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.5,0.002553
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.51,0.002697
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.52,0.002874
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.53,0.003044
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.54,0.003116
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.55,0.003311
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.56,0.003588
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.57,0.003889
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.58,0.004146
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.59,0.004345
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.6,0.004652
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.61,0.005062
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.62,0.005539
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.63,0.006048
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.64,0.006541
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.65,0.007339
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.66,0.008173
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.67,0.009011
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.68,0.010115
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.69,0.011245
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.7,0.012173
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.71,0.013633
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.72,0.015272
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.73,0.017204
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.74,0.01946
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.75,0.021721
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.76,0.024052
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.77,0.026902
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.78,0.02978
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.79,0.033074
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.8,0.036718
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.81,0.040749
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.82,0.044585
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.83,0.048746
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.84,0.053456
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.85,0.058218
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.86,0.063318
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.87,0.068438
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.88,0.073654
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.89,0.079499
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.9,0.085687
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.91,0.092053
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.92,0.09882
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.93,0.105738
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.94,0.11331
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.95,0.12089
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.96,0.128826
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.97,0.136783
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.98,0.144991
+"MobileNetV2 fine-tuned, 128 px",severity 1,0.99,0.153224
+"MobileNetV2 fine-tuned, 128 px",severity 1,1.0,0.16152
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.01,0.0
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.02,0.0
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.03,0.00066
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.04,0.000742
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.05,0.000792
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.06,0.00066
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.07,0.000707
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.08,0.000619
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.09,0.00121
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.1,0.001386
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.11,0.00135
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.12,0.001567
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.13,0.001979
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.14,0.002262
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.15,0.002573
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.16,0.002907
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.17,0.00326
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.18,0.003739
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.19,0.004219
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.2,0.004553
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.21,0.00542
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.22,0.005803
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.23,0.00611
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.24,0.006639
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.25,0.007205
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.26,0.007613
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.27,0.008211
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.28,0.008872
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.29,0.009522
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.3,0.01026
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.31,0.010759
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.32,0.011691
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.33,0.012686
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.34,0.013448
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.35,0.014421
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.36,0.015285
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.37,0.016638
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.38,0.018127
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.39,0.019261
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.4,0.02071
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.41,0.022135
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.42,0.023635
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.43,0.025893
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.44,0.027734
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.45,0.029779
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.46,0.032101
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.47,0.034471
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.48,0.037588
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.49,0.04078
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.5,0.044002
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.51,0.047234
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.52,0.050608
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.53,0.054433
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.54,0.058136
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.55,0.062352
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.56,0.066451
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.57,0.070668
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.58,0.075183
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.59,0.07973
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.6,0.084323
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.61,0.0893
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.62,0.094692
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.63,0.099535
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.64,0.104986
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.65,0.110375
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.66,0.1162
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.67,0.121926
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.68,0.127627
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.69,0.133567
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.7,0.139238
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.71,0.145109
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.72,0.150999
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.73,0.157091
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.74,0.163154
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.75,0.169649
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.76,0.175971
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.77,0.182298
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.78,0.188791
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.79,0.195385
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.8,0.202284
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.81,0.208814
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.82,0.215888
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.83,0.22292
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.84,0.229658
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.85,0.236668
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.86,0.243478
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.87,0.250407
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.88,0.257097
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.89,0.264139
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.9,0.271048
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.91,0.278117
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.92,0.285293
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.93,0.292238
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.94,0.299111
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.95,0.305913
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.96,0.312756
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.97,0.319318
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.98,0.325964
+"MobileNetV2 fine-tuned, 128 px",severity 3,0.99,0.3325
+"MobileNetV2 fine-tuned, 128 px",severity 3,1.0,0.338826
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.01,0.0
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.02,0.00099
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.03,0.002309
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.04,0.003711
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.05,0.003761
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.06,0.004948
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.07,0.006504
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.08,0.007546
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.09,0.009457
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.1,0.011283
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.11,0.014125
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.12,0.01534
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.13,0.01827
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.14,0.021207
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.15,0.024809
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.16,0.027958
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.17,0.031787
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.18,0.036068
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.19,0.041619
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.2,0.046318
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.21,0.052642
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.22,0.058707
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.23,0.063726
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.24,0.071546
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.25,0.078464
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.26,0.085379
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.27,0.093692
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.28,0.101301
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.29,0.109856
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.3,0.118171
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.31,0.126776
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.32,0.135465
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.33,0.144524
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.34,0.152908
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.35,0.162199
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.36,0.171519
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.37,0.180982
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.38,0.190306
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.39,0.199284
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.4,0.208383
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.41,0.217274
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.42,0.226241
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.43,0.235339
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.44,0.243938
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.45,0.252551
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.46,0.26115
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.47,0.269452
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.48,0.277649
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.49,0.286124
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.5,0.294022
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.51,0.302362
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.52,0.309986
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.53,0.317617
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.54,0.325263
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.55,0.332865
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.56,0.34035
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.57,0.347646
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.58,0.354737
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.59,0.362012
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.6,0.369738
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.61,0.376588
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.62,0.383351
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.63,0.390568
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.64,0.397752
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.65,0.404379
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.66,0.411175
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.67,0.417862
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.68,0.424143
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.69,0.430649
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.7,0.437125
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.71,0.443301
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.72,0.449573
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.73,0.455613
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.74,0.461562
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.75,0.467604
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.76,0.473415
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.77,0.478876
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.78,0.48471
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.79,0.490404
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.8,0.49588
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.81,0.501228
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.82,0.506596
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.83,0.511698
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.84,0.516849
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.85,0.52189
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.86,0.526877
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.87,0.531767
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.88,0.536529
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.89,0.541112
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.9,0.545571
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.91,0.550045
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.92,0.554364
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.93,0.558648
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.94,0.562825
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.95,0.566925
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.96,0.571068
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.97,0.575131
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.98,0.578913
+"MobileNetV2 fine-tuned, 128 px",severity 5,0.99,0.582795
+"MobileNetV2 fine-tuned, 128 px",severity 5,1.0,0.586451
