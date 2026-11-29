@@ -1,6 +1,6 @@
 # Sign proposals: colour, morphology, shape
 
-A sign is found when a proposal overlaps it with IoU >= 0.5. Thresholds grid-searched on training photos (every 4th), best recall at most 80 proposals per photo (`tuning.csv`).
+A sign is found when a proposal overlaps it with IoU >= 0.5. Thresholds grid-searched on one training photo in every 4, best recall at most 80 proposals per photo (`tuning.csv`).
 
 | | train | val |
 |---|---|---|

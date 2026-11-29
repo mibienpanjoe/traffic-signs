@@ -23,6 +23,7 @@ from signs.detection.boxes import iou_matrix
 from signs.detection.proposals import ColourRange, ProposalConfig, propose
 
 IOU = 0.5
+SIGN_FIELDS = ["image", "class_id", "category", "size", "best_iou", "found"]
 SIZE_BINS = (0, 24, 32, 48, 64, 1000)
 SIZE_LABELS = ("<24", "24-31", "32-47", "48-63", "64+")
 
@@ -47,7 +48,7 @@ def provenance(out: Path) -> str:
     if (out / "config.json").is_file() and tuning.is_file():
         info = json.loads(tuning.read_text())
         return (
-            f"Thresholds grid-searched on training photos (every {info['tune_step']}th), "
+            f"Thresholds grid-searched on one training photo in every {info['tune_step']}, "
             f"best recall at most {info['budget']:g} proposals per photo (`tuning.csv`)."
         )
     if (out / "config.json").is_file():
@@ -192,7 +193,7 @@ def write_report(out: Path, split: str, result: dict, config: ProposalConfig) ->
     out.mkdir(parents=True, exist_ok=True)
     table = recall_table(result["signs"])
     with open(out / f"signs_{split}.csv", "w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(result["signs"][0]))
+        writer = csv.DictWriter(handle, fieldnames=SIGN_FIELDS)
         writer.writeheader()
         writer.writerows(result["signs"])
     summary = {

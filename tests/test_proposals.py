@@ -98,5 +98,12 @@ def test_report_says_where_the_thresholds_came_from(tmp_path):
     (tmp_path / "config.json").write_text("{}")
     assert "config.json" in proposal_eval.provenance(tmp_path)
     (tmp_path / "tuning.json").write_text('{"tune_step": 2, "budget": 50}')
-    assert "every 2th" in proposal_eval.provenance(tmp_path)
+    assert "one training photo in every 2" in proposal_eval.provenance(tmp_path)
     assert "at most 50 proposals" in proposal_eval.provenance(tmp_path)
+
+
+def test_report_of_photos_without_signs_writes_an_empty_table(tmp_path):
+    result = {"signs": [], "proposals_per_photo": 3.0, "seconds_per_photo": 0.1, "photos": 2}
+    summary = proposal_eval.write_report(tmp_path, "val", result, ProposalConfig())
+    assert summary["recall"]["all"]["recall"] is None
+    assert (tmp_path / "signs_val.csv").read_text().startswith("image,class_id")
