@@ -312,6 +312,10 @@ uv run --extra demo python app.py   # http://127.0.0.1:7860
 
 Two tabs. **Sign crop**: damage a sign, optionally restore it with the classical method, and see what the clean-trained and the damage-trained small CNN answer, with calibrated probabilities and Grad-CAM. **Street photo**: damage a whole photo and run the Phase 7 detector on it. `signs demo-bundle` needs the runs of `scripts/phase3.sh`, `phase5.sh`, `phase6.sh` and `phase7.sh`.
 
+![Sign crop tab: a stop sign under motion blur at severity 3, restored, then named by both small CNNs with Grad-CAM](docs/screenshots/demo_sign_crop.png)
+
+![Street photo tab: the detector finds and names two 50 km/h signs in a GTSDB test photo](docs/screenshots/demo_street_photo.png)
+
 Without training anything, take the weights from the Hugging Face model repo [`mjoez26/traffic-signs-under-damage`](https://huggingface.co/mjoez26/traffic-signs-under-damage):
 
 ```bash
