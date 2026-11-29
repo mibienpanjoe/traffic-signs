@@ -95,4 +95,5 @@ def test_training_on_degraded_images_runs_and_repeats(tiny_config, tmp_path):
     tiny_config.run_name = "tiny-again"
     again = train(tiny_config)
     assert first["best_val_accuracy"] == again["best_val_accuracy"]
-    assert first["best_val_loss"] == again["best_val_loss"]
+    # Same weights; the loss can differ in the last float bit from thread scheduling.
+    assert first["best_val_loss"] == pytest.approx(again["best_val_loss"], rel=1e-6)
