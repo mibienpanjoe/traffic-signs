@@ -91,9 +91,10 @@ def cmd_proposals(args) -> None:
         names = split["train"][:: args.tune_step]
         config, rows = pe.tune(args.data_dir, names, boxes, args.budget, args.workers)
         config_path.write_text(json.dumps(pe.config_to_dict(config), indent=2) + "\n")
-        from signs.runs import write_csv
+        from signs.runs import write_csv, write_json
 
         write_csv(args.out / "tuning.csv", rows)
+        write_json(args.out / "tuning.json", {"tune_step": args.tune_step, "budget": args.budget})
         print(f"saved {config_path} and {args.out / 'tuning.csv'}")
     config = pe.load_config(config_path)
     summaries = []
@@ -110,7 +111,7 @@ def cmd_proposals(args) -> None:
         for key, row in recall.items():
             if key != "all":
                 print(f"  {key:>12}: {row['recall']}  ({row['found']}/{row['signs']})")
-    print(f"saved {pe.write_markdown(args.out, summaries)}")
+    print(f"saved {pe.write_markdown(args.out, summaries, pe.provenance(args.out))}")
     example = split["train"][0] if "00073.png" not in split["train"] else "00073.png"
     pe.example_figure(args.data_dir, example, boxes[example], config, args.out / "example.png")
     print(f"saved {args.out / 'example.png'}")

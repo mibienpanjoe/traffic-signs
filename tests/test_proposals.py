@@ -91,3 +91,12 @@ def test_recall_table_counts_by_category_and_size():
     assert table["danger"]["recall"] == 0.5
     assert table["size <24"]["found"] == 1
     assert table["other"]["recall"] is None
+
+
+def test_report_says_where_the_thresholds_came_from(tmp_path):
+    assert "Untuned" in proposal_eval.provenance(tmp_path)
+    (tmp_path / "config.json").write_text("{}")
+    assert "config.json" in proposal_eval.provenance(tmp_path)
+    (tmp_path / "tuning.json").write_text('{"tune_step": 2, "budget": 50}')
+    assert "every 2th" in proposal_eval.provenance(tmp_path)
+    assert "at most 50 proposals" in proposal_eval.provenance(tmp_path)

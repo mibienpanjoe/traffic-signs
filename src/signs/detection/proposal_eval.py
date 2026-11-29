@@ -40,6 +40,21 @@ def config_from_dict(values: dict) -> ProposalConfig:
     return ProposalConfig(**values)
 
 
+def provenance(out: Path) -> str:
+    """Where the thresholds in use came from, for the report."""
+    out = Path(out)
+    tuning = out / "tuning.json"
+    if (out / "config.json").is_file() and tuning.is_file():
+        info = json.loads(tuning.read_text())
+        return (
+            f"Thresholds grid-searched on training photos (every {info['tune_step']}th), "
+            f"best recall at most {info['budget']:g} proposals per photo (`tuning.csv`)."
+        )
+    if (out / "config.json").is_file():
+        return "Thresholds read from `config.json`."
+    return "Untuned default thresholds (no `config.json`; run with `--tune`)."
+
+
 def load_config(path: Path | None) -> ProposalConfig:
     """The tuned config saved by `signs proposals --tune`, or the defaults."""
     if path is None or not Path(path).is_file():
@@ -193,15 +208,14 @@ def write_report(out: Path, split: str, result: dict, config: ProposalConfig) ->
     return summary
 
 
-def write_markdown(out: Path, summaries: list[dict]) -> Path:
+def write_markdown(out: Path, summaries: list[dict], provenance: str) -> Path:
     """One table of recall per category and size, a column per split."""
     sides = [s["split"] for s in summaries]
     keys = list(summaries[0]["recall"])
     lines = [
         "# Sign proposals: colour, morphology, shape",
         "",
-        f"A sign is found when a proposal overlaps it with IoU >= {IOU}. "
-        "Thresholds tuned on every 4th training photo (`tuning.csv`).",
+        f"A sign is found when a proposal overlaps it with IoU >= {IOU}. {provenance}",
         "",
         "| | " + " | ".join(sides) + " |",
         "|---|" + "---|" * len(sides),
