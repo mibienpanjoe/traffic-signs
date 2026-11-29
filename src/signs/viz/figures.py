@@ -579,3 +579,45 @@ def plot_ece_by_severity(conditions: list[dict], path: Path) -> None:
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     figure.savefig(path, dpi=140)
     plt.close(figure)
+
+
+def plot_fit_comparison(rows: list[dict], path: Path, target_risk: float = 0.01) -> None:
+    """Share answered and error among answered on damaged test images, per model and fit."""
+    from signs.analysis.calibration import FIT_TITLES
+
+    models = list(dict.fromkeys(r["model"] for r in rows))
+    fits = list(dict.fromkeys(r["fit"] for r in rows))
+    width = 0.8 / len(fits)
+    figure, axes = plt.subplots(1, 2, figsize=(11, 3.8))
+    for axis, metric, title in (
+        (axes[0], "coverage_degraded", "share of damaged images answered"),
+        (axes[1], "risk_degraded", "error among the answered ones"),
+    ):
+        for j, fit in enumerate(fits):
+            values = [
+                next((r[metric] for r in rows if r["model"] == m and r["fit"] == fit), "")
+                for m in models
+            ]
+            positions = [i + (j - (len(fits) - 1) / 2) * width for i in range(len(models))]
+            axis.bar(
+                positions,
+                [0 if v == "" else 100 * v for v in values],
+                width,
+                color=f"C{j}",
+                label=f"fitted on {FIT_TITLES[fit]}",
+            )
+        axis.set_xticks(range(len(models)))
+        axis.set_xticklabels(models, fontsize=7, rotation=15, ha="right")
+        axis.set_ylabel(f"{title} (%)")
+        axis.grid(axis="y", alpha=0.3)
+    axes[1].axhline(100 * target_risk, color="black", linestyle=":", linewidth=1)
+    axes[1].text(
+        len(models) - 0.5, 100 * target_risk, "target", va="bottom", ha="right", fontsize=7
+    )
+    axes[0].set_ylim(0, 100)
+    axes[0].legend(fontsize=7)
+    figure.suptitle("Abstaining under damage: mean over the damaged test conditions", fontsize=9)
+    figure.tight_layout()
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    figure.savefig(path, dpi=140)
+    plt.close(figure)

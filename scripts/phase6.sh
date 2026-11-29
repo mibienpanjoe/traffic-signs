@@ -37,3 +37,13 @@ uv run signs calibration-summary \
     "MobileNetV2 fine-tuned=$(join "${finetuned[@]}")" \
     "MobileNetV2 fine-tuned, 128 px=$(join "${finetuned_128[@]}")" \
     --out "$R/calibration"
+
+# The same, with T and the threshold fitted on damaged validation images too.
+uv run signs calibrate "${cnn[@]}" "${adapted[@]}" "${finetuned[@]}" "${finetuned_128[@]}" \
+    --fit-on clean damaged mixed held_out --workers "$WORKERS"
+uv run signs calibration-summary \
+    "Small CNN=$(join "${cnn[@]}")" \
+    "Small CNN, trained on damage=$(join "${adapted[@]}")" \
+    "MobileNetV2 fine-tuned=$(join "${finetuned[@]}")" \
+    "MobileNetV2 fine-tuned, 128 px=$(join "${finetuned_128[@]}")" \
+    --fit-on clean damaged mixed held_out --out "$R/calibration_fits"
