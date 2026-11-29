@@ -1,10 +1,15 @@
-# Traffic sign recognition
+# Traffic signs under damage
 
 [![CI](https://github.com/mibienpanjoe/traffic-signs/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mibienpanjoe/traffic-signs/actions/workflows/ci.yml)
 
-A camera sees one cropped traffic sign. This project names it, and reports how sure the model is. That label is what a small robot or a driver-assist demo can turn into an action: stop, yield, or a speed limit.
+A camera on a car or a small robot sees a street. This project finds the traffic signs in the photo, names each one, and says how sure it is: the label a driver-assist demo turns into an action (stop, yield, a speed limit). Then it asks what happens when the picture is bad: blurred, noisy, dark, overexposed, low-resolution, JPEG-compressed or hazy.
 
-It compares four models on the 43 sign classes of the German Traffic Sign Recognition Benchmark (GTSRB): MobileNetV2 pretrained on ImageNet, frozen or fine-tuned; a small network trained from scratch; and hand-made HOG features with a linear SVM.
+Two benchmarks, two halves of the problem:
+
+- **Naming a sign** (GTSRB, 43 classes, signs already cropped): MobileNetV2 pretrained on ImageNet, frozen or fine-tuned; a small network trained from scratch; and HOG features with a linear SVM. Then their accuracy and calibration under eight kinds of damage, whether classical restoration or training on damage helps more, what the networks look at, and when to trust them.
+- **Finding signs in a street photo** (GTSDB, 900 photos of 1360 × 800 px): a classical detector (colour and shape proposals, a HOG + SVM verifier) feeding the best classifier, scored by average precision per sign category, clean and damaged, stage by stage.
+
+A web demo puts both together: damage a sign or a street photo and watch each model answer.
 
 The study notes, with the libraries and the training concepts, are in [GUIDE.md](GUIDE.md).
 

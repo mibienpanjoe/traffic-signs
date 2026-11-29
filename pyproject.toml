@@ -1,7 +1,7 @@
 [project]
 name = "signs"
 version = "0.1.0"
-description = "Traffic-sign recognition on GTSRB."
+description = "Find and name traffic signs in camera images, and measure how image damage breaks each step (GTSRB, GTSDB)."
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]

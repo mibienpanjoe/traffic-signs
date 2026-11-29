@@ -1,6 +1,6 @@
-# Traffic sign recognition
+# Traffic signs under damage
 
-A camera sees one cropped traffic sign. The program answers with the sign's name, plus how sure it is. That answer is what a small robot or a driver-assist demo would use to decide "stop", "yield", or "speed limit 50".
+A camera sees a street. The program finds the traffic signs in it and answers, for each, the sign's name plus how sure it is. That answer is what a small robot or a driver-assist demo would use to decide "stop", "yield", or "speed limit 50". These notes cover the second half, naming a sign once it is cropped, because that is where the models are trained and compared. Finding the signs in the whole photo first is Phase 7, described in the README.
 
 The repository root is the project. This file is the study notes. [README.md](README.md) is the short public overview. Read a section here, then run the matching command.
 
@@ -10,8 +10,11 @@ The repository root is the project. This file is the study notes. [README.md](RE
 - A convolutional neural network trained on those photos.
 - A test accuracy, a per-class report, and a confusion matrix.
 - A command that classifies one new image.
+- Scores for every model under eight kinds of image damage, with and without restoration.
+- A detector that finds and names signs in full street photos (GTSDB), with average precision per sign category.
+- A web demo of both.
 
-Finding the sign inside a full street photo is a different problem (object detection). This project starts from photos where the sign is already cropped.
+Finding the sign inside a full street photo (object detection) and naming a sign that is already cropped (classification) are different problems. The project solves the second first, on GTSRB crops, then builds the first on top of it, on GTSDB street photos (`src/signs/detection/`, Phase 7 in the README).
 
 ## Map of the files
 
