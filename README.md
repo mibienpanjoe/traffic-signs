@@ -178,6 +178,28 @@ The small CNN looks at the inside of the sign and, on speed limits, mostly at th
 
 **Still, no fit keeps 1% under damage**, and none comes close at severity 5. A single temperature cannot tell a clean image from a damaged one, so it must trade one for the other. The best trade is the model trained on damage with the mixed fit: wrong on 2.1% of the damaged images it answers while answering 56.5% of them, and 82% of clean images at 0.5% error ([comparison figure](results/phase6/calibration_fits/fit_comparison.png); every number: [`results/phase6/calibration_fits/`](results/phase6/calibration_fits/)).
 
+### Finding signs in street photos
+
+Everything above starts from a crop with the sign already found. Phase 7 finds it first, in the 900 street photos of the German Traffic Sign Detection Benchmark (GTSDB, 1360 × 800 px, signs 17 to 129 px). Photos 0–599 train and 600–899 test, as in the benchmark; validation takes whole blocks of 20 consecutive training photos, since 7% of neighbouring photos show nearly the same place, and draws blocks so validation has its share of photos without signs ([split and sizes](results/phase7/gtsdb/summary.md)).
+
+The detector is classical up to the last step:
+
+1. **Proposals** from colour, morphology and shape: HSV masks for sign red, blue and yellow, closing and hole filling, then each blob's convex hull compared with a disc, triangles, an octagon and a diamond. Thresholds grid-searched on training photos: 72 boxes per photo, and 66% of training signs (72% of validation) overlapped by one at IoU ≥ 0.5 ([recall by category and size](results/phase7/proposals/recall.md)).
+2. **Verifier**: HOG + linear SVM on 32 px crops, sign against background, trained on training photos; C chosen by validation AP.
+3. **Name**: the kept box, cut with the GTSRB border, goes to the small CNN.
+
+| GTSDB test, 300 photos | signs | AP | best F1 |
+|---|---|---|---|
+| any sign | 361 | 0.614 | 0.691 |
+| prohibitory | 161 | 0.746 | 0.816 |
+| danger | 63 | 0.700 | 0.735 |
+| mandatory | 49 | 0.579 | 0.626 |
+| other | 88 | 0.315 | 0.437 |
+
+**The proposer is the bottleneck.** Of the 361 test signs, 68.7% are proposed, 60.4% survive the verifier at the cut chosen on validation, and 59.3% are named right: the classifier loses only 4 of 218 boxes it is given. "Other" (priority road, yield, stop, white end-of signs) scores lowest because white end-of signs have no colour for the proposer to find ([precision–recall](results/phase7/detection/pr_test.png), [detections on test photos](results/phase7/detection/scenes_test.png), [stage table](results/phase7/detection/detection_test.md)).
+
+**Under damage, the detector breaks long before the classifier would.** Whole test photos get the Phase 4 degradations, with blur sized to a 49 px reference crop so a median sign gets the same damage as a GTSRB crop at that severity. At severity 1, sensor noise, JPEG and dust haze already cut the signs named right from 59% to 33%, 34% and 25%, keeping 42–57% of the clean count, while the same damage on crops keeps 75–89% of the small CNN's accuracy. Noise and JPEG's colour subsampling scatter the colour masks; haze washes out the saturation the masks rely on. Overexposure is the exception: 48% are still named right at severity 5. The classifier trained on damage, given the same boxes, adds at most 4 points (defocus severity 3, 28.5% → 32.7%), since few of the lost signs ever reach it ([stages under each degradation](results/phase7/robustness/detection_degraded.png); every number: [`results/phase7/robustness/detection_degraded.md`](results/phase7/robustness/detection_degraded.md)).
+
 Reproduce:
 
 ```bash
@@ -185,6 +207,7 @@ bash scripts/phase3.sh   # about 8 hours on a laptop CPU
 bash scripts/phase4.sh   # about 4 hours
 bash scripts/phase5.sh   # about 8 hours
 bash scripts/phase6.sh   # about 4 hours
+bash scripts/phase7.sh   # about 3 hours, downloads 1.7 GB
 uv run signs tracks --out results/track_structure.json
 uv run signs experiment --config configs/mobilenet_frozen.yaml --seeds 0 1 2
 uv run signs experiment --config configs/mobilenet_frozen_random_split.yaml --seeds 0 1 2
@@ -196,7 +219,7 @@ uv run signs table results/mobilenet_frozen.json results/mobilenet_frozen_random
 
 | Path | Role |
 |---|---|
-| `src/signs/cli.py` | The `signs` command: `download`, `explore`, `tracks`, `train`, `eval`, `predict`, `experiment`, `table`, `hog-figure`, `profile`, `curves`, `degrade`, `benchmark`, `robustness`, `restoration-quality`, `restoration-gain`, `frequency`, `frequency-summary`, `gradcam`, `calibrate`, `calibration-summary` |
+| `src/signs/cli.py` | The `signs` command: `download`, `explore`, `tracks`, `train`, `eval`, `predict`, `experiment`, `table`, `hog-figure`, `profile`, `curves`, `degrade`, `benchmark`, `robustness`, `restoration-quality`, `restoration-gain`, `frequency`, `frequency-summary`, `gradcam`, `calibrate`, `calibration-summary`, `gtsdb-download`, `gtsdb-explore`, `proposals`, `verify`, `detect`, `detect-degraded` |
 | `src/signs/config.py` | One config object, read from YAML, with `--set key=value` overrides |
 | `src/signs/data/` | Download, load, split, augment, degrade, restore, and batch the photos |
 | `src/signs/models/` | MobileNetV2, a small CNN, and HOG features with a linear SVM, built from their config name |
@@ -207,6 +230,7 @@ uv run signs table results/mobilenet_frozen.json results/mobilenet_frozen_random
 | `src/signs/analysis/frequency.py` | Scores on low- and high-pass filtered images: which frequencies a model relies on |
 | `src/signs/analysis/gradcam.py` | Grad-CAM heatmaps, and how far they move when the image is degraded |
 | `src/signs/analysis/calibration.py` | Temperature scaling, reliability bins, risk–coverage curves and an abstention threshold |
+| `src/signs/detection/` | GTSDB street photos: split, colour-and-shape proposals, HOG + SVM verifier, AP per category, damaged photos |
 | `src/signs/predict.py` | Classify one image |
 | `src/signs/runs.py` | Where a run writes its files, and how a trained run is loaded back |
 | `src/signs/class_names.py` | The 43 names, in official id order |
