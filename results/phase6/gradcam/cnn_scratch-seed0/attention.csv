@@ -1,0 +1,10 @@
+run_name,degradation,severity,images,accuracy,centre_share,centre_share_speed_limits,similarity_to_clean
+cnn_scratch-seed0,clean,0,500,0.958,0.799255,0.849626,1.0
+cnn_scratch-seed0,motion_blur,3,500,0.636,0.722925,0.703839,0.819003
+cnn_scratch-seed0,defocus_blur,3,500,0.644,0.744803,0.708247,0.846372
+cnn_scratch-seed0,sensor_noise,3,500,0.698,0.72555,0.762108,0.833075
+cnn_scratch-seed0,low_light,3,500,0.396,0.580728,0.601078,0.604303
+cnn_scratch-seed0,overexposure,3,500,0.912,0.793938,0.851099,0.975472
+cnn_scratch-seed0,low_resolution,3,500,0.7,0.714178,0.678898,0.818015
+cnn_scratch-seed0,jpeg,3,500,0.658,0.729813,0.749098,0.81351
+cnn_scratch-seed0,haze,3,500,0.322,0.495376,0.478136,0.539879
