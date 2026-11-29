@@ -219,7 +219,7 @@ uv run signs table results/mobilenet_frozen.json results/mobilenet_frozen_random
 
 | Path | Role |
 |---|---|
-| `src/signs/cli.py` | The `signs` command: `download`, `explore`, `tracks`, `train`, `eval`, `predict`, `experiment`, `table`, `hog-figure`, `profile`, `curves`, `degrade`, `benchmark`, `robustness`, `restoration-quality`, `restoration-gain`, `frequency`, `frequency-summary`, `gradcam`, `calibrate`, `calibration-summary`, `gtsdb-download`, `gtsdb-explore`, `proposals`, `verify`, `detect`, `detect-degraded` |
+| `src/signs/cli.py` | The `signs` command: `download`, `explore`, `tracks`, `train`, `eval`, `predict`, `experiment`, `table`, `hog-figure`, `profile`, `curves`, `degrade`, `benchmark`, `robustness`, `restoration-quality`, `restoration-gain`, `frequency`, `frequency-summary`, `gradcam`, `calibrate`, `calibration-summary`, `gtsdb-download`, `gtsdb-explore`, `proposals`, `verify`, `detect`, `detect-degraded`, `demo-bundle` |
 | `src/signs/config.py` | One config object, read from YAML, with `--set key=value` overrides |
 | `src/signs/data/` | Download, load, split, augment, degrade, restore, and batch the photos |
 | `src/signs/models/` | MobileNetV2, a small CNN, and HOG features with a linear SVM, built from their config name |
@@ -231,6 +231,7 @@ uv run signs table results/mobilenet_frozen.json results/mobilenet_frozen_random
 | `src/signs/analysis/gradcam.py` | Grad-CAM heatmaps, and how far they move when the image is degraded |
 | `src/signs/analysis/calibration.py` | Temperature scaling, reliability bins, risk–coverage curves and an abstention threshold |
 | `src/signs/detection/` | GTSDB street photos: split, colour-and-shape proposals, HOG + SVM verifier, AP per category, damaged photos |
+| `src/signs/demo.py`, `app.py` | The web demo: its steps as plain functions, and the Gradio page around them |
 | `src/signs/predict.py` | Classify one image |
 | `src/signs/runs.py` | Where a run writes its files, and how a trained run is loaded back |
 | `src/signs/class_names.py` | The 43 names, in official id order |
@@ -295,6 +296,16 @@ uv run signs train --seed 1 --run-name mobilenet_frozen-seed1
 On a CPU, the same seed gives the same weights and the same numbers. On a GPU, repeats are close but not guaranteed to be exact. The validation split has its own `data.split_seed`, so changing the training seed does not change which images are held out. `train` refuses to replace a finished run unless you pass `--overwrite`.
 
 There is no GPU requirement. Five epochs on a CPU is the intended first run.
+
+### Web demo
+
+```bash
+uv sync --extra demo
+uv run signs demo-bundle            # copies the two small CNNs, the verifier and examples
+uv run --extra demo python app.py   # http://127.0.0.1:7860
+```
+
+Two tabs. **Sign crop**: damage a sign, optionally restore it with the classical method, and see what the clean-trained and the damage-trained small CNN answer, with calibrated probabilities and Grad-CAM. **Street photo**: damage a whole photo and run the Phase 7 detector on it. `signs demo-bundle` needs the runs of `scripts/phase3.sh`, `phase5.sh`, `phase6.sh` and `phase7.sh`.
 
 ### Several seeds
 
