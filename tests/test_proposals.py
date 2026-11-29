@@ -107,3 +107,10 @@ def test_report_of_photos_without_signs_writes_an_empty_table(tmp_path):
     summary = proposal_eval.write_report(tmp_path, "val", result, ProposalConfig())
     assert summary["recall"]["all"]["recall"] is None
     assert (tmp_path / "signs_val.csv").read_text().startswith("image,class_id")
+
+
+def test_a_detection_whose_best_sign_is_taken_is_a_false_positive():
+    # Two stacked signs; the second detection sits on A but also reaches 0.5 with B.
+    truths = [(0, 0, 9, 19), (0, 10, 9, 29)]
+    detections = [(0, 0, 9, 19), (0, 5, 9, 24)]
+    assert match(detections, truths, scores=[0.9, 0.8]) == [0, -1]

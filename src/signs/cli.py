@@ -68,13 +68,7 @@ def cmd_gtsdb_download(args) -> None:
 def cmd_gtsdb_explore(args) -> None:
     from signs.detection.explore import explore
 
-    explore(
-        args.data_dir,
-        args.out,
-        val_fraction=args.val_fraction,
-        block=args.block,
-        seed=args.split_seed,
-    )
+    explore(args.data_dir, args.out)
 
 
 def cmd_proposals(args) -> None:
@@ -120,10 +114,9 @@ def cmd_proposals(args) -> None:
 def cmd_verify(args) -> None:
     from signs.detection import pipeline
 
-    proposal_config = Path("results/phase7/proposals/config.json")
     pipeline.fit(
         args.data_dir,
-        proposal_config,
+        args.proposal_config,
         args.out,
         pipeline.CACHE_DIR / "verifier.pkl",
         jitters=args.jitters,
@@ -135,7 +128,7 @@ def cmd_detect(args) -> None:
     from signs.detection import gtsdb, pipeline, report, verify
     from signs.detection import proposal_eval as pe
 
-    proposal_config = Path("results/phase7/proposals/config.json")
+    proposal_config = args.proposal_config
     boxes = gtsdb.parse_ground_truth(args.data_dir / "gt.txt")
     split = gtsdb.official_split(boxes)
     config = pe.load_config(proposal_config)
@@ -550,11 +543,6 @@ def build_parser() -> argparse.ArgumentParser:
     )
     gtsdb_explore.add_argument("--data-dir", type=Path, default=Path("data/gtsdb"))
     gtsdb_explore.add_argument("--out", type=Path, default=Path("results/phase7/gtsdb"))
-    gtsdb_explore.add_argument("--val-fraction", type=float, default=0.2)
-    gtsdb_explore.add_argument(
-        "--block", type=int, default=20, help="consecutive training photos kept together"
-    )
-    gtsdb_explore.add_argument("--split-seed", type=int, default=42)
     gtsdb_explore.set_defaults(func=cmd_gtsdb_explore)
 
     proposals = commands.add_parser(
@@ -591,6 +579,12 @@ def build_parser() -> argparse.ArgumentParser:
         "--jitters", type=int, default=2, help="shifted copies of each true sign added as positives"
     )
     verifier.add_argument("--workers", type=int, default=6)
+    verifier.add_argument(
+        "--proposal-config",
+        type=Path,
+        default=Path("results/phase7/proposals/config.json"),
+        help="proposer thresholds saved by `signs proposals --tune`",
+    )
     verifier.set_defaults(func=cmd_verify)
 
     detect = commands.add_parser(
@@ -602,6 +596,12 @@ def build_parser() -> argparse.ArgumentParser:
     detect.add_argument("--tag", default="cnn_scratch", help="name of the detections file")
     detect.add_argument("--splits", nargs="+", default=["val", "test"], choices=["val", "test"])
     detect.add_argument("--workers", type=int, default=6)
+    detect.add_argument(
+        "--proposal-config",
+        type=Path,
+        default=Path("results/phase7/proposals/config.json"),
+        help="proposer thresholds saved by `signs proposals --tune`",
+    )
     detect.set_defaults(func=cmd_detect)
 
     explore = commands.add_parser("explore", help="class counts and one photo per class")

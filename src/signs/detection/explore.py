@@ -136,7 +136,7 @@ def _markdown(summary: dict, similarity: dict, split_args: dict) -> str:
     )
 
 
-def explore(data_dir: Path, out: Path, val_fraction=0.2, block=20, seed=42) -> dict:
+def explore(data_dir: Path, out: Path) -> dict:
     data_dir, out = Path(data_dir), Path(out)
     out.mkdir(parents=True, exist_ok=True)
     n_images = len(list((data_dir / "images").glob("*.png")))
@@ -145,9 +145,9 @@ def explore(data_dir: Path, out: Path, val_fraction=0.2, block=20, seed=42) -> d
             f"{data_dir / 'images'} holds {n_images} photos, expected {gtsdb.N_IMAGES}; "
             "run `signs gtsdb-download`"
         )
-    split_args = {"val_fraction": val_fraction, "block": block, "seed": seed}
+    split_args = gtsdb.SPLIT_DEFAULTS
     boxes = gtsdb.parse_ground_truth(data_dir / "gt.txt")
-    split = gtsdb.official_split(boxes, **split_args)
+    split = gtsdb.official_split(boxes)
     summary = gtsdb.split_summary(boxes, split)
     similarity = gtsdb.neighbour_similarity(data_dir / "images", n_images)
 

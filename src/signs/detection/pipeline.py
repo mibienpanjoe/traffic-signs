@@ -90,28 +90,18 @@ def detect_split(
     classifier_run: Path,
     out_csv: Path,
     workers: int = 6,
-    degrade=None,
 ) -> list[verify.Detection]:
-    """Detections on every photo of one split, written to out_csv.
-
-    `degrade`, when given, maps (image, name) to a damaged image before
-    anything runs; damaged photos are not cached.
-    """
+    """Detections on every photo of one split, written to out_csv."""
     boxes, split = _split(data_dir)
     config = pe.load_config(proposal_config)
     verifier = verify.Verifier.load(verifier_path)
     classifier = verify.Classifier(classifier_run)
     names = split[side]
-    found = None if degrade else _proposals(data_dir, names, side, config, workers)
+    found = _proposals(data_dir, names, side, config, workers)
     detections: list[verify.Detection] = []
     for name in names:
         image = verify.load_image(data_dir, name)
-        if degrade:
-            image = degrade(image, name)
-            proposals = verify.propose(image, config)
-        else:
-            proposals = found[name]
-        detections += verify.detect(image, name, proposals, verifier, classifier)
+        detections += verify.detect(image, name, found[name], verifier, classifier)
     out_csv.parent.mkdir(parents=True, exist_ok=True)
     with open(out_csv, "w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=DETECTION_FIELDS)
@@ -119,24 +109,3 @@ def detect_split(
         for d in detections:
             writer.writerow({**asdict(d), "category": d.category})
     return detections
-
-
-def read_detections(path: Path) -> list[verify.Detection]:
-    rows = []
-    with open(path, newline="") as handle:
-        for r in csv.DictReader(handle):
-            rows.append(
-                verify.Detection(
-                    r["image"],
-                    int(r["x1"]),
-                    int(r["y1"]),
-                    int(r["x2"]),
-                    int(r["y2"]),
-                    float(r["score"]),
-                    int(r["class_id"]),
-                    float(r["probability"]),
-                    r["colour"],
-                    r["shape"],
-                )
-            )
-    return rows
