@@ -581,9 +581,11 @@ def plot_ece_by_severity(conditions: list[dict], path: Path) -> None:
     plt.close(figure)
 
 
-def plot_fit_comparison(rows: list[dict], path: Path, target_risk: float = 0.01) -> None:
+def plot_fit_comparison(rows: list[dict], path: Path) -> None:
     """Share answered and error among answered on damaged test images, per model and fit."""
     from signs.analysis.calibration import FIT_TITLES
+
+    targets = {r["target_risk"] for r in rows}
 
     models = list(dict.fromkeys(r["model"] for r in rows))
     fits = list(dict.fromkeys(r["fit"] for r in rows))
@@ -610,10 +612,10 @@ def plot_fit_comparison(rows: list[dict], path: Path, target_risk: float = 0.01)
         axis.set_xticklabels(models, fontsize=7, rotation=15, ha="right")
         axis.set_ylabel(f"{title} (%)")
         axis.grid(axis="y", alpha=0.3)
-    axes[1].axhline(100 * target_risk, color="black", linestyle=":", linewidth=1)
-    axes[1].text(
-        len(models) - 0.5, 100 * target_risk, "target", va="bottom", ha="right", fontsize=7
-    )
+    if len(targets) == 1:
+        target = 100 * targets.pop()
+        axes[1].axhline(target, color="black", linestyle=":", linewidth=1)
+        axes[1].text(len(models) - 0.5, target, "target", va="bottom", ha="right", fontsize=7)
     axes[0].set_ylim(0, 100)
     axes[0].legend(fontsize=7)
     figure.suptitle("Abstaining under damage: mean over the damaged test conditions", fontsize=9)

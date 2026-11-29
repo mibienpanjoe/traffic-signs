@@ -462,7 +462,9 @@ def summarize(models: dict[str, list[Path]], fit: str = CLEAN) -> dict:
             if not path.is_file():
                 raise FileNotFoundError(f"{path} not found. Run: signs {command} {run_dir}")
             scores = json.loads(path.read_text())
+            # Older files lack "fit"; drop it so every run row has the same columns.
             scores.pop("held_out", None)
+            scores.pop("fit", None)
             out["runs"].append({"model": label, "run": Path(run_dir).name, **scores})
 
         # Reliability: add the seeds' bins up, weighting by image count.
@@ -569,6 +571,9 @@ def fit_comparison(summaries: dict[str, dict]) -> list[dict]:
                     "risk_clean": clean["risk_at_threshold"],
                     "coverage_degraded": _mean(r["coverage_at_threshold"] for r in damaged),
                     "risk_degraded": _mean(r["risk_at_threshold"] for r in damaged),
+                    "target_risk": _mean(
+                        r["target_risk"] for r in summary["runs"] if r["model"] == model
+                    ),
                     "worst_severity": worst,
                     "coverage_worst": _mean(r["coverage_at_threshold"] for r in hardest),
                     "risk_worst": _mean(r["risk_at_threshold"] for r in hardest),
