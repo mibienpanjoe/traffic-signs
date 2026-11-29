@@ -25,6 +25,7 @@ Finding the sign inside a full street photo is a different problem (object detec
 | `src/signs/data/degradations.py` | Blur, noise, exposure, low resolution, JPEG and haze, each at 5 severities (`signs degrade`) |
 | `src/signs/data/restoration.py` | The classical restoration for each degradation |
 | `src/signs/analysis/frequency.py` | Which spatial frequencies a model relies on (`signs frequency`) |
+| `src/signs/analysis/gradcam.py` | Where in the image a network's answer comes from (`signs gradcam`) |
 | `src/signs/models/` | The neural network |
 | `src/signs/explore.py` | Look at the data before training |
 | `src/signs/training/trainer.py` | Fit the network and save the best weights |
@@ -273,6 +274,18 @@ A picture can be split, with the Fourier transform, into waves of different fine
 `signs frequency RUN...` resizes each test image to the model's input size, filters it at 6 cutoffs each way (`--cutoffs`), and writes `runs/<run>/frequency.csv`. The filter is a smooth Gaussian with gain one half at the cutoff, because a sharp cut would add ripples that are not in the photo. A high-pass also removes the mean colour, which is added back so the picture stays in range. `signs frequency-summary [LABEL=]RUN[,RUN...]` averages seeds and draws the accuracy curves and one sign at every cutoff.
 
 A model that still recognises high-passed signs reads fine detail. That is the detail blur, low resolution and strong JPEG remove first, so such a model should suffer most from them.
+
+### Where a network looks: Grad-CAM
+
+Late in a network, each channel of a feature map lights up where it found some pattern. Grad-CAM weighs each channel by how much the class score rises when that channel rises (the mean of its gradient), adds them up, and keeps the positive part. The result is a coarse heatmap of where the evidence for a class lies, upsampled to the image. It is read from the last layer that still has some resolution: the small CNN's last block before pooling (16×16 at 64×64 input), MobileNetV2's last stride-16 block (4×4 at 64×64).
+
+`signs gradcam RUN...` writes, per run, in `results/gradcam/<run>/`:
+
+- `gradcam_gallery.png`: speed-limit signs the network got right and wrong, with the heatmap of its answer. On a speed limit the digits are the whole answer, so a network that looks at the ring is guessing.
+- `gradcam_degraded.png`: four signs, clean and under each degradation at severity 3.
+- `attention.csv`: on 500 test images, the heatmap of the true class clean and degraded. `similarity_to_clean` is the cosine between the two heatmaps (1 = same place). `centre_share` is the share of the heatmap inside the central disc of radius 0.3 × side, the sign's interior; a heatmap spread evenly would put 28% there.
+
+A heatmap shows where the evidence is, not why. It is coarse, and it is one explanation method among several, which do not always agree.
 
 ## Commands
 

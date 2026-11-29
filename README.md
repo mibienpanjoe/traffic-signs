@@ -132,7 +132,7 @@ uv run signs table results/mobilenet_frozen.json results/mobilenet_frozen_random
 
 | Path | Role |
 |---|---|
-| `src/signs/cli.py` | The `signs` command: `download`, `explore`, `tracks`, `train`, `eval`, `predict`, `experiment`, `table`, `hog-figure`, `profile`, `curves`, `degrade`, `benchmark`, `robustness`, `restoration-quality`, `restoration-gain`, `frequency`, `frequency-summary` |
+| `src/signs/cli.py` | The `signs` command: `download`, `explore`, `tracks`, `train`, `eval`, `predict`, `experiment`, `table`, `hog-figure`, `profile`, `curves`, `degrade`, `benchmark`, `robustness`, `restoration-quality`, `restoration-gain`, `frequency`, `frequency-summary`, `gradcam` |
 | `src/signs/config.py` | One config object, read from YAML, with `--set key=value` overrides |
 | `src/signs/data/` | Download, load, split, augment, degrade, restore, and batch the photos |
 | `src/signs/models/` | MobileNetV2, a small CNN, and HOG features with a linear SVM, built from their config name |
@@ -141,6 +141,7 @@ uv run signs table results/mobilenet_frozen.json results/mobilenet_frozen_random
 | `src/signs/analysis/metrics.py` | Accuracy, macro-F1, calibration error, per-class scores, most-confused pairs |
 | `src/signs/analysis/robustness.py` | Scores under every degradation and severity, and their summary across models |
 | `src/signs/analysis/frequency.py` | Scores on low- and high-pass filtered images: which frequencies a model relies on |
+| `src/signs/analysis/gradcam.py` | Grad-CAM heatmaps, and how far they move when the image is degraded |
 | `src/signs/predict.py` | Classify one image |
 | `src/signs/runs.py` | Where a run writes its files, and how a trained run is loaded back |
 | `src/signs/class_names.py` | The 43 names, in official id order |
