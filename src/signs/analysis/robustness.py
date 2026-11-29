@@ -55,7 +55,7 @@ def conditions(names=None, severities=None) -> list[tuple[str, int]]:
     return [(CLEAN, 0)] + [(name, severity) for name in names for severity in severities]
 
 
-class _Scorer:
+class Scorer:
     """Turns a dataset of test images into (truths, predictions, confidences or None)."""
 
     def __init__(self, run_dir: Path, workers: int | None):
@@ -105,7 +105,7 @@ def benchmark_run(
     each degraded image goes through its classical restoration first.
     """
     run_dir = Path(run_dir)
-    scorer = _Scorer(run_dir, workers)
+    scorer = Scorer(run_dir, workers)
     rows = []
     for name, severity in conditions(names, severities):
         data_dir = scorer.config.data.data_dir
