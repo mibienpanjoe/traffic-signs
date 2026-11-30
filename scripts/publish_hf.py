@@ -97,7 +97,9 @@ def main() -> None:
     parser.add_argument("--owner", required=True, help="Hugging Face user or organisation")
     parser.add_argument("--model", default="traffic-signs-under-damage")
     parser.add_argument("--space", default="traffic-signs-under-damage")
-    parser.add_argument("--code", default="https://github.com/mibienpanjoe/traffic-signs")
+    parser.add_argument(
+        "--code", default="https://github.com/mibienpanjoe/traffic-signs-under-degradation"
+    )
     parser.add_argument(
         "--dry-run",
         type=Path,
