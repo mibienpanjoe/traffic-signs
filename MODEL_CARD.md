@@ -33,6 +33,7 @@ Over 3 seeds the clean network scores 95.3 ± 0.4% and the damage-trained one 94
 - **Damage breaks the detector first.** At the mildest sensor noise, JPEG or haze the share of signs named right falls from 59% to 25–34%, because the colour proposer misses them. White signs (end of restrictions) are rarely proposed at all.
 - **The clean temperature is unsafe under damage.** With it, the clean network at its 1% threshold is wrong on about a quarter of the damaged images it answers. Fitting on mixed clean and damaged images brings this to 7.5%, still far above 1%.
 - **Speed limits are the weak classes**: 30 ↔ 50, 80 → 50 and 20 → 70 are the most frequent mistakes, since the signs differ only by their digits.
+- **76.7% under damage is in-distribution**: the damage-trained network is trained on the same eight degradation types and five severities it is tested on. With one family left out of training, blur and noise keep part of the gain and haze keeps none.
 - **Damage is synthetic**: eight degradations applied one at a time, modelled on image formation. Real images mix them.
 - **Data**: GTSRB and GTSDB come from German roads, mostly in daylight, from one camera setup. Other countries' signs and other cameras are out of distribution.
 - `verifier.pkl` is a Python pickle: load it only from a source you trust.
