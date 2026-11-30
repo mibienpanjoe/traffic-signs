@@ -1,7 +1,7 @@
 """Publish the demo to Hugging Face: weights to a model repo, the app to a Space.
 
     uv run --extra demo signs demo-bundle
-    uv run --extra demo python scripts/publish_hf.py --owner YOUR_HF_NAME
+    uv run --extra demo python scripts/publish_hf.py --owner YOUR_HF_NAME [--model-only]
 
 Needs a write token (`hf auth login`, or HF_TOKEN in the environment).
 The model repo gets the bundle without the example photos (weights,
@@ -78,15 +78,22 @@ tags:
 
 # Traffic signs under degradation: demo weights
 
-Files the demo Space `{space}` loads:
+By Mibienpan Joseph PARE. Files the demo app (`app.py` in the code
+repository, run locally) loads:
 
 - `clean/`: small CNN (75k parameters) trained on GTSRB crops at 64 px,
   with its validation temperature (`temperature.json`).
 - `adapted/`: the same network trained with random damage on half the crops.
+  Over 3 seeds this recipe scores 94.5% clean and 76.7% under damage, against 60.6%
+  for `clean/`, on the eight damage types and five severities it was trained
+  on. With one family left out of training, blur and noise keep part of the
+  gain and dust haze keeps none.
 - `verifier.pkl`: HOG + linear SVM, sign against background, trained on
   GTSDB training photos. A pickle: load only if you trust this repo.
 - `proposals.json`: colour and shape thresholds of the proposer.
 - `detector.json`: verifier score cut, best F1 on GTSDB validation photos.
+
+Technical report: {code}/blob/main/report/report.pdf
 
 Training, evaluation and the numbers behind every choice: {code}
 """
@@ -99,6 +106,11 @@ def main() -> None:
     parser.add_argument("--space", default="traffic-signs-under-damage")
     parser.add_argument(
         "--code", default="https://github.com/mibienpanjoe/traffic-signs-under-degradation"
+    )
+    parser.add_argument(
+        "--model-only",
+        action="store_true",
+        help="update the model repo only; do not create or upload the Space",
     )
     parser.add_argument(
         "--dry-run",
@@ -126,6 +138,8 @@ def main() -> None:
             repo_id=model_id, folder_path=folder, repo_type="model", commit_message="Demo weights"
         )
     print(f"model: https://huggingface.co/{model_id}")
+    if args.model_only:
+        return
 
     api.create_repo(space_id, repo_type="space", space_sdk="gradio", exist_ok=True)
     api.add_space_variable(space_id, "SIGNS_MODEL_REPO", model_id)
