@@ -23,8 +23,8 @@ A camera on a car or a small robot sees a street. This project finds the traffic
 All on the official test sets; three seeds where a ± or a mean is given. Each links to its section below.
 
 - **A 75k-parameter CNN beats MobileNetV2 at 64 px**: 95.3% against 86.6% fine-tuned, 30 times smaller and twice as fast on a CPU ([comparing models](#comparing-models)).
-- **Clean accuracy does not rank robustness.** Two networks tied at 95% clean differ by 32 points under dust haze; HOG + linear SVM, weaker clean (91.2%), has the best mean under damage (65.6%) ([under degradation](#under-degradation)).
-- **Training on damage beats restoring the image**: 76.7% under damage against 60.6% (63.8% with classical restoration given the exact damage), for 0.8 points clean. Restoration only pays where it inverts the physics, and PSNR gain barely predicts accuracy gain (Spearman ρ = 0.16) ([restore or adapt](#restore-or-adapt)).
+- **Clean accuracy does not rank robustness.** Two networks tied at 95% clean differ by 32 points under dust haze; HOG + linear SVM, weaker clean (91.2%), is on par with the best under damage: 65.6% against 64.6% for MobileNetV2 at 128 px, single runs ([under degradation](#under-degradation)).
+- **Training on damage beats restoring the image** on the damage types it was trained on: 76.7% against 60.6% (63.8% with classical restoration given the exact damage), for 0.8 points clean. Left out of training, blur and noise keep part of the gain and haze keeps none. Restoration only pays where it inverts the physics, and PSNR gain barely predicts accuracy gain (Spearman ρ = 0.16) ([restore or adapt](#restore-or-adapt)).
 - **Confidence fitted on clean images is unsafe under damage**: at a 1% risk target the small CNN is wrong on 25.9% of the damaged images it answers. Fitting on mixed clean and damaged images cuts that to 7.5%, even for damage left out of the fit ([when to trust them](#what-the-models-see-and-when-to-trust-them)).
 - **In street photos, finding the sign fails first.** The classical detector reaches AP 0.614 on GTSDB; the classifier loses 4 of 218 boxes it gets, while at the mildest noise, JPEG or haze the share of signs named right falls from 59% to 25–34%, mostly because the colour proposer no longer finds them ([finding signs](#finding-signs-in-street-photos)).
 - **Random frame splits lie by 18 points**: GTSRB frames come in tracks of 30, so validation must hold out whole tracks ([validation split](#validation-split)).
@@ -99,7 +99,7 @@ Each model, unchanged, scored on the test set after eight kinds of damage modell
 
 Figures: [heatmap](results/phase4/robustness_heatmap.png), [accuracy against severity](results/phase4/robustness_accuracy.png), [calibration error against severity](results/phase4/robustness_ece.png). Every number: [`results/phase4/robustness.csv`](results/phase4/robustness.csv).
 
-**Clean accuracy does not rank robustness.** The small CNN and MobileNetV2 at 128×128 tie on clean images (95%), yet differ by 32 points under dust haze. HOG + SVM, the weakest of the three on clean images, has the best mean under damage (65.6%).
+**Clean accuracy does not rank robustness.** The small CNN and MobileNetV2 at 128×128 tie on clean images (95%), yet differ by 32 points under dust haze. HOG + SVM, the weakest of the three on clean images, is on par with the best under damage: 65.6% against 64.6% for MobileNetV2 at 128×128, best by a point in single runs.
 
 **Dust haze separates the models by design, not by chance.** Haze multiplies the sign's contrast by the transmission t and adds a uniform airlight. HOG normalizes each block of gradient histograms, so a lower contrast and a constant offset change its features very little: it keeps 71% at the strongest haze. The small CNN has no such normalization, and its training only varied contrast by ±30%: it falls to 36% at medium haze and 12% at the strongest.
 
@@ -124,7 +124,7 @@ Two answers to damage, tried on the small CNN: repair each image with a classica
 
 Figures: [accuracy against severity](results/phase5/strategies/robustness_accuracy.png), [calibration error](results/phase5/strategies/robustness_ece.png), [PSNR gain against accuracy gain](results/phase5/restoration_gain.png). Every number: [`results/phase5/strategies/robustness.csv`](results/phase5/strategies/robustness.csv), [`results/phase5/restoration_gain.csv`](results/phase5/restoration_gain.csv).
 
-**Training on damage wins overall**: 76.7% under damage against 60.6%, for 0.8 points lost on clean images. It gains most where the plain model was weakest: +40 points under haze and +22 in low light.
+**Training on damage wins overall** on the damage types it was trained on: 76.7% against 60.6%, for 0.8 points lost on clean images. It gains most where the plain model was weakest: +40 points under haze and +22 in low light.
 
 **Restoration helps only where it inverts the physics.** With the exact kernel, Wiener deconvolution adds 12 to 14 points under blur, and non-local means 10 under noise. Restore and adapt then add up: under blur, *adapt + restore* is the best of the four (84%).
 
