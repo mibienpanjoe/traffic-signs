@@ -78,16 +78,22 @@ tags:
 
 # Traffic signs under degradation: demo weights
 
-Files the demo Space `{space}` loads:
+By Mibienpan Joseph PARE. Files the demo app (`app.py` in the code
+repository, run locally) loads:
 
 - `clean/`: small CNN (75k parameters) trained on GTSRB crops at 64 px,
   with its validation temperature (`temperature.json`).
 - `adapted/`: the same network trained with random damage on half the crops.
+  Over 3 seeds this recipe scores 94.5% clean and 76.7% under damage, against 60.6%
+  for `clean/`, on the eight damage types and five severities it was trained
+  on. With one family left out of training, blur and noise keep part of the
+  gain and dust haze keeps none.
 - `verifier.pkl`: HOG + linear SVM, sign against background, trained on
   GTSDB training photos. A pickle: load only if you trust this repo.
 - `proposals.json`: colour and shape thresholds of the proposer.
 - `detector.json`: verifier score cut, best F1 on GTSDB validation photos.
 
+Technical report: {code}/blob/main/report/report.pdf
 Training, evaluation and the numbers behind every choice: {code}
 """
 
