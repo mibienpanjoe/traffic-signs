@@ -1,7 +1,7 @@
 """Publish the demo to Hugging Face: weights to a model repo, the app to a Space.
 
     uv run --extra demo signs demo-bundle
-    uv run --extra demo python scripts/publish_hf.py --owner YOUR_HF_NAME
+    uv run --extra demo python scripts/publish_hf.py --owner YOUR_HF_NAME [--model-only]
 
 Needs a write token (`hf auth login`, or HF_TOKEN in the environment).
 The model repo gets the bundle without the example photos (weights,
@@ -107,6 +107,11 @@ def main() -> None:
         "--code", default="https://github.com/mibienpanjoe/traffic-signs-under-degradation"
     )
     parser.add_argument(
+        "--model-only",
+        action="store_true",
+        help="update the model repo only; do not create or upload the Space",
+    )
+    parser.add_argument(
         "--dry-run",
         type=Path,
         default=None,
@@ -132,6 +137,8 @@ def main() -> None:
             repo_id=model_id, folder_path=folder, repo_type="model", commit_message="Demo weights"
         )
     print(f"model: https://huggingface.co/{model_id}")
+    if args.model_only:
+        return
 
     api.create_repo(space_id, repo_type="space", space_sdk="gradio", exist_ok=True)
     api.add_space_variable(space_id, "SIGNS_MODEL_REPO", model_id)
