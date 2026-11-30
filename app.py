@@ -67,9 +67,9 @@ def _examples(pattern: str) -> list[str]:
     return sorted(str(p) for p in EXAMPLES.glob(pattern)) if EXAMPLES.is_dir() else []
 
 
-with gr.Blocks(title="Traffic signs under damage") as app:
+with gr.Blocks(title="Traffic signs under degradation") as app:
     gr.Markdown(
-        "# Traffic signs under damage\n"
+        "# Traffic signs under degradation\n"
         "German traffic signs (GTSRB, GTSDB) under blur, noise, low light, "
         "overexposure, low resolution, JPEG and dust haze. Severity 1 is mild, 5 severe."
     )

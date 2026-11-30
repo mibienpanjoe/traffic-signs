@@ -1,4 +1,4 @@
-# Traffic signs under damage
+# Traffic signs under degradation
 
 A camera sees a street. The program finds the traffic signs in it and answers, for each, the sign's name plus how sure it is. That answer is what a small robot or a driver-assist demo would use to decide "stop", "yield", or "speed limit 50". These notes cover the second half, naming a sign once it is cropped, because that is where the models are trained and compared. Finding the signs in the whole photo first is Phase 7, described in the README.
 

@@ -1,4 +1,4 @@
-# Model card: traffic signs under damage
+# Model card: traffic signs under degradation
 
 The models the web demo loads, published as weights in the Hugging Face model repo [`mjoez26/traffic-signs-under-damage`](https://huggingface.co/mjoez26/traffic-signs-under-damage) and rebuilt by `uv run signs demo-bundle`. The numbers behind every statement are in the [README](README.md) and the [technical report](report/report.pdf).
 

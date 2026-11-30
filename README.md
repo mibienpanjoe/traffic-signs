@@ -1,4 +1,4 @@
-<h1 align="center">Traffic signs under damage</h1>
+<h1 align="center">Traffic signs under degradation</h1>
 
 <p align="center"><strong>Find and name traffic signs in street photos, then measure what blur, noise, low light, JPEG and haze break.</strong></p>
 
@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/mibienpanjoe/traffic-signs/actions/workflows/ci.yml"><img alt="CI status on main" src="https://img.shields.io/github/actions/workflow/status/mibienpanjoe/traffic-signs/ci.yml?branch=main&style=flat-square&label=CI"></a>
+  <a href="https://github.com/mibienpanjoe/traffic-signs-under-degradation/actions/workflows/ci.yml"><img alt="CI status on main" src="https://img.shields.io/github/actions/workflow/status/mibienpanjoe/traffic-signs-under-degradation/ci.yml?branch=main&style=flat-square&label=CI"></a>
 </p>
 
 <p align="center">
