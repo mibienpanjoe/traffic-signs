@@ -94,6 +94,7 @@ repository, run locally) loads:
 - `detector.json`: verifier score cut, best F1 on GTSDB validation photos.
 
 Technical report: {code}/blob/main/report/report.pdf
+
 Training, evaluation and the numbers behind every choice: {code}
 """
 
