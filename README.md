@@ -376,15 +376,6 @@ uv run pytest               # runs on a tiny fake dataset, no download
 
 CI runs the same lint and tests on pushes to `main` and on every pull request, on Python 3.10 and 3.12.
 
-## Next steps
-
-- Train the small CNN longer at 96×96 and 128×128, to see whether larger images help it once it converges.
-- Restore without being told the damage: estimate the blur kernel and the noise level from the image, as a camera would have to.
-- Dehaze with an airlight estimated from the scene around the sign, not from the crop.
-- Pick the temperature and threshold per detected condition (estimate the damage first, then calibrate for it), since one temperature cannot keep a 1% risk on clean and damaged images at once.
-- Replace the colour proposer with a small learned detector trained on damaged photos, since proposals, not naming, lose most signs under damage.
-- Read Grad-CAM from an earlier MobileNetV2 layer, or at 128 px and above only, so its heatmaps are fine enough to compare.
-
 ## License
 
 Apache License 2.0. See [LICENSE](LICENSE).
