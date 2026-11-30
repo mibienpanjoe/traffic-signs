@@ -40,7 +40,7 @@ huggingface_hub
 
 SPACE_CARD = """\
 ---
-title: Traffic signs under damage
+title: Traffic signs under degradation
 emoji: 🚸
 colorFrom: red
 colorTo: blue
@@ -76,7 +76,7 @@ tags:
   - gtsdb
 ---
 
-# Traffic signs under damage: demo weights
+# Traffic signs under degradation: demo weights
 
 Files the demo Space `{space}` loads:
 

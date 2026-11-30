@@ -1,4 +1,4 @@
-<h1 align="center">Traffic signs under damage</h1>
+<h1 align="center">Traffic signs under degradation</h1>
 
 <p align="center"><strong>Find and name traffic signs in street photos, then measure what blur, noise, low light, JPEG and haze break.</strong></p>
 
